@@ -497,12 +497,12 @@
     "source": "discovered"
   },
   "CA0109": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://library.sbcounty.gov/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "San Bernardino County Library — WordPress Events Calendar iCal export found by Amool 2026-07-13",
+    "url": "https://library.sbcounty.gov/wp-json/tribe/events/v1/events",
+    "note": "San Bernardino County Library — WordPress The Events Calendar REST API (re-verified 2026-11-27: the ?ical=1 export found by Amool 2026-07-13 now returns a deliberate 403; REST serves venue zip + audience categories)",
     "source": "verified",
-    "verifiedAt": "2026-07"
+    "verifiedAt": "2026-11"
   },
   "CA0112": {
     "vendor": "bibliocommons",

@@ -16,6 +16,7 @@ export type FeedVendor =
   | "whofi"
   | "lapl"
   | "eventscalendar"
+  | "tribe"
   | "snapshot";
 
 export interface FeedEntry {

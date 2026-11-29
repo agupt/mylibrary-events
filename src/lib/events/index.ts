@@ -15,6 +15,7 @@ import { createGovCalProvider } from "./custom/govCalProvider";
 import { createWhofiProvider } from "./custom/whofiProvider";
 import { createLaplProvider } from "./custom/laplProvider";
 import { createEventsCalendarProvider } from "./custom/eventsCalendarProvider";
+import { createTribeRestProvider } from "./custom/tribeRestProvider";
 import { createIcsProvider } from "./libcal/provider";
 import { createLibcalRssProvider } from "./libcal/rssProvider";
 import { createSnapshotProvider } from "./snapshot/provider";
@@ -251,6 +252,17 @@ function createCompositeProvider(): EventProvider {
         persistDir: PERSIST_DIR,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("eventscalendar"))),
+    },
+    {
+      // WordPress "The Events Calendar" REST API (venue + audience categories)
+      provider: createTribeRestProvider({
+        feeds: activeFeedsByVendor("tribe"),
+        fetchText,
+        findLibraryById,
+        outletsForSystem,
+        persistDir: PERSIST_DIR,
+      }),
+      systemKeys: new Set(Object.keys(activeFeedsByVendor("tribe"))),
     },
     {
       // Bot-walled sites served from cron-scraped snapshots (NYPL)

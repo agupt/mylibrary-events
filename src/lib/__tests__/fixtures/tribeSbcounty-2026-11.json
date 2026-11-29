@@ -1,0 +1,347 @@
+{
+  "events": [
+    {
+      "id": 176278,
+      "title": "Friends of the Library Book Sale",
+      "description": "",
+      "url": "https://library.sbcounty.gov/event/friends-of-the-library-book-sale-2/",
+      "start_date": "2026-11-28 09:00:00",
+      "end_date": "2026-11-28 17:00:00",
+      "utc_start_date": "2026-11-28 17:00:00",
+      "utc_end_date": "2026-11-29 01:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Families (all ages)",
+          "slug": "all-ages"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Friends of the Library Book Sale",
+          "slug": "friends-of-the-library-book-sale"
+        }
+      ],
+      "venue": {
+        "id": 1217,
+        "venue": "Running Springs Branch Library",
+        "address": "2677 Whispering Pines Dr.",
+        "city": "Running Springs",
+        "state": "CA",
+        "zip": "92382"
+      }
+    },
+    {
+      "id": 176422,
+      "title": "Friends of the Library Book Sale",
+      "description": "",
+      "url": "https://library.sbcounty.gov/event/friends-of-the-library-book-sale-3-hesperia-2/",
+      "start_date": "2026-11-28 09:00:00",
+      "end_date": "2026-11-28 17:00:00",
+      "utc_start_date": "2026-11-28 17:00:00",
+      "utc_end_date": "2026-11-29 01:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Families (all ages)",
+          "slug": "all-ages"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Friends of the Library Book Sale",
+          "slug": "friends-of-the-library-book-sale"
+        }
+      ],
+      "venue": {
+        "id": 1127,
+        "venue": "Hesperia Branch Library",
+        "address": "9650 7th Ave.",
+        "city": "Hesperia",
+        "state": "CA",
+        "zip": "92345"
+      }
+    },
+    {
+      "id": 10019768,
+      "title": "Chair Exercise",
+      "description": "<p>Join us and exercise while seated in a chair (with DVD instruction).</p>",
+      "url": "https://library.sbcounty.gov/event/chair-exercise-mentone-4/2026-11-28/",
+      "start_date": "2026-11-28 09:00:00",
+      "end_date": "2026-11-28 10:00:00",
+      "utc_start_date": "2026-11-28 17:00:00",
+      "utc_end_date": "2026-11-28 18:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Seniors (65+)",
+          "slug": "seniors-65"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Chair Exercise",
+          "slug": "chair-exercise"
+        }
+      ],
+      "venue": {
+        "id": 134229,
+        "venue": "Mentone Senior Center",
+        "address": "1331 Opal Ave.",
+        "city": "Mentone",
+        "state": "CA",
+        "zip": "92359"
+      }
+    },
+    {
+      "id": 10019876,
+      "title": "Walking 4 Wellness",
+      "description": "<p>Walk with us on our 0.25-mile track outside of the Senior Center and Library.</p>",
+      "url": "https://library.sbcounty.gov/event/walking-4-wellness-mentone-5/2026-11-28/",
+      "start_date": "2026-11-28 09:00:00",
+      "end_date": "2026-11-28 10:00:00",
+      "utc_start_date": "2026-11-28 17:00:00",
+      "utc_end_date": "2026-11-28 18:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Seniors (65+)",
+          "slug": "seniors-65"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Walking 4 Wellness",
+          "slug": "walking-4-wellness"
+        }
+      ],
+      "venue": {
+        "id": 134229,
+        "venue": "Mentone Senior Center",
+        "address": "1331 Opal Ave.",
+        "city": "Mentone",
+        "state": "CA",
+        "zip": "92359"
+      }
+    },
+    {
+      "id": 174826,
+      "title": "Adult Book Club",
+      "description": "<p>Read and discuss books with others.</p>\n<p>Erin Morgenstern, The Starless Sea</p>",
+      "url": "https://library.sbcounty.gov/event/adult-book-club-phelan-2/",
+      "start_date": "2026-11-28 14:00:00",
+      "end_date": "2026-11-28 15:00:00",
+      "utc_start_date": "2026-11-28 22:00:00",
+      "utc_end_date": "2026-11-28 23:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Adults (18+)",
+          "slug": "adults-18"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Adult Book Club",
+          "slug": "adult-book-club"
+        }
+      ],
+      "venue": {
+        "id": 1292,
+        "venue": "Phelan Memorial Library",
+        "address": "9800 Clovis Road",
+        "city": "Phelan",
+        "state": "CA",
+        "zip": "92371"
+      }
+    },
+    {
+      "id": 10020782,
+      "title": "Storytime",
+      "description": "<p>Stories, songs, and crafts build literacy skills.</p>",
+      "url": "https://library.sbcounty.gov/event/storytime-chino/2026-11-30/",
+      "start_date": "2026-11-30 11:00:00",
+      "end_date": "2026-11-30 12:00:00",
+      "utc_start_date": "2026-11-30 19:00:00",
+      "utc_end_date": "2026-11-30 20:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Kids Zone (6-11 years)",
+          "slug": "kids-zone-6-11-years"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Storytime",
+          "slug": "storytime"
+        }
+      ],
+      "venue": {
+        "id": 1181,
+        "venue": "Chino Branch Library",
+        "address": "13180 Central Ave.",
+        "city": "Chino",
+        "state": "CA",
+        "zip": "91710"
+      }
+    },
+    {
+      "id": 176839,
+      "title": "Mini Movers",
+      "description": "<p>High energy songs, lots of movement, a great book, and making new friends!</p>",
+      "url": "https://library.sbcounty.gov/event/mini-movers-chino-hills-3/",
+      "start_date": "2026-11-30 11:30:00",
+      "end_date": "2026-11-30 12:30:00",
+      "utc_start_date": "2026-11-30 19:30:00",
+      "utc_end_date": "2026-11-30 20:30:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Library Beginners (0-5 years)",
+          "slug": "library-beginners-0-5-years"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Mini Movers",
+          "slug": "mini-movers"
+        }
+      ],
+      "venue": {
+        "id": 1250,
+        "venue": "James S. Thalman Chino Hills Branch Library",
+        "address": "14020 City Center Dr.",
+        "city": "Chino Hills",
+        "state": "CA",
+        "zip": "91709"
+      }
+    },
+    {
+      "id": 10017767,
+      "title": "Yoga",
+      "description": "<p>Learn postures and breathing techniques to build strength.</p>",
+      "url": "https://library.sbcounty.gov/event/yoga-crestline/2026-11-30/",
+      "start_date": "2026-11-30 14:00:00",
+      "end_date": "2026-11-30 15:00:00",
+      "utc_start_date": "2026-11-30 22:00:00",
+      "utc_end_date": "2026-11-30 23:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Adults (18+)",
+          "slug": "adults-18"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Yoga",
+          "slug": "yoga"
+        }
+      ],
+      "venue": {
+        "id": 1121,
+        "venue": "Crestline Branch Library",
+        "address": "24105 Lake Gregory Dr.",
+        "city": "Crestline",
+        "state": "CA",
+        "zip": "92325"
+      }
+    },
+    {
+      "id": 10021628,
+      "title": "December Book and Craft",
+      "description": "<p>Seasonal story and craft.</p>",
+      "url": "https://library.sbcounty.gov/event/december-book-and-craft-highland/2026-12-01/",
+      "start_date": "2026-12-01 11:00:00",
+      "end_date": "2026-12-01 12:00:00",
+      "utc_start_date": "2026-12-01 19:00:00",
+      "utc_end_date": "2026-12-01 20:00:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Library Beginners (0-5 years)",
+          "slug": "library-beginners-0-5-years"
+        }
+      ],
+      "tags": [
+        {
+          "name": "December Book and Craft",
+          "slug": "december-book-and-craft"
+        }
+      ],
+      "venue": {
+        "id": 1193,
+        "venue": "Highland Sam J. Racadio Library &amp; Environmental Learning Center",
+        "address": "7863 Central Ave.",
+        "city": "Highland",
+        "state": "CA",
+        "zip": "92346"
+      }
+    },
+    {
+      "id": 10021796,
+      "title": "Craft Corner",
+      "description": "<p>Create wonderful wintry crafts while building art skills.</p>",
+      "url": "https://library.sbcounty.gov/event/craft-corner-bigbearlake-2/2026-12-01/",
+      "start_date": "2026-12-01 11:30:00",
+      "end_date": "2026-12-01 12:30:00",
+      "utc_start_date": "2026-12-01 19:30:00",
+      "utc_end_date": "2026-12-01 20:30:00",
+      "timezone": "America/Los_Angeles",
+      "all_day": false,
+      "hide_from_listings": false,
+      "status": "publish",
+      "categories": [
+        {
+          "name": "Kids Zone (6-11 years)",
+          "slug": "kids-zone-6-11-years"
+        }
+      ],
+      "tags": [
+        {
+          "name": "December Craft Corner",
+          "slug": "december-craft-corner"
+        }
+      ],
+      "venue": {
+        "id": 1067,
+        "venue": "Big Bear Lake Branch Library",
+        "address": "41930 Garstin Dr",
+        "city": "Big Bear Lake",
+        "state": "CA",
+        "zip": "92315"
+      }
+    }
+  ],
+  "rest_url": "https://library.sbcounty.gov/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-11-28 00:00:00&end_date=2026-12-12 23:59:59&status=publish",
+  "total": 10,
+  "total_pages": 1
+}
