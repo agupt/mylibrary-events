@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-14",
+  "generatedAt": "2026-11-29T06:38:26.669Z",
+  "backfill": true,
+  "S1": {
+    "status": "not-due"
+  },
+  "S2": {
+    "status": "not-due"
+  },
+  "S3": {
+    "status": "not-due"
+  },
+  "S4": {
+    "status": "not-due"
+  },
+  "S5": {
+    "status": "not-due"
+  },
+  "S6": {
+    "status": "not-due"
+  },
+  "S7": {
+    "status": "not-due"
+  },
+  "S8": {
+    "status": "not-due"
+  },
+  "S9": {
+    "status": "not-due"
+  },
+  "S10": {
+    "status": "not-due"
+  },
+  "S11": {
+    "status": "not-applicable"
+  },
+  "S12": {
+    "status": "not-due"
+  },
+  "S13": {
+    "status": "not-due"
+  },
+  "F1": {
+    "status": "ok",
+    "dataDate": "2026-11-11",
+    "clicks": 118,
+    "impressions": 3539,
+    "ctr": 0.0333,
+    "position": 7.18,
+    "byPageGroup": {
+      "city": {
+        "clicks": 60,
+        "impressions": 1272,
+        "pagesWithImpressions": 561
+      },
+      "library": {
+        "clicks": 60,
+        "impressions": 2579,
+        "pagesWithImpressions": 1081
+      },
+      "state": {
+        "clicks": 1,
+        "impressions": 13,
+        "pagesWithImpressions": 11
+      },
+      "home": {
+        "clicks": 0,
+        "impressions": 1,
+        "pagesWithImpressions": 1
+      }
+    }
+  },
+  "F2": {
+    "status": "not-due"
+  },
+  "F3": {
+    "status": "not-due"
+  },
+  "F4": {
+    "status": "not-due"
+  },
+  "F5": {
+    "status": "not-due"
+  },
+  "F6": {
+    "status": "not-due"
+  },
+  "F7": {
+    "status": "not-due"
+  },
+  "F8": {
+    "status": "not-due"
+  },
+  "F10": {
+    "status": "not-due"
+  }
+}

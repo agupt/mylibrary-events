@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T06:38:26.669Z",
+  "S1": {
+    "status": "ok",
+    "pageviews": 309,
+    "visitors": 291,
+    "byPageGroup": {
+      "city": 113,
+      "library": 176,
+      "home": 6,
+      "state": 14
+    }
+  },
+  "S2": {
+    "status": "zero-rows",
+    "searches": 0,
+    "byKind": {
+      "zip": 0,
+      "city": 0
+    },
+    "byOutcome": {
+      "ok": 0,
+      "ambiguous": 0,
+      "not-found": 0,
+      "error": 0
+    }
+  },
+  "S3": {
+    "status": "zero-rows",
+    "missesBySystem": []
+  },
+  "S4": {
+    "status": "zero-rows",
+    "zeroEventBySystem": []
+  },
+  "S5": {
+    "status": "ok",
+    "probes": [
+      {
+        "system": "AK0094",
+        "outlet": "AK0094-003",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 403"
+      },
+      {
+        "system": "AL0105",
+        "outlet": "AL0105-002",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 403"
+      },
+      {
+        "system": "AL0186",
+        "outlet": "AL0186-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 22
+      },
+      {
+        "system": "AR0014",
+        "outlet": "AR0014-007",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 403"
+      },
+      {
+        "system": "AZ0035",
+        "outlet": "AZ0035-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 12
+      },
+      {
+        "system": "CA0005",
+        "outlet": "CA0005-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "CA0017",
+        "outlet": "CA0017-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "CA0076",
+        "outlet": "CA0076-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 39
+      },
+      {
+        "system": "CA0079",
+        "outlet": "CA0079-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 21
+      },
+      {
+        "system": "CA0091",
+        "outlet": "CA0091-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 19
+      },
+      {
+        "system": "CA0101",
+        "outlet": "CA0101-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 2
+      },
+      {
+        "system": "CA0117",
+        "outlet": "CA0117-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 4
+      },
+      {
+        "system": "CA0127",
+        "outlet": "CA0127-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "CA0135",
+        "outlet": "CA0135-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 25
+      },
+      {
+        "system": "CA0155",
+        "outlet": "CA0155-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 11
+      },
+      {
+        "system": "CO0001",
+        "outlet": "CO0001-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "CO0008",
+        "outlet": "CO0008-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 1
+      },
+      {
+        "system": "CO0037",
+        "outlet": "CO0037-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "CO0094",
+        "outlet": "CO0094-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 2
+      },
+      {
+        "system": "CO0146",
+        "outlet": "CO0146-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 2
+      },
+      {
+        "system": "CT0016",
+        "outlet": "CT0016-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 15
+      },
+      {
+        "system": "CT0072",
+        "outlet": "CT0072-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "CT0085",
+        "outlet": "CT0085-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "CT0144",
+        "outlet": "CT0144-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 108
+      },
+      {
+        "system": "CT0151",
+        "outlet": "CT0151-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 36
+      },
+      {
+        "system": "FL0018",
+        "outlet": "FL0018-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 16
+      },
+      {
+        "system": "FL0024",
+        "outlet": "FL0024-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "FL0039",
+        "outlet": "FL0039-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 17
+      },
+      {
+        "system": "FL0044",
+        "outlet": "FL0044-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 28
+      },
+      {
+        "system": "FL0136",
+        "outlet": "FL0136-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "FL0259",
+        "outlet": "FL0259-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 18
+      },
+      {
+        "system": "GA0012",
+        "outlet": "GA0012-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 11
+      },
+      {
+        "system": "IA0027",
+        "outlet": "IA0027-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "IA0225",
+        "outlet": "IA0225-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "IL0168",
+        "outlet": "IL0168-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 94
+      },
+      {
+        "system": "IL0172",
+        "outlet": "IL0172-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 31
+      },
+      {
+        "system": "IL0212",
+        "outlet": "IL0212-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 69
+      },
+      {
+        "system": "IL0234",
+        "outlet": "IL0234-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 9
+      },
+      {
+        "system": "IL0246",
+        "outlet": "IL0246-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 19
+      },
+      {
+        "system": "IL0253",
+        "outlet": "IL0253-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 61
+      },
+      {
+        "system": "IL0282",
+        "outlet": "IL0282-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 40
+      },
+      {
+        "system": "IL0407",
+        "outlet": "IL0407-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 21
+      },
+      {
+        "system": "IL0408",
+        "outlet": "IL0408-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 132
+      },
+      {
+        "system": "IL0415",
+        "outlet": "IL0415-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 40
+      },
+      {
+        "system": "IL0467",
+        "outlet": "IL0467-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 38
+      },
+      {
+        "system": "IL0549",
+        "outlet": "IL0549-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 69
+      },
+      {
+        "system": "IL0557",
+        "outlet": "IL0557-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 19
+      },
+      {
+        "system": "IL0575",
+        "outlet": "IL0575-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 33
+      },
+      {
+        "system": "IL0602",
+        "outlet": "IL0602-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 31
+      },
+      {
+        "system": "IL0636",
+        "outlet": "IL0636-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 45
+      },
+      {
+        "system": "IN0022",
+        "outlet": "IN0022-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 6
+      },
+      {
+        "system": "IN0180",
+        "outlet": "IN0180-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "IN0212",
+        "outlet": "IN0212-004",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 110
+      },
+      {
+        "system": "KY0018",
+        "outlet": "KY0018-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 29
+      },
+      {
+        "system": "LA0037",
+        "outlet": "LA0037-001",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "LA0053",
+        "outlet": "LA0053-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 5
+      },
+      {
+        "system": "LA0058",
+        "outlet": "LA0058-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 23
+      },
+      {
+        "system": "MA0014",
+        "outlet": "MA0014-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 66
+      },
+      {
+        "system": "MD0006",
+        "outlet": "MD0006-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 16
+      },
+      {
+        "system": "MD0016",
+        "outlet": "MD0016-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 17
+      },
+      {
+        "system": "MD0023",
+        "outlet": "MD0023-007",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 136
+      },
+      {
+        "system": "MI0150",
+        "outlet": "MI0150-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 60
+      },
+      {
+        "system": "MI0371",
+        "outlet": "MI0371-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 1
+      },
+      {
+        "system": "MI0424",
+        "outlet": "MI0424-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "MN0035",
+        "outlet": "MN0035-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "MN0046",
+        "outlet": "MN0046-005",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 7
+      },
+      {
+        "system": "MN0084",
+        "outlet": "MN0084-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 9
+      },
+      {
+        "system": "MN0145",
+        "outlet": "MN0145-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 17
+      },
+      {
+        "system": "MO0035",
+        "outlet": "MO0035-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "MO0206",
+        "outlet": "MO0206-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 5
+      },
+      {
+        "system": "MT0039",
+        "outlet": "MT0039-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 15
+      },
+      {
+        "system": "NC0045",
+        "outlet": "NC0045-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 155
+      },
+      {
+        "system": "NJ0100",
+        "outlet": "NJ0100-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "NJ0114",
+        "outlet": "NJ0114-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 14
+      },
+      {
+        "system": "NJ0165",
+        "outlet": "NJ0165-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "NJ0252",
+        "outlet": "NJ0252-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "NJ0275",
+        "outlet": "NJ0275-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 21
+      },
+      {
+        "system": "NJ0306",
+        "outlet": "NJ0306-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "NY0374",
+        "outlet": "NY0374-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "NY0488",
+        "outlet": "NY0488-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 48
+      },
+      {
+        "system": "NY0518",
+        "outlet": "NY0518-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 37
+      },
+      {
+        "system": "NY0678",
+        "outlet": "NY0678-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 91
+      },
+      {
+        "system": "NY0691",
+        "outlet": "NY0691-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 53
+      },
+      {
+        "system": "NY0745",
+        "outlet": "NY0745-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 236
+      },
+      {
+        "system": "NY0761",
+        "outlet": "NY0761-003",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "NY0778",
+        "outlet": "NY0778-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "OH0065",
+        "outlet": "OH0065-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 16
+      },
+      {
+        "system": "OH0077",
+        "outlet": "OH0077-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 3
+      },
+      {
+        "system": "OH0096",
+        "outlet": "OH0096-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 9
+      },
+      {
+        "system": "OH0189",
+        "outlet": "OH0189-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 5
+      },
+      {
+        "system": "OH0248",
+        "outlet": "OH0248-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 13
+      },
+      {
+        "system": "OH0250",
+        "outlet": "OH0250-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "OK0062",
+        "outlet": "OK0062-003",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "OR0005",
+        "outlet": "OR0005-002",
+        "feedReachable": false,
+        "httpStatus": 403,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 403)"
+      },
+      {
+        "system": "PA0176",
+        "outlet": "PA0176-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "PA0291",
+        "outlet": "PA0291-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 72
+      },
+      {
+        "system": "PA0423",
+        "outlet": "PA0423-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "SC0003",
+        "outlet": "SC0003-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 15
+      },
+      {
+        "system": "SC0020",
+        "outlet": "SC0020-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 36
+      },
+      {
+        "system": "SC0034",
+        "outlet": "SC0034-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 17
+      },
+      {
+        "system": "TN0207",
+        "outlet": "TN0207-001",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "TX0101",
+        "outlet": "TX0101-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 13
+      },
+      {
+        "system": "TX0120",
+        "outlet": "TX0120-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 38
+      },
+      {
+        "system": "TX0141",
+        "outlet": "TX0141-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 8
+      },
+      {
+        "system": "TX0199",
+        "outlet": "TX0199-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 40
+      },
+      {
+        "system": "TX0315",
+        "outlet": "TX0315-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 31
+      },
+      {
+        "system": "UT0006",
+        "outlet": "UT0006-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 27
+      },
+      {
+        "system": "UT0047",
+        "outlet": "UT0047-004",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 0
+      },
+      {
+        "system": "UT0049",
+        "outlet": "UT0049-003",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 25
+      },
+      {
+        "system": "VA0001",
+        "outlet": "VA0001-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 36
+      },
+      {
+        "system": "VA0014",
+        "outlet": "VA0014-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 9
+      },
+      {
+        "system": "VA0053",
+        "outlet": "VA0053-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 18
+      },
+      {
+        "system": "VA0080",
+        "outlet": "VA0080-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 28
+      },
+      {
+        "system": "WA0033",
+        "outlet": "WA0033-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 29
+      },
+      {
+        "system": "WA0066",
+        "outlet": "WA0066-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 13
+      },
+      {
+        "system": "WI0045",
+        "outlet": "WI0045-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 35
+      },
+      {
+        "system": "WI0337",
+        "outlet": "WI0337-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 51
+      },
+      {
+        "system": "WV0023",
+        "outlet": "WV0023-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "WV0075",
+        "outlet": "WV0075-002",
+        "feedReachable": true,
+        "httpStatus": 200,
+        "eventCount30d": 15
+      }
+    ],
+    "probed": 119,
+    "activeTotal": 854
+  },
+  "S6": {
+    "status": "not-due"
+  },
+  "S7": {
+    "status": "not-due"
+  },
+  "S8": {
+    "status": "not-configured",
+    "requests": null,
+    "rate5xx": null,
+    "p95Seconds": null
+  },
+  "S9": {
+    "status": "ok",
+    "outboundClicks": 20,
+    "filterChanges": {}
+  },
+  "S10": {
+    "status": "ok",
+    "coverageGeneratedAt": "2026-11-23T19:56:22.694Z",
+    "zipReachPct": 32.18,
+    "systemsActive": 927,
+    "pipeline": {
+      "never-probed": 6431,
+      "serving": 927,
+      "no-platform-found": 1460,
+      "site-unreachable": 274,
+      "identity-collision": 38,
+      "feed-empty": 8,
+      "calendar-id-needed": 47,
+      "feed-unverified": 24,
+      "adapter-needed:assabet": 19,
+      "adapter-needed:evanced": 3,
+      "adapter-needed:communico": 1,
+      "adapter-needed:localist": 1,
+      "adapter-needed:eventkeeper": 1
+    }
+  },
+  "S11": {
+    "status": "not-applicable"
+  },
+  "S12": {
+    "status": "ok",
+    "visitsByEntry": {
+      "search": {
+        "city": 43,
+        "library": 56,
+        "state": 9
+      },
+      "direct": {
+        "city": 65,
+        "library": 110,
+        "home": 6,
+        "state": 3,
+        "other": 3
+      },
+      "internal": {
+        "library": 1
+      }
+    },
+    "actionsByPageType": {
+      "city": {
+        "widget_loaded": 50,
+        "nav_click": 2
+      },
+      "library": {
+        "widget_loaded": 80,
+        "outbound_click": 20,
+        "nav_click": 2
+      },
+      "state": {
+        "nav_click": 2
+      }
+    },
+    "engagedRateByPageType": {
+      "city": 0.0278,
+      "library": 0.1257,
+      "home": 0,
+      "state": 0.1667,
+      "other": 0
+    },
+    "funnel": [
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "none",
+        "visits": 106
+      },
+      {
+        "source": "direct",
+        "pageType": "city",
+        "action": "none",
+        "visits": 65
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "none",
+        "visits": 40
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "none",
+        "visits": 39
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "outbound_click",
+        "visits": 14
+      },
+      {
+        "source": "search",
+        "pageType": "state",
+        "action": "none",
+        "visits": 8
+      },
+      {
+        "source": "direct",
+        "pageType": "home",
+        "action": "none",
+        "visits": 6
+      },
+      {
+        "source": "direct",
+        "pageType": "other",
+        "action": "none",
+        "visits": 3
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "outbound_click",
+        "visits": 2
+      },
+      {
+        "source": "direct",
+        "pageType": "state",
+        "action": "none",
+        "visits": 2
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "browse",
+        "visits": 2
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "browse",
+        "visits": 2
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "browse",
+        "visits": 1
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "direct",
+        "pageType": "state",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "internal",
+        "pageType": "library",
+        "action": "none",
+        "visits": 1
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "search",
+        "pageType": "state",
+        "action": "browse",
+        "visits": 1
+      }
+    ]
+  },
+  "S13": {
+    "status": "not-due"
+  },
+  "F1": {
+    "status": "ok",
+    "dataDate": "2026-11-26",
+    "clicks": 63,
+    "impressions": 2466,
+    "ctr": 0.0255,
+    "position": 8.41,
+    "byPageGroup": {
+      "city": {
+        "clicks": 39,
+        "impressions": 830,
+        "pagesWithImpressions": 281
+      },
+      "state": {
+        "clicks": 5,
+        "impressions": 42,
+        "pagesWithImpressions": 16
+      },
+      "library": {
+        "clicks": 19,
+        "impressions": 1730,
+        "pagesWithImpressions": 571
+      },
+      "home": {
+        "clicks": 0,
+        "impressions": 4,
+        "pagesWithImpressions": 1
+      },
+      "storytimes-index": {
+        "clicks": 0,
+        "impressions": 1,
+        "pagesWithImpressions": 1
+      }
+    }
+  },
+  "F2": {
+    "status": "not-due"
+  },
+  "F3": {
+    "status": "not-due"
+  },
+  "F4": {
+    "status": "ok",
+    "sampled": 100,
+    "indexedByType": {
+      "state": 1,
+      "city": 29,
+      "library": 55
+    },
+    "coverageStates": {
+      "Submitted and indexed": 85,
+      "Crawled - currently not indexed": 15
+    }
+  },
+  "F5": {
+    "status": "not-due"
+  },
+  "F6": {
+    "status": "ok",
+    "hitsByBot": {
+      "OAI-SearchBot": 1013,
+      "Amazonbot": 360,
+      "PerplexityBot": 5,
+      "GPTBot": 3,
+      "DuckAssistBot": 2
+    },
+    "llmsTxtHits": 0
+  },
+  "F7": {
+    "status": "ok",
+    "visitsByEngine": {}
+  },
+  "F8": {
+    "status": "ok",
+    "topReferrers": [
+      {
+        "domain": "$direct",
+        "pageviews": 191
+      },
+      {
+        "domain": "www.google.com",
+        "pageviews": 116
+      },
+      {
+        "domain": "duckduckgo.com",
+        "pageviews": 1
+      }
+    ]
+  },
+  "F10": {
+    "status": "zero-rows",
+    "submissions": 0,
+    "byContext": {}
+  }
+}
