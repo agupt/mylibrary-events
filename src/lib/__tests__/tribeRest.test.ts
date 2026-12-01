@@ -4,6 +4,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import {
   createTribeRestProvider,
   parseTribeResponse,
+  outletFromCategories,
   resolveTribeOutlet,
   sameSiteNextUrl,
   tribeAgeGroups,
@@ -258,6 +259,48 @@ describe("resolveTribeOutlet", () => {
     expect(
       resolveTribeOutlet({ venueName: "Eaton", venueZip: "" }, [eatonBranch, eatonAdmin]),
     ).toBeUndefined();
+  });
+});
+
+describe("outletFromCategories", () => {
+  // Real shape (Riverside Regional MO, 2026-12-01): no venues; branch towns
+  // ride along with audience categories.
+  const jackson = { ...outlet("MO0128-001", "Riverside Regional Library", "63755"), city: "Jackson" };
+  const perryville = { ...outlet("MO0128-006", "Perryville Branch", "63775"), city: "Perryville" };
+  const scottCity = { ...outlet("MO0128-007", "Scott City Branch", "63780"), city: "Scott City" };
+  const outlets = [jackson, perryville, scottCity];
+
+  test("a category naming one outlet's town or full name pins it", () => {
+    expect(outletFromCategories(["Kids", "Perryville"], outlets)).toBe(perryville);
+    expect(outletFromCategories(["Families", "scott city"], outlets)).toBe(scottCity);
+    expect(outletFromCategories(["Scott City Branch"], outlets)).toBe(scottCity);
+  });
+
+  test("no branch category, or several different branches, pins nothing", () => {
+    expect(outletFromCategories(["Kids", "Families"], outlets)).toBeUndefined();
+    expect(outletFromCategories(["Jackson", "Perryville"], outlets)).toBeUndefined();
+    expect(outletFromCategories([], outlets)).toBeUndefined();
+  });
+
+  test("venue-less events go to the category's branch, or are dropped if it is unrequested", async () => {
+    const fetchText = vi.fn(async () =>
+      page([
+        apiEvent({ id: 1, venue: [], categories: [{ name: "Kids" }, { name: "Perryville" }] }),
+        apiEvent({ id: 2, venue: [], categories: [{ name: "Kids" }, { name: "Scott City" }] }),
+        apiEvent({ id: 3, venue: [], categories: [{ name: "Kids" }] }),
+      ]),
+    );
+    const events = await createTribeRestProvider({
+      feeds: { MO0128: BASE },
+      fetchText,
+      findLibraryById: (id) => outlets.find((candidate) => candidate.id === id),
+      outletsForSystem: () => outlets,
+    }).getEvents([jackson.id, perryville.id], RANGE);
+
+    expect(events.map((event) => [event.id, event.libraryId])).toEqual([
+      ["tribe-1", perryville.id],
+      ["tribe-3", jackson.id],
+    ]);
   });
 });
 

@@ -266,6 +266,28 @@ function outletNamedByCity(venueName: string, outlets: Library[]): Library | und
   return inCity.length === 1 ? inCity[0] : undefined;
 }
 
+/**
+ * Venue-less events on some sites name their branch as a category instead
+ * (Riverside Regional MO: "Perryville", "Scott City"; Carroll & Madison AR:
+ * "Huntsville"). A category equal to an outlet's name, or to the city of
+ * exactly one outlet, pins it. Categories pointing at two or more different
+ * outlets (a system-wide program) pin nothing.
+ */
+export function outletFromCategories(
+  categories: string[],
+  outlets: Library[],
+): Library | undefined {
+  const matched = new Set<Library>();
+  for (const category of categories) {
+    const name = normalizeName(category);
+    const outlet =
+      outlets.find((candidate) => normalizeName(candidate.name) === name) ??
+      outletNamedByCity(category, outlets);
+    if (outlet) matched.add(outlet);
+  }
+  return matched.size === 1 ? [...matched][0] : undefined;
+}
+
 function isoDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -397,11 +419,13 @@ export function createTribeRestProvider(deps: TribeRestProviderDeps): EventProvi
             })
             .map((raw) => {
               const hasVenue = Boolean(raw.venueName || raw.venueZip);
-              // No venue → can't pin a branch, so main outlet (BiblioCommons
-              // convention); a venue that resolves to an unrequested outlet,
-              // or to no outlet at all (off-site), is dropped.
-              if (!hasVenue) return toStorytimeEvent(raw, mainOutlet.id);
-              const outlet = resolveTribeOutlet(raw, systemOutlets);
+              // No venue → a branch-naming category may still pin the outlet;
+              // otherwise main outlet (BiblioCommons convention). A venue or
+              // category that resolves to an unrequested outlet, or a venue
+              // that resolves to no outlet at all (off-site), is dropped.
+              const outlet = hasVenue
+                ? resolveTribeOutlet(raw, systemOutlets)
+                : (outletFromCategories(raw.categories, systemOutlets) ?? mainOutlet);
               if (!outlet || !requestedIds.has(outlet.id)) return null;
               return toStorytimeEvent(raw, outlet.id);
             })
