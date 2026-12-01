@@ -407,20 +407,6 @@ describe("createTribeRestProvider", () => {
     );
   });
 
-  test("honors a per_page carried on the registry URL", async () => {
-    const fetchText = vi.fn(async () => page([apiEvent({ id: 1 })]));
-    await createTribeRestProvider({
-      feeds: { CA0109: `${BASE}?per_page=20` },
-      fetchText,
-      findLibraryById: (id) => byId.get(id),
-      outletsForSystem: () => OUTLETS,
-    }).getEvents([CHINO.id], RANGE);
-
-    const first = new URL(fetchText.mock.calls[0][0] as string);
-    expect(first.searchParams.get("per_page")).toBe("20");
-    expect(first.searchParams.get("start_date")).toBe("2026-11-28");
-  });
-
   test("stops on an empty page even if a next url is present", async () => {
     const fetchText = vi.fn(async () => page([], { next_rest_url: `${BASE}?page=2` }));
     const events = await provider(fetchText).getEvents([CHINO.id], RANGE);

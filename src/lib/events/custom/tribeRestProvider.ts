@@ -292,16 +292,9 @@ function isoDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-/**
- * A registry URL may carry its own `per_page` (some hosts abort the chunked
- * response past ~100 KB, so a 50-event page arrives as truncated JSON);
- * otherwise the default page size applies.
- */
 function firstPageUrl(base: string, start: string, end: string): string {
   const url = new URL(base);
-  if (!url.searchParams.has("per_page")) {
-    url.searchParams.set("per_page", String(PER_PAGE));
-  }
+  url.searchParams.set("per_page", String(PER_PAGE));
   url.searchParams.set("start_date", start);
   url.searchParams.set("end_date", `${end} 23:59:59`);
   return url.toString();
