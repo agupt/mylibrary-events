@@ -22,6 +22,12 @@ import { createNyplProvider } from "./custom/nyplProvider";
 
 const FETCH_TIMEOUT_MS = 60_000; // slow vendors (LibraryCalendar ~46s) are tolerable: SWR serves stale instantly while refreshing
 
+// NYPL's API has no end-of-range filter, so one refresh pages ~60 requests
+// (14 days) to ~125 (30 days). At the default 15-minute TTL a busy NYC day
+// could send thousands of requests; 6 hours caps it at a few hundred, and
+// library calendars don't change faster than that.
+const NYPL_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
 // A browser User-Agent, not a self-identifying bot string. Communico's shared
 // libnet.info WAF (and other vendor WAFs) soft-block bot UAs — returning HTTP 200
 // with an empty/truncated event array rather than a 403 — which silently zeroed
@@ -272,6 +278,7 @@ function createCompositeProvider(): EventProvider {
         findLibraryById,
         outletsForSystem,
         persistDir: PERSIST_DIR,
+        cacheTtlMs: NYPL_CACHE_TTL_MS,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("nypl"))),
     },
