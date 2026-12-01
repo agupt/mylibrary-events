@@ -161,6 +161,21 @@ describe("parseTribeResponse", () => {
     });
   });
 
+  test("decodes numeric WordPress entities in titles (decimal, hex, padded)", () => {
+    const parsed = parseTribeResponse(
+      page([
+        apiEvent({ id: 1, title: "Tween &#038; Teen Writing Club" }),
+        apiEvent({ id: 2, title: "Science &#8220;Exploring&#8221; &#x2019;26" }),
+        apiEvent({ id: 3, title: "Bad &#99999999; entity" }),
+      ]),
+    );
+    expect(parsed.events.map((event) => event.title)).toEqual([
+      "Tween & Teen Writing Club",
+      "Science “Exploring” ’26",
+      "Bad &#99999999; entity",
+    ]);
+  });
+
   test("throws on a payload without an events array (e.g. a WP error object)", () => {
     expect(() => parseTribeResponse(JSON.stringify({ code: "rest_no_route" }))).toThrow(
       /no events array/,
@@ -226,6 +241,22 @@ describe("resolveTribeOutlet", () => {
     );
     expect(
       resolveTribeOutlet({ venueName: "Lake Gregory Regional Park", venueZip: "92399" }, OUTLETS),
+    ).toBeUndefined();
+  });
+
+  test("a venue named only by its town pins the single outlet in that city", () => {
+    // Real shapes (2026-12-01): Putnam County TN venue "Cookeville"; Preble
+    // County OH venue "Eaton", where three outlets share the city.
+    const putnam = { ...outlet("TN0108-002", "Putnam County Library", "38501"), city: "Cookeville" };
+    const algood = { ...outlet("TN0108-003", "Algood Branch Library", "38506"), city: "Algood" };
+    const eatonBranch = { ...outlet("OH0075-003", "Brooke-Gould Memorial Branch", "45320"), city: "Eaton" };
+    const eatonAdmin = { ...outlet("OH0075-011", "Preble County Administrative Branch", "45320"), city: "Eaton" };
+
+    expect(resolveTribeOutlet({ venueName: "Cookeville ", venueZip: "" }, [putnam, algood])).toBe(
+      putnam,
+    );
+    expect(
+      resolveTribeOutlet({ venueName: "Eaton", venueZip: "" }, [eatonBranch, eatonAdmin]),
     ).toBeUndefined();
   });
 });

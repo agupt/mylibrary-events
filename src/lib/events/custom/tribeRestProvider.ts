@@ -83,23 +83,33 @@ export interface TribePage {
   nextUrl: string | null;
 }
 
-const HTML_ENTITIES: Record<string, string> = {
-  "&amp;": "&",
-  "&nbsp;": " ",
-  "&quot;": '"',
-  "&#39;": "'",
-  "&#039;": "'",
-  "&apos;": "'",
-  "&lt;": "<",
-  "&gt;": ">",
-  "&#8211;": "–",
-  "&#8217;": "’",
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  nbsp: " ",
+  quot: '"',
+  apos: "'",
+  lt: "<",
+  gt: ">",
 };
+
+const MAX_CODE_POINT = 0x10ffff;
+
+/** WordPress emits numeric entities freely (&#038; &#8220; &#x2019;). */
+function decodeEntity(match: string, body: string): string {
+  if (body.startsWith("#")) {
+    const hex = body[1] === "x" || body[1] === "X";
+    const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+    return Number.isFinite(code) && code > 0 && code <= MAX_CODE_POINT
+      ? String.fromCodePoint(code)
+      : match;
+  }
+  return NAMED_ENTITIES[body] ?? match;
+}
 
 function cleanText(value: unknown): string {
   return String(value ?? "")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&(?:amp|nbsp|quot|apos|lt|gt|#39|#039|#8211|#8217);/g, (m) => HTML_ENTITIES[m])
+    .replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|amp|nbsp|quot|apos|lt|gt);/g, decodeEntity)
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -239,8 +249,21 @@ export function resolveTribeOutlet(
   return (
     candidates.find((outlet) => normalizeName(outlet.name) === venue) ??
     candidates.find((outlet) => namesOverlap(raw.venueName, outlet.name)) ??
-    byZip[0]
+    byZip[0] ??
+    outletNamedByCity(raw.venueName, outlets)
   );
+}
+
+/**
+ * Some sites name a venue by its town alone ("Cookeville" for Putnam County
+ * Library). That pins an outlet only when exactly one outlet sits in that
+ * city; a city with several (Eaton: branch + admin + local-history room) is
+ * ambiguous and stays unresolved.
+ */
+function outletNamedByCity(venueName: string, outlets: Library[]): Library | undefined {
+  const city = venueName.trim().toLowerCase();
+  const inCity = outlets.filter((outlet) => outlet.city.trim().toLowerCase() === city);
+  return inCity.length === 1 ? inCity[0] : undefined;
 }
 
 function isoDate(date: Date): string {
