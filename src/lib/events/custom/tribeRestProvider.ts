@@ -20,7 +20,8 @@ import { toWallClock } from "../time";
  * `categories` ("Library Beginners (0-5 years)", "Kids Zone (6-11 years)",
  * "Families (all ages)", "Seniors (65+)", "Adults (18+)") and topical `tags`.
  *
- * Pagination follows `next_rest_url` (same origin only) up to a page cap,
+ * Pagination follows `next_rest_url` (same site only: a www./apex or scheme
+ * variant is replayed on the registered origin) up to a page cap,
  * logging when the cap or a short count is hit — a pager is never trusted
  * silently. A failed page fails the whole load so the feed cache serves the
  * last-known-good copy instead of caching a truncated list.
@@ -246,12 +247,36 @@ function isoDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
+/**
+ * A registry URL may carry its own `per_page` (some hosts abort the chunked
+ * response past ~100 KB, so a 50-event page arrives as truncated JSON);
+ * otherwise the default page size applies.
+ */
 function firstPageUrl(base: string, start: string, end: string): string {
   const url = new URL(base);
-  url.searchParams.set("per_page", String(PER_PAGE));
+  if (!url.searchParams.has("per_page")) {
+    url.searchParams.set("per_page", String(PER_PAGE));
+  }
   url.searchParams.set("start_date", start);
   url.searchParams.set("end_date", `${end} 23:59:59`);
   return url.toString();
+}
+
+function siteHost(hostname: string): string {
+  return hostname.toLowerCase().replace(/^www\./, "");
+}
+
+/**
+ * WordPress builds `next_rest_url` from its own `home` setting, which often
+ * differs from the registered host only by `www.` or scheme (pplc.us vs
+ * www.pplc.us). Such a URL is the same site, so its path + query are replayed
+ * on the registered origin; a genuinely different host is refused (null).
+ */
+export function sameSiteNextUrl(next: string, base: string): string | null {
+  const nextUrl = new URL(next);
+  const baseUrl = new URL(base);
+  if (siteHost(nextUrl.hostname) !== siteHost(baseUrl.hostname)) return null;
+  return new URL(`${nextUrl.pathname}${nextUrl.search}`, baseUrl.origin).toString();
 }
 
 export interface TribeRestProviderDeps {
@@ -274,7 +299,6 @@ async function loadAllPages(
   end: string,
 ): Promise<TribeRawEvent[]> {
   const maxPages = deps.maxPages ?? MAX_TRIBE_PAGES;
-  const origin = new URL(base).origin;
   const events: TribeRawEvent[] = [];
   let url: string | null = firstPageUrl(base, start, end);
   let total: number | null = null;
@@ -285,10 +309,9 @@ async function loadAllPages(
     total = total ?? page.total;
     events.push(...page.events);
     if (page.events.length === 0) break;
-    url = page.nextUrl;
-    if (url !== null && new URL(url).origin !== origin) {
-      console.error(`Tribe REST: ignoring cross-origin next_rest_url ${url} from ${base}`);
-      url = null;
+    url = page.nextUrl === null ? null : sameSiteNextUrl(page.nextUrl, base);
+    if (page.nextUrl !== null && url === null) {
+      console.error(`Tribe REST: ignoring cross-origin next_rest_url ${page.nextUrl} from ${base}`);
     }
   }
   if (url !== null) {

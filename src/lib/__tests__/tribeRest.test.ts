@@ -5,6 +5,7 @@ import {
   createTribeRestProvider,
   parseTribeResponse,
   resolveTribeOutlet,
+  sameSiteNextUrl,
   tribeAgeGroups,
   type TribeRawEvent,
 } from "../events/custom/tribeRestProvider";
@@ -297,6 +298,53 @@ describe("createTribeRestProvider", () => {
     expect(events).toHaveLength(1);
     expect(error).toHaveBeenCalledWith(expect.stringMatching(/cross-origin/));
     expect(warn).toHaveBeenCalledWith(expect.stringMatching(/reported 5 events, parsed 1/));
+  });
+
+  test("replays a www/apex or http next_rest_url onto the registered origin", async () => {
+    // Real shape (pplc.us 2026-12-01): registered on www., WordPress home is the apex.
+    const wwwBase = "https://www.pplc.us/wp-json/tribe/events/v1/events";
+    const fetchText = vi.fn(async (url: string) =>
+      url.includes("page=2")
+        ? page([apiEvent({ id: 2 })])
+        : page([apiEvent({ id: 1 })], {
+            next_rest_url:
+              "http://pplc.us/wp-json/tribe/events/v1/events/?per_page=50&page=2",
+            total: 2,
+          }),
+    );
+    const events = await createTribeRestProvider({
+      feeds: { CA0109: wwwBase },
+      fetchText,
+      findLibraryById: (id) => byId.get(id),
+      outletsForSystem: () => OUTLETS,
+    }).getEvents([CHINO.id], RANGE);
+
+    expect(fetchText.mock.calls[1][0]).toBe(
+      "https://www.pplc.us/wp-json/tribe/events/v1/events/?per_page=50&page=2",
+    );
+    expect(events).toHaveLength(2);
+  });
+
+  test("sameSiteNextUrl refuses look-alike hosts", () => {
+    expect(sameSiteNextUrl("https://pplc.us.evil.example/x", "https://www.pplc.us/y")).toBeNull();
+    expect(sameSiteNextUrl("https://sub.pplc.us/x", "https://www.pplc.us/y")).toBeNull();
+    expect(sameSiteNextUrl("https://WWW.PPLC.US/x?a=1", "https://pplc.us/y")).toBe(
+      "https://pplc.us/x?a=1",
+    );
+  });
+
+  test("honors a per_page carried on the registry URL", async () => {
+    const fetchText = vi.fn(async () => page([apiEvent({ id: 1 })]));
+    await createTribeRestProvider({
+      feeds: { CA0109: `${BASE}?per_page=20` },
+      fetchText,
+      findLibraryById: (id) => byId.get(id),
+      outletsForSystem: () => OUTLETS,
+    }).getEvents([CHINO.id], RANGE);
+
+    const first = new URL(fetchText.mock.calls[0][0] as string);
+    expect(first.searchParams.get("per_page")).toBe("20");
+    expect(first.searchParams.get("start_date")).toBe("2026-11-28");
   });
 
   test("stops on an empty page even if a next url is present", async () => {
