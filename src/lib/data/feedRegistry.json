@@ -866,11 +866,12 @@
     "source": "discovered"
   },
   "CO0143": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.cccld.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on cccld.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.cccld.org/wp-json/tribe/events/v1/events",
+    "note": "Clear Creek County Library District — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 5 → REST 6 across 2 outlets; venues matched 12/12 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "CO0144": {
     "vendor": "ical",
@@ -1310,11 +1311,12 @@
     "source": "discovered"
   },
   "FL8005": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.nassaureads.com/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on nassaureads.com (30 events)",
-    "source": "discovered"
+    "url": "https://www.nassaureads.com/wp-json/tribe/events/v1/events",
+    "note": "Nassau County Public Library System — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 13 → REST 13 across 4 outlets; venues matched 23/23 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "FL8009": {
     "vendor": "ical",
@@ -1513,11 +1515,12 @@
     "source": "discovered"
   },
   "IA0148": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.dubcolib.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on dubcolib.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.dubcolib.org/wp-json/tribe/events/v1/events",
+    "note": "Dubuque County Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 23 → REST 24 across 5 outlets; venues matched 29/30 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "IA0150": {
     "vendor": "ical",
@@ -1618,11 +1621,12 @@
     "source": "discovered"
   },
   "ID0046": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.ifpl.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on ifpl.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.ifpl.org/wp-json/tribe/events/v1/events",
+    "note": "Idaho Falls Public — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 17 → REST 20 across 1 outlets; venues matched 32/32 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "ID0060": {
     "vendor": "ical",
@@ -2311,11 +2315,12 @@
     "source": "discovered"
   },
   "IN0083": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.lagrange.lib.in.us/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on lagrange.lib.in.us (30 events)",
-    "source": "discovered"
+    "url": "https://www.lagrange.lib.in.us/wp-json/tribe/events/v1/events",
+    "note": "La Grange County Public Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 3 → REST 11 across 3 outlets; venues matched 15/18 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "IN0085": {
     "vendor": "communico",
@@ -2500,11 +2505,12 @@
     "source": "discovered"
   },
   "IN0241": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.lowellpl.lib.in.us/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on lowellpl.lib.in.us (30 events)",
-    "source": "discovered"
+    "url": "https://www.lowellpl.lib.in.us/wp-json/tribe/events/v1/events",
+    "note": "Lowell Public Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 26 → REST 32 across 3 outlets; venues matched 37/37 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "KS0091": {
     "vendor": "ical",
@@ -2674,18 +2680,20 @@
     "source": "discovered"
   },
   "LA0012": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.cameron.lib.la.us/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on cameron.lib.la.us (30 events)",
-    "source": "discovered"
+    "url": "https://www.cameron.lib.la.us/wp-json/tribe/events/v1/events",
+    "note": "Cameron Parish Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 11 → REST 11 across 5 outlets; no venues; branch from category or main outlet; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "LA0020": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.library.beau.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on library.beau.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.library.beau.org/wp-json/tribe/events/v1/events",
+    "note": "Beauregard Parish Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 6 → REST 8 across 2 outlets; venues matched 12/12 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "LA0021": {
     "vendor": "ical",
@@ -3405,11 +3413,12 @@
     "source": "discovered"
   },
   "MN0055": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.jclmn.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on jclmn.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.jclmn.org/wp-json/tribe/events/v1/events",
+    "note": "Jackson County Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 6 → REST 12 across 3 outlets; venues matched 16/16 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MN0057": {
     "vendor": "ical",
@@ -3433,11 +3442,12 @@
     "source": "discovered"
   },
   "MN0107": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.wasecalesueurlibraries.com/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on wasecalesueurlibraries.com (30 events)",
-    "source": "discovered"
+    "url": "https://www.wasecalesueurlibraries.com/wp-json/tribe/events/v1/events",
+    "note": "Waseca-Le Sueur Regional Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 14 → REST 19 across 7 outlets; venues matched 45/47 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MN0145": {
     "vendor": "ical",
@@ -3550,11 +3560,12 @@
     "source": "discovered"
   },
   "MO0116": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.texascountylibrary.lib.mo.us/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on texascountylibrary.lib.mo.us (30 events)",
-    "source": "discovered"
+    "url": "https://www.texascountylibrary.lib.mo.us/wp-json/tribe/events/v1/events",
+    "note": "Texas County Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (7 VEVENTs); 14-day kid events iCal 1 → REST 1 across 1 outlets; venues matched 1/1 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MO0125": {
     "vendor": "communico",
@@ -3564,11 +3575,12 @@
     "source": "discovered"
   },
   "MO0128": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.riversideregionallibrary.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on riversideregionallibrary.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.riversideregionallibrary.org/wp-json/tribe/events/v1/events",
+    "note": "Riverside Regional Library — WordPress The Events Calendar REST API (verified 2026-12-01: the ?ical=1 export now returns HTTP 403; 14-day kid events iCal 0 → REST 39 across 6 outlets; no venues; branch from category or main outlet; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MO0137": {
     "vendor": "libcal",
@@ -4794,11 +4806,12 @@
     "source": "discovered"
   },
   "OH0075": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.preblelibrary.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on preblelibrary.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.preblelibrary.org/wp-json/tribe/events/v1/events",
+    "note": "Preble County District Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 14 → REST 14 across 5 outlets; venues matched 16/29 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "OH0077": {
     "vendor": "libcal",
@@ -4927,11 +4940,12 @@
     "source": "discovered"
   },
   "OH0189": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.sciotolibrary.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on sciotolibrary.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.sciotolibrary.org/wp-json/tribe/events/v1/events",
+    "note": "Portsmouth Public Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 12 → REST 12 across 5 outlets; venues matched 30/30 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "OH0190": {
     "vendor": "communico",
@@ -5181,25 +5195,28 @@
     "source": "discovered"
   },
   "PA0237": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.snydercountylibraries.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on snydercountylibraries.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.snydercountylibraries.org/wp-json/tribe/events/v1/events",
+    "note": "Snyder County Libraries, Inc. — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 5 → REST 14 across 2 outlets; venues matched 5/5 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "PA0269": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.osterhout.info/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on osterhout.info (30 events)",
-    "source": "discovered"
+    "url": "https://www.osterhout.info/wp-json/tribe/events/v1/events",
+    "note": "Osterhout Free Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (14 VEVENTs); 14-day kid events iCal 0 → REST 0 — the window held only Teens/Adults-labeled programs; venues matched 8/8 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "PA0288": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.monroepl.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on monroepl.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.monroepl.org/wp-json/tribe/events/v1/events",
+    "note": "Eastern Monroe Public Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 21 → REST 28 across 2 outlets; venues matched 30/31 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "PA0291": {
     "vendor": "ical",
@@ -5351,11 +5368,12 @@
     "source": "discovered"
   },
   "SC0011": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.chesterlibsc.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on chesterlibsc.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.chesterlibsc.org/wp-json/tribe/events/v1/events",
+    "note": "Chester County Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 20 → REST 22 across 3 outlets; venues matched 32/32 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "SC0012": {
     "vendor": "libcal",
@@ -5412,11 +5430,12 @@
     "source": "discovered"
   },
   "SC0038": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.unionlibrary.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on unionlibrary.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.unionlibrary.org/wp-json/tribe/events/v1/events",
+    "note": "Union County Library System — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 3 → REST 3 across 1 outlets; venues matched 6/6 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "SC0040": {
     "vendor": "ical",
@@ -5591,11 +5610,12 @@
     "source": "discovered"
   },
   "TX0141": {
-    "vendor": "ical",
+    "vendor": "tribe",
     "status": "active",
-    "url": "https://www.laredolibrary.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-    "note": "WordPress tribe_events iCal on laredolibrary.org (30 events)",
-    "source": "discovered"
+    "url": "https://www.laredolibrary.org/wp-json/tribe/events/v1/events",
+    "note": "Laredo Public Library — WordPress The Events Calendar REST API (verified 2026-12-01: replaces the ?ical=1 export (30 VEVENTs, the export's ~30 cap); 14-day kid events iCal 23 → REST 28 across 4 outlets; venues matched 36/36 to IMLS outlets; no WAF, browser UA)",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "TX0142": {
     "vendor": "ical",
