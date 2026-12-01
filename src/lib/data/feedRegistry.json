@@ -4655,12 +4655,12 @@
     "source": "discovered"
   },
   "NY0778": {
-    "vendor": "snapshot",
+    "vendor": "nypl",
     "status": "active",
-    "url": "https://www.nypl.org",
-    "note": "NYPL — Imperva-walled SSR; served from browser-scraped snapshot (scripts/scrapeNyplSnapshot.mjs, refreshed by data-refresh workflow)",
+    "url": "https://scout.nypl.org/api/graphql?query=%7B__typename%7D",
+    "note": "NYPL — live public GraphQL events API (POST scout.nypl.org/api/graphql, CalendarEventList, audience=kids); replaces the Imperva-era browser snapshot. URL carries a GET-able {__typename} query so /analysis reachability works (bare GET → 400); the adapter POSTs to origin+path.",
     "source": "verified",
-    "verifiedAt": "2026-07"
+    "verifiedAt": "2026-11-30"
   },
   "NY0784": {
     "vendor": "libcal",

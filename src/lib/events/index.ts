@@ -18,7 +18,7 @@ import { createEventsCalendarProvider } from "./custom/eventsCalendarProvider";
 import { createTribeRestProvider } from "./custom/tribeRestProvider";
 import { createIcsProvider } from "./libcal/provider";
 import { createLibcalRssProvider } from "./libcal/rssProvider";
-import { createSnapshotProvider } from "./snapshot/provider";
+import { createNyplProvider } from "./custom/nyplProvider";
 
 const FETCH_TIMEOUT_MS = 60_000; // slow vendors (LibraryCalendar ~46s) are tolerable: SWR serves stale instantly while refreshing
 
@@ -265,13 +265,15 @@ function createCompositeProvider(): EventProvider {
       systemKeys: new Set(Object.keys(activeFeedsByVendor("tribe"))),
     },
     {
-      // Bot-walled sites served from cron-scraped snapshots (NYPL)
-      provider: createSnapshotProvider({
-        feeds: activeFeedsByVendor("snapshot"),
+      // New York Public Library — public GraphQL events API (scout.nypl.org)
+      provider: createNyplProvider({
+        feeds: activeFeedsByVendor("nypl"),
+        postJson,
         findLibraryById,
+        outletsForSystem,
         persistDir: PERSIST_DIR,
       }),
-      systemKeys: new Set(Object.keys(activeFeedsByVendor("snapshot"))),
+      systemKeys: new Set(Object.keys(activeFeedsByVendor("nypl"))),
     },
   ];
 

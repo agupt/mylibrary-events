@@ -83,7 +83,7 @@ interface EventProvider {
 | `communico/` | Communico | unauthenticated `eeventcaldata` JSON | structured `ages` field | `location` field |
 | `custom/bklynProvider` | Brooklyn PL (Drupal+Solr) | custom search JSON | `ss_event_age` taxonomy | `ss_event_location` |
 | `custom/flpProvider` | Free Library of Philadelphia | Cloudflare-exempt RSS (`rss/eventsrss.cfm?age=`) | which age feed it appeared in (stacked + merged) | " - Branch" title suffix |
-| `snapshot/` | bot-walled SSR (NYPL) | cron-scraped JSON snapshot | audience column ("Infant (0-18 months)") | location column; Schwarzman → `-002` |
+| `custom/nyplProvider` | New York Public Library | public GraphQL `CalendarEventList` (`scout.nypl.org/api/graphql`, `audience=kids`, blind-paginated) | `audienceInterest` labels ("Infant (0-18 months)" → numeric range mapping) | location name, then `/locations/<slug>`; online/unlisted locations dropped |
 | `mockEventProvider` | — | deterministic (FNV-1a hash) | — | **tests only, never runtime** |
 
 Shared machinery: `nameMatch.ts` (ONE branch-name matcher for all adapters, folding diacritics and okina so "Hawaiʻi" ≡ "Hawaii"), `classify.ts` (audience/type mapping — numeric age ranges
@@ -179,21 +179,20 @@ render identically.
 | Layer | Store | Freshness |
 |---|---|---|
 | Seed data (IMLS libraries, GeoNames zips) | committed JSON in `src/lib/data/generated/`, loaded via `fs` and cached in process memory | IMLS: annual release; zips: quarterly is plenty (`npm run data:import`) |
-| Feed registry + domains + detection + snapshots | committed JSON, same loading | weekly cron (see below) |
+| Feed registry + domains + detection | committed JSON, same loading | weekly cron (see below) |
 | **Events** | *never stored* — pulled live from vendor feeds per request, cached in memory 15 min per feed URL | real-time within the cache TTL |
 
 **How events sync: dynamic pull-through, not a cron.** When a request
 needs events for Oakland, the composite provider fetches Oakland's feed
 *at that moment* (or serves the ≤15-min-old in-memory copy). There is no
-events database to keep in sync and nothing to backfill. The one
-exception is bot-walled sites (NYPL): a **daily cron** runs a headless
-browser (`scripts/scrapeNyplSnapshot.mjs`) and commits a JSON snapshot
-the `snapshot` adapter serves from disk.
+events database to keep in sync and nothing to backfill. (NYPL used to
+be the one exception — a daily headless-browser snapshot — until its
+public GraphQL events API replaced it on 2026-11-30.)
 
 **Recurring updates.** `.github/workflows/data-refresh.yml`:
-daily → NYPL snapshot; weekly → findDomains → detectPlatforms →
-activate (LibCal + Communico) → verify → coverage harness + report; both
-jobs commit to `main`, so every deploy ships current registry data.
+weekly → findDomains → detectPlatforms →
+activate (LibCal + Communico) → verify → coverage harness + report; the
+job commits to `main`, so every deploy ships current registry data.
 
 **Where to deploy cheapest.** Requirements: one small always-on Node
 process, filesystem reads, outbound HTTP, ~256–512 MB RAM. Ranked:
@@ -240,9 +239,10 @@ window Cloudflare keeps serving edge-cached responses anyway.
 reach: (a) libraries cancel/add events same-day — a daily copy shows
 kids' events that were cancelled at breakfast; (b) it turns stateless
 pull-through into a stateful pipeline (store, backfill, monitor) for no
-gain; (c) vendor load is already bounded by the three cache layers. The
-one place daily sync is *forced* on us is bot-walled sites (NYPL
-snapshot), and that's exactly the cron in `data-refresh.yml`.
+gain; (c) vendor load is already bounded by the three cache layers. If a
+bot-walled site with no exempt endpoint ever forces a daily sync, it
+gets its own job in `data-refresh.yml` (NYPL needed one until its
+GraphQL API was found).
 
 **Why not AWS?** AWS is fine — the earlier ranking was about cost/effort
 shape, not vendor. On AWS specifically:

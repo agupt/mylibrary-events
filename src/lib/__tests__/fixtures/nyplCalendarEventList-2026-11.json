@@ -1,0 +1,229 @@
+{
+  "data": {
+    "calendarEventList": {
+      "items": [
+        {
+          "title": "Little Movers Playdate",
+          "slug": "/events/programs/2026/11/02/little-movers-playdate",
+          "date": {
+            "timeStart": "1796050800",
+            "timeEnd": "1796054400"
+          },
+          "summary": "Come play and make new friends at Little Movers Playdate! This play program is for caregivers and children who are new walkers/toddlers and are ready to engage ",
+          "audience": "Children",
+          "audienceInterest": [
+            {
+              "id": "1449",
+              "name": "Toddlers (18-36 months)"
+            },
+            {
+              "id": "233",
+              "name": "Parents/Caregivers"
+            }
+          ],
+          "series": [
+            {
+              "id": "1751",
+              "name": "Early Literacy"
+            }
+          ],
+          "locations": [
+            {
+              "id": "101",
+              "name": "Morris Park Library",
+              "room": "",
+              "externalLocation": "",
+              "path": "/locations/morris-park"
+            }
+          ],
+          "registration": {
+            "method": "fcfs",
+            "status": "confirmed",
+            "displayText": "First come, first served"
+          },
+          "eventFormat": "in_person"
+        },
+        {
+          "title": "Toddler Open Play",
+          "slug": "/events/programs/2026/11/02/toddler-open-play",
+          "date": {
+            "timeStart": "1796050800",
+            "timeEnd": "1796058000"
+          },
+          "summary": "Join us for a library playdate and meet other caregivers as we explore developmentally appropriate play materials in a safe, warm, and joyful environment.",
+          "audience": "Children",
+          "audienceInterest": [
+            {
+              "id": "1447",
+              "name": "Children"
+            },
+            {
+              "id": "1448",
+              "name": "Infant (0-18 months)"
+            },
+            {
+              "id": "1449",
+              "name": "Toddlers (18-36 months)"
+            },
+            {
+              "id": "1450",
+              "name": "Pre-schoolers (3-5 years)"
+            }
+          ],
+          "series": [],
+          "locations": [
+            {
+              "id": "96",
+              "name": "Kips Bay Library",
+              "room": "Children's Room",
+              "externalLocation": "",
+              "path": "/locations/kips-bay"
+            }
+          ],
+          "registration": {
+            "method": "none",
+            "status": "confirmed",
+            "displayText": ""
+          },
+          "eventFormat": "in_person"
+        },
+        {
+          "title": "Lapsit Storytime: Baby and Me",
+          "slug": "/events/programs/2026/11/09/lapsit-storytime-baby-and-me",
+          "date": {
+            "timeStart": "1796052600",
+            "timeEnd": "1796054400"
+          },
+          "summary": "Books, songs & gentle movement for our littlest learners. Come prepared to sit with your child on your lap. Best for children who are pre-walkers and who prefer",
+          "audience": "Children",
+          "audienceInterest": [
+            {
+              "id": "233",
+              "name": "Parents/Caregivers"
+            },
+            {
+              "id": "1447",
+              "name": "Children"
+            }
+          ],
+          "series": [
+            {
+              "id": "1751",
+              "name": "Early Literacy"
+            }
+          ],
+          "locations": [
+            {
+              "id": "100",
+              "name": "Stavros Niarchos Foundation Library (SNFL)",
+              "room": "Children's Center",
+              "externalLocation": "",
+              "path": "/locations/snfl"
+            },
+            {
+              "id": "2120",
+              "name": "Children's Center (SNFL)",
+              "room": "",
+              "externalLocation": "",
+              "path": "/locations/snfl/childrens"
+            }
+          ],
+          "registration": {
+            "method": "phone_in_person",
+            "status": "confirmed",
+            "displayText": "Register by phone or in person"
+          },
+          "eventFormat": "in_person"
+        },
+        {
+          "title": "Kids & Caregivers Connect",
+          "slug": "/events/programs/2026/10/05/kids-caregivers-connect-0",
+          "date": {
+            "timeStart": "1796052600",
+            "timeEnd": "1796056200"
+          },
+          "summary": "Join us at the Library for an opportunity for kids and caregivers to connect while playing with age appropriate materials. Each week there will be a variety of ",
+          "audience": "Children",
+          "audienceInterest": [
+            {
+              "id": "1448",
+              "name": "Infant (0-18 months)"
+            },
+            {
+              "id": "1449",
+              "name": "Toddlers (18-36 months)"
+            },
+            {
+              "id": "1452",
+              "name": "Families"
+            },
+            {
+              "id": "233",
+              "name": "Parents/Caregivers"
+            }
+          ],
+          "series": [],
+          "locations": [
+            {
+              "id": "73",
+              "name": "Inwood Library–Joseph and Sheila Rosenblatt Building",
+              "room": "Children's Program Room",
+              "externalLocation": "",
+              "path": "/locations/inwood"
+            }
+          ],
+          "registration": {
+            "method": "none",
+            "status": "confirmed",
+            "displayText": ""
+          },
+          "eventFormat": "in_person"
+        },
+        {
+          "title": "NYPL After School",
+          "slug": "/events/programs/2026/12/01/nypl-after-school-8",
+          "date": {
+            "timeStart": "1796327100",
+            "timeEnd": "1796337900"
+          },
+          "summary": "NYPL After School is a free drop-in program for kids ages 6–12 that takes place after regular school hours on Mondays through Thursdays.",
+          "audience": "Children",
+          "audienceInterest": [
+            {
+              "id": "1447",
+              "name": "Children"
+            },
+            {
+              "id": "1451",
+              "name": "School Age (6-12 years)"
+            }
+          ],
+          "series": [],
+          "locations": [
+            {
+              "id": "39",
+              "name": "125th Street Library",
+              "room": "",
+              "externalLocation": "",
+              "path": "/locations/125th-street"
+            }
+          ],
+          "registration": {
+            "method": "none",
+            "status": "confirmed",
+            "displayText": ""
+          },
+          "eventFormat": "in_person"
+        }
+      ],
+      "pageInfo": {
+        "totalItems": 3958,
+        "startItem": 1,
+        "endItem": 5,
+        "limit": 24,
+        "pageNumber": 1,
+        "pageCount": 165
+      }
+    }
+  }
+}

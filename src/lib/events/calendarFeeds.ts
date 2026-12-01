@@ -17,7 +17,7 @@ export type FeedVendor =
   | "lapl"
   | "eventscalendar"
   | "tribe"
-  | "snapshot";
+  | "nypl";
 
 export interface FeedEntry {
   vendor: FeedVendor;
@@ -29,7 +29,7 @@ export interface FeedEntry {
   status: "active" | "detected";
   /**
    * verified   — confirmed by a human (or an engineered integration like
-   *              the Brooklyn adapter / NYPL snapshot); automation must
+   *              the Brooklyn / NYPL adapters); automation must
    *              NEVER modify or delete these entries
    * discovered — written by the discovery/activation scripts, which may
    *              freely update them on later runs
