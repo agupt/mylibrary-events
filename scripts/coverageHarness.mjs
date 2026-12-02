@@ -13,6 +13,7 @@
  * Usage: node scripts/coverageHarness.mjs
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { humanActionFor, stageForSystem } from "./lib/coverageStages.mjs";
 
 const EARTH_RADIUS_MILES = 3958.8;
 const GRID_DEGREES = 1;
@@ -26,15 +27,13 @@ const domains = readJson("src/lib/data/generated/domains.json", {});
 const platformDetection = readJson("src/lib/data/generated/platformDetection.json", {});
 const registry = JSON.parse(readFileSync("src/lib/data/feedRegistry.json", "utf8"));
 
-const SLUG_PROBE_MIN_OUTLETS = 3; // what discoverFeeds.mjs has been run with
-
 const statusOf = (library) => registry[library.id.split("-")[0]]?.status ?? "none";
 const vendorOf = (library) => registry[library.id.split("-")[0]]?.vendor ?? null;
 
 // ---------- Part 1: library coverage ----------
 const systems = new Map();
 const byState = new Map();
-const libraryCounts = { active: 0, detected: 0, none: 0 };
+const libraryCounts = { active: 0, detected: 0, "no-calendar": 0, none: 0 };
 
 for (const library of libraries) {
   const status = statusOf(library);
@@ -65,39 +64,16 @@ for (const library of libraries) {
 const systemList = [...systems.values()];
 
 // ---------- Decision-tree pipeline: one branch per system ----------
-// Every branch is a debug point with a named human/engineering action.
-const HUMAN_ACTIONS = {
-  serving: "— (events flowing)",
-  "calendar-id-needed": "Open the LibCal instance, pick the events calendar, add its id to the registry",
-  "identity-collision": "Adjudicate which system owns the instance (same-named systems in different states)",
-  "feed-empty": "Instance verified but feed has no items — check for a different public calendar",
-  "feed-unverified": "Re-verify feed (possible WAF block at probe time)",
-  "no-platform-found": "Domain read, no known vendor fingerprint — inspect site, identify platform or scope a site scraper",
-  "site-unreachable": "Confirm the domain is right / site is up",
-  "domain-unknown-probed": "Slug guessing failed and official website unknown — run findDomains for this system",
-  "never-probed": "Not yet examined (small system) — extend findDomains/detectPlatforms coverage",
-};
-
-function stageForSystem(system) {
-  const entry = registry[system.systemKey];
-  if (entry?.status === "active") return "serving";
-
-  const detected = platformDetection[system.systemKey];
-  if (detected?.resolution && !["already-active", "activated", "error"].includes(detected.resolution)) {
-    return detected.resolution; // adapter-needed:<vendor>, no-platform-found, calendar-id-needed, feed-empty, feed-unverified, site-unreachable
-  }
-  if (entry?.status === "detected") {
-    if (/collision/i.test(entry.note ?? "")) return "identity-collision";
-    return entry.vendor === "libcal" ? "calendar-id-needed" : "feed-empty";
-  }
-  if (system.systemKey in domains) return "no-platform-found";
-  if (system.outlets >= SLUG_PROBE_MIN_OUTLETS) return "domain-unknown-probed";
-  return "never-probed";
-}
-
+// Every branch is a debug point with a named human/engineering action
+// (branches + actions live in lib/coverageStages.mjs).
 const pipeline = new Map();
 for (const system of systemList) {
-  const stage = stageForSystem(system);
+  const stage = stageForSystem({
+    entry: registry[system.systemKey],
+    detection: platformDetection[system.systemKey],
+    hasDomain: system.systemKey in domains,
+    outlets: system.outlets,
+  });
   system.stage = stage;
   const bucket = pipeline.get(stage) ?? { stage, systems: 0, libraries: 0 };
   pipeline.set(stage, {
@@ -110,17 +86,14 @@ const pipelineRows = [...pipeline.values()]
   .sort((a, b) => b.libraries - a.libraries)
   .map((row) => ({
     ...row,
-    humanAction:
-      HUMAN_ACTIONS[row.stage] ??
-      (row.stage.startsWith("adapter-needed:")
-        ? `Build ${row.stage.split(":")[1]} adapter (unlocks every system on it; worst case a scraper)`
-        : "Investigate"),
+    humanAction: humanActionFor(row.stage),
   }));
 
 const systemCounts = {
   total: systemList.length,
   active: systemList.filter((s) => s.status === "active").length,
   detected: systemList.filter((s) => s.status === "detected").length,
+  "no-calendar": systemList.filter((s) => s.status === "no-calendar").length,
   none: systemList.filter((s) => s.status === "none").length,
 };
 const byVendor = {};
@@ -287,7 +260,8 @@ Data: IMLS PLS FY2022 (${libraries.length.toLocaleString()} library outlets, ${s
 |---|---|---|---|
 | Active (live events served) | ${libraryCounts.active.toLocaleString()} | ${pct(libraryCounts.active, libraries.length)} | ${systemCounts.active} |
 | Detected (vendor found, needs config) | ${libraryCounts.detected.toLocaleString()} | ${pct(libraryCounts.detected, libraries.length)} | ${systemCounts.detected} |
-| No coverage | ${libraryCounts.none.toLocaleString()} | ${pct(libraryCounts.none, libraries.length)} | ${systemCounts.none} |
+| No public calendar (verified by hand) | ${libraryCounts["no-calendar"].toLocaleString()} | ${pct(libraryCounts["no-calendar"], libraries.length)} | ${systemCounts["no-calendar"]} |
+| No coverage |${libraryCounts.none.toLocaleString()} | ${pct(libraryCounts.none, libraries.length)} | ${systemCounts.none} |
 
 ## Pipeline decision tree — where each system is stuck and who can unblock it
 

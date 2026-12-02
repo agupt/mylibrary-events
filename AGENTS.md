@@ -60,7 +60,7 @@ Tests live in `src/lib/__tests__/` (fixtures under `fixtures/`); `dataIntegrity.
 - `GET /api/libraries/<id>/analysis` — per-library coverage + live feed probe (event counts, type/age distribution, feed reachability — a blocked feed reports `feedReachable: false`, never "0 events").
 - `/status` — dashboard: stat tiles, Albers-projected US dot map (`albersProjection.ts`, dots colored by coverage status; AK/HI noted, not mapped), vendor/state tables. Server-rendered, `force-dynamic`.
 
-Feed registry semantics: `active` = URL verified and serving events; `detected` = vendor platform identified but needs manual config (usually a LibCal calendar id). LibCal discovery caveat: LibCal is dominated by universities — any slug match must pass the academic-marker title check or it's a false positive (Trinity County vs Trinity University).
+Feed registry semantics: `active` = URL verified and serving events; `detected` = vendor platform identified but needs manual config (usually a LibCal calendar id); `no-calendar` = a human verified the website publishes no events calendar (always `source:"verified"` + `verifiedAt` + `note`, no vendor/url; harness branch `no-calendar-published`, excluded from expansion targets; re-check yearly). No entry at all means unknown — never conflate it with `no-calendar`. LibCal discovery caveat: LibCal is dominated by universities — any slug match must pass the academic-marker title check or it's a false positive (Trinity County vs Trinity University).
 
 ## LibCal activation pipeline
 

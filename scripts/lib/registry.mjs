@@ -17,12 +17,13 @@ export function isVerified(registry, systemKey) {
 }
 
 /**
- * Applies script changes and persists. `updates` maps systemKey → entry
- * (source forced to "discovered") or → null to delete. Updates targeting
- * verified entries are ignored with a warning.
+ * Pure merge of script updates into a registry (input is not mutated).
+ * `updates` maps systemKey → entry (source forced to "discovered") or →
+ * null to delete. Updates targeting verified entries — including
+ * hand-verified status:"no-calendar" facts — are skipped and counted.
  */
-export function writeDiscovered(updates) {
-  const registry = readRegistry();
+export function applyDiscovered(registry, updates) {
+  const next = { ...registry };
   let ignored = 0;
   for (const [systemKey, entry] of Object.entries(updates)) {
     if (isVerified(registry, systemKey)) {
@@ -30,11 +31,17 @@ export function writeDiscovered(updates) {
       continue;
     }
     if (entry === null) {
-      delete registry[systemKey];
+      delete next[systemKey];
     } else {
-      registry[systemKey] = { ...entry, source: "discovered" };
+      next[systemKey] = { ...entry, source: "discovered" };
     }
   }
+  return { registry: next, ignored };
+}
+
+/** Applies script changes (see applyDiscovered) and persists. */
+export function writeDiscovered(updates) {
+  const { registry, ignored } = applyDiscovered(readRegistry(), updates);
   writeFileSync(
     REGISTRY_PATH,
     JSON.stringify(Object.fromEntries(Object.entries(registry).sort()), null, 1),

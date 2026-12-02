@@ -1,7 +1,15 @@
-import type { FeedEntry, FeedVendor } from "./events/calendarFeeds";
+import type { FeedEntry, FeedStatus, FeedVendor } from "./events/calendarFeeds";
 import type { Library } from "./types";
 
-export type CoverageStatus = "active" | "detected" | "none";
+/**
+ * A registry status, or "none" = no registry entry (unknown — never
+ * claimed either way). "no-calendar" is the verified opposite: a human
+ * confirmed the library publishes no calendar, so it is not an
+ * expansion target.
+ */
+export type CoverageStatus = FeedStatus | "none";
+
+type StatusCounts = Record<CoverageStatus, number>;
 
 export interface LibraryCoverage {
   library: Library;
@@ -27,8 +35,8 @@ export interface StateCoverage {
 }
 
 export interface CoverageSummary {
-  libraries: { total: number; active: number; detected: number; none: number };
-  systems: { total: number; active: number; detected: number; none: number };
+  libraries: { total: number } & StatusCounts;
+  systems: { total: number } & StatusCounts;
   byVendor: Record<string, { systems: number; libraries: number }>;
   byState: StateCoverage[];
   topUncoveredSystems: SystemInfo[];
@@ -61,7 +69,7 @@ export function computeCoverage(
   const systems = new Map<string, SystemInfo>();
   const byState = new Map<string, StateCoverage>();
   const byVendor: Record<string, { systems: number; libraries: number }> = {};
-  const counts = { active: 0, detected: 0, none: 0 };
+  const counts: StatusCounts = { active: 0, detected: 0, "no-calendar": 0, none: 0 };
 
   for (const coverage of perLibrary) {
     counts[coverage.status] += 1;
@@ -112,6 +120,7 @@ export function computeCoverage(
       total: systemList.length,
       active: systemList.filter((s) => s.status === "active").length,
       detected: systemList.filter((s) => s.status === "detected").length,
+      "no-calendar": systemList.filter((s) => s.status === "no-calendar").length,
       none: systemList.filter((s) => s.status === "none").length,
     },
     byVendor,

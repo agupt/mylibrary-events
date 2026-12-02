@@ -117,6 +117,7 @@ describe("activeSystemsFrom", () => {
       CA0114: { status: "active" },
       AK0094: { status: "active" },
       NY0562: { status: "detected" },
+      MN0051: { status: "no-calendar", source: "verified" }, // never probed
       TX0120: { status: "active" }, // no outlets in the directory
       bad: { status: "active" },
     };
@@ -126,6 +127,7 @@ describe("activeSystemsFrom", () => {
       { id: "AK0094-004" },
       { id: "AK0094-003" },
       { id: "NY0562-002" },
+      { id: "MN0051-002" },
       { id: "garbage" },
       null,
     ];

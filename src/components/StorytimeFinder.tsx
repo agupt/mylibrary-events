@@ -12,6 +12,7 @@ import {
 import { MAX_LIBRARIES_PER_REQUEST } from "@/lib/constants";
 import { dateRangeForPreset } from "@/lib/datePresets";
 import { filterEvents } from "@/lib/filterEvents";
+import { partitionMissingFeeds } from "@/lib/missingFeeds";
 import type { Library, LocationMatch, StorytimeEvent } from "@/lib/types";
 import type { ActiveFilters } from "./EventFilterBar";
 import { EventFilterBar } from "./EventFilterBar";
@@ -101,6 +102,8 @@ export function StorytimeFinder() {
   const [match, setMatch] = useState<LocationMatch | null>(null);
   const [events, setEvents] = useState<StorytimeEvent[]>([]);
   const [libraryIdsWithoutFeed, setLibraryIdsWithoutFeed] = useState<string[]>([]);
+  const [libraryIdsWithoutPublicCalendar, setLibraryIdsWithoutPublicCalendar] =
+    useState<string[]>([]);
   const [filters, setFilters] = useState<ActiveFilters>(NO_FILTERS);
   const [radius, setRadius] = useState<number>(DEFAULT_RADIUS);
   const [searchOutcome, setSearchOutcome] = useState<SearchOutcome | null>(null);
@@ -186,19 +189,23 @@ export function StorytimeFinder() {
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loading flag for a location/radius-driven refetch; cleared in finally()
     setIsLoadingEvents(true);
-    fetchJson<{ events: StorytimeEvent[]; libraryIdsWithoutFeed: string[] }>(
-      `/api/events?libraryIds=${ids.join(",")}`,
-    )
+    fetchJson<{
+      events: StorytimeEvent[];
+      libraryIdsWithoutFeed: string[];
+      libraryIdsWithoutPublicCalendar?: string[];
+    }>(`/api/events?libraryIds=${ids.join(",")}`)
       .then((calendar) => {
         if (seq !== fetchSeq.current) return;
         setEvents(calendar.events);
         setLibraryIdsWithoutFeed(calendar.libraryIdsWithoutFeed);
+        setLibraryIdsWithoutPublicCalendar(calendar.libraryIdsWithoutPublicCalendar ?? []);
         reportOnce(calendar, false);
       })
       .catch(() => {
         if (seq !== fetchSeq.current) return;
         setEvents([]);
         setLibraryIdsWithoutFeed([]);
+        setLibraryIdsWithoutPublicCalendar([]);
         reportOnce({ events: [], libraryIdsWithoutFeed: [] }, true);
       })
       .finally(() => {
@@ -244,6 +251,13 @@ export function StorytimeFinder() {
   }, [events, filters, scopeIds]);
 
   const missingFeedInScope = libraryIdsWithoutFeed.filter((id) => scopeIds.has(id));
+  const { noPublicCalendar, notConnected } = partitionMissingFeeds(
+    libraryIdsWithoutFeed,
+    libraryIdsWithoutPublicCalendar,
+    scopeIds,
+  );
+  const namesOf = (ids: string[]) =>
+    ids.map((id) => librariesById.get(id)?.name ?? id).join(", ");
   const showNoLocationFeedback =
     searchOutcome === "not-found" || searchOutcome === "ambiguous";
   // Real absence (nothing in scope at all), not "filters too narrow" — the
@@ -324,16 +338,20 @@ export function StorytimeFinder() {
                 onChange={changeFilters}
               />
             </div>
-            {missingFeedInScope.length > 0 && (
+            {notConnected.length > 0 && (
               <p className="rounded-xl border border-amber-200/70 bg-amber-50/80 px-3 py-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
                 No public calendar feed is connected yet for:{" "}
-                {missingFeedInScope
-                  .map((id) => librariesById.get(id)?.name ?? id)
-                  .join(", ")}
-                . Check their websites for events.
+                {namesOf(notConnected)}. Check their websites for events.
               </p>
             )}
-            {missingFeedInScope.length > 0 && (
+            {noPublicCalendar.length > 0 && (
+              <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+                {namesOf(noPublicCalendar)}{" "}
+                {noPublicCalendar.length === 1 ? "doesn't" : "don't"} publish an
+                online events calendar.
+              </p>
+            )}
+            {notConnected.length > 0 && (
               <FeedbackBox
                 key={`no-feed-${searchId}`}
                 context="no-feed"

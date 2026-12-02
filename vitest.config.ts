@@ -13,6 +13,8 @@ export default defineConfig({
       // Growth observer (docs/growth-agent/phase1-impact.md §2). Must stay
       // offline: data-refresh runs `npm test` weekly.
       "scripts/growth/**/*.test.{ts,mjs}",
+      // Pure script helpers (registry write guard, coverage decision tree).
+      "scripts/lib/**/*.test.mjs",
     ],
     environment: "node",
     coverage: {

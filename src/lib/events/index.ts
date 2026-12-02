@@ -325,3 +325,8 @@ export function getEventProvider(): EventProvider {
 export function hasCalendarFeed(libraryId: string): boolean {
   return getFeedEntry(libraryId.split("-")[0])?.status === "active";
 }
+
+/** True if a human verified the library's system publishes no calendar. */
+export function publishesNoCalendar(libraryId: string): boolean {
+  return getFeedEntry(libraryId.split("-")[0])?.status === "no-calendar";
+}
