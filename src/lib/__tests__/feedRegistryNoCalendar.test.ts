@@ -5,7 +5,7 @@ import {
   getFeedRegistry,
   type FeedVendor,
 } from "../events/calendarFeeds";
-import { hasCalendarFeed } from "../events";
+import { hasCalendarFeed, publishesNoCalendar } from "../events";
 
 const ALL_VENDORS: FeedVendor[] = [
   "bibliocommons", "libcal", "ical", "communico", "bklyn", "flp", "sfpl",
@@ -39,6 +39,8 @@ describe('feed registry status "no-calendar"', () => {
 
   test("a no-calendar system has no calendar feed and is never served by any vendor", () => {
     expect(hasCalendarFeed("MN0051-002")).toBe(false);
+    expect(publishesNoCalendar("MN0051-002")).toBe(true);
+    expect(publishesNoCalendar("MN0041-002")).toBe(false); // active (Hennepin)
     for (const vendor of ALL_VENDORS) {
       expect(activeFeedsByVendor(vendor)).not.toHaveProperty("MN0051");
     }

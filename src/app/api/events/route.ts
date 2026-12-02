@@ -6,7 +6,7 @@ import {
   EVENT_TYPES,
   MAX_LIBRARIES_PER_REQUEST,
 } from "@/lib/constants";
-import { getEventProvider, hasCalendarFeed } from "@/lib/events";
+import { getEventProvider, hasCalendarFeed, publishesNoCalendar } from "@/lib/events";
 import { filterEvents } from "@/lib/filterEvents";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -64,6 +64,8 @@ export async function GET(request: Request) {
       {
         events: filterEvents(events, { ageGroup, eventType }),
         libraryIdsWithoutFeed: libraryIds.filter((id) => !hasCalendarFeed(id)),
+        // Subset of the above: verified to publish no calendar at all.
+        libraryIdsWithoutPublicCalendar: libraryIds.filter(publishesNoCalendar),
       },
       900, // Cloudflare/CDN may cache 15 min — matches the feed cache TTL
     );
