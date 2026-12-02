@@ -1,9 +1,13 @@
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import {
   createBklynProvider,
   mapBklynDoc,
   parseBklynResponse,
 } from "../events/custom/bklynProvider";
+import { summarizeReachability, withLoadReport } from "../events/loadReport";
 import type { Library } from "../types";
 
 const DOC = {
@@ -107,5 +111,97 @@ describe("createBklynProvider", () => {
     expect(headers?.referer).toContain("discover.bklynlibrary.org");
     expect(events).toHaveLength(1); // storytime kept, Flatlands (unselected) dropped
     expect(events[0].libraryId).toBe(CENTRAL.id);
+    expect(url).toContain("/api/search/v2.php?event=true");
+    expect(decodeURIComponent(url)).toContain("eventage=Birth to Five Years||Kids&");
+  });
+
+  test("keeps paging while pages are full (20 groups) and stops on a short page", async () => {
+    const fullPage = JSON.stringify({
+      grouped: {
+        ss_grouping: {
+          groups: Array.from({ length: 20 }, (_, i) => ({
+            doclist: { docs: [{ ...DOC, item_id: `p-${i}`, ds_event_start_date: "2026-07-13T11:30:00Z" }] },
+          })),
+        },
+      },
+    });
+    const fetchText = vi.fn(async (url: string) => (url.endsWith("pagination=3") ? RESPONSE : fullPage));
+    const provider = createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText,
+      findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
+    });
+    await provider.getEvents([CENTRAL.id], RANGE);
+    expect(fetchText).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe("BPL API failures are failures, never 0 events", () => {
+  const ERROR_BODY = '{"error": "no connection"}'; // live index.php body, 2026-12-01
+
+  test("an error-shaped or unrecognised body throws", () => {
+    expect(() => parseBklynResponse(ERROR_BODY)).toThrow(/API error: no connection/);
+    expect(() => parseBklynResponse("{}")).toThrow(/unrecognised response shape/);
+    expect(parseBklynResponse(JSON.stringify({ grouped: { ss_grouping: { groups: [] } } }))).toEqual([]);
+  });
+
+  test("the provider serves the last good copy and /analysis reports unreachable", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let broken = false;
+    const fetchText = vi.fn(async () => (broken ? ERROR_BODY : RESPONSE));
+    const provider = createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText,
+      findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
+      cacheTtlMs: 0,
+      persistDir: mkdtempSync(path.join(tmpdir(), "bklyn-")),
+    });
+    expect(await provider.getEvents([CENTRAL.id], RANGE)).toHaveLength(1);
+
+    broken = true;
+    const { result, report } = await withLoadReport(() => provider.getEvents([CENTRAL.id], RANGE));
+    expect(result).toHaveLength(1); // stale-while-revalidate: last good copy
+    expect(summarizeReachability(report).feedReachable).toBe(false);
+    vi.restoreAllMocks();
+  });
+
+  test("with no good copy at all the listing is empty and unreachable", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const provider = createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText: async () => ERROR_BODY,
+      findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
+    });
+    const { result, report } = await withLoadReport(() => provider.getEvents([CENTRAL.id], RANGE));
+    expect(result).toEqual([]);
+    expect(summarizeReachability(report)).toMatchObject({ feedReachable: false, failedLoads: 1 });
+    vi.restoreAllMocks();
+  });
+});
+
+describe("v2 search response (live fixture, 2026-12-01)", () => {
+  const v2 = readFileSync(
+    path.join(import.meta.dirname, "fixtures/bklynSearchV2-2026-12.json"),
+    "utf8",
+  );
+
+  test("maps v2 field names (ts_event_age, tm_event_tags, ss_item_id) and drops cancelled", () => {
+    const docs = parseBklynResponse(v2);
+    expect(docs).toHaveLength(8);
+    const events = docs
+      .map((doc) => mapBklynDoc(doc, CENTRAL.id))
+      .filter((event) => event !== null);
+    expect(events).toHaveLength(6); // Flatlands "Read and Play" + Macon DUPLO are cancelled
+    expect(events[0]).toMatchObject({
+      id: "856618",
+      title: "Stomp, Clap and Sing with Hilando Cuentos",
+      startTime: "2026-12-01T10:30:00",
+      ageGroups: ["baby", "preschool", "toddler"],
+    });
+    const babies = events.find((event) => event.title === "Babies & Books");
+    expect(babies?.eventType).toBe("storytime");
+    const craft = events.find((event) => event.title === "Grab & Go Craft Kits");
+    expect(craft?.ageGroups).toEqual(["school-age"]);
   });
 });

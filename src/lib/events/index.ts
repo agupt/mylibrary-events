@@ -28,6 +28,10 @@ const FETCH_TIMEOUT_MS = 60_000; // slow vendors (LibraryCalendar ~46s) are tole
 // library calendars don't change faster than that.
 const NYPL_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
+// Brooklyn pages 20 events per request (~55 pages for 30 days); an hour
+// keeps a busy day to a few hundred requests instead of thousands.
+const BKLYN_CACHE_TTL_MS = 60 * 60 * 1000;
+
 // A browser User-Agent, not a self-identifying bot string. Communico's shared
 // libnet.info WAF (and other vendor WAFs) soft-block bot UAs — returning HTTP 200
 // with an empty/truncated event array rather than a 403 — which silently zeroed
@@ -165,6 +169,7 @@ function createCompositeProvider(): EventProvider {
         fetchText,
         findLibraryById,
         persistDir: PERSIST_DIR,
+        cacheTtlMs: BKLYN_CACHE_TTL_MS,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("bklyn"))),
     },

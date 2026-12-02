@@ -7,35 +7,48 @@ import { toWallClock } from "../time";
 
 /**
  * Brooklyn Public Library adapter. BPL runs a custom Drupal+Solr search
- * (discover.bklynlibrary.org); the SPA's own API was mapped via Chrome
- * DevTools:
+ * (discover.bklynlibrary.org); the SPA's own API (read from its bundle's
+ * `searchAPI` setting, 2026-12-01):
  *
- *   GET /api/search/index.php?event=true
+ *   GET /api/search/v2.php?event=true
  *       &eventdate=MM-DD-YYYY          (start date)
  *       &eventage=Birth+to+Five+Years||Kids
  *       &pagination=N                  (fixed 20 groups/page)
  *
- * Requires a browser-ish User-Agent AND a Referer header. Docs carry
- * ds_event_start_date (UTC), ss_event_location (branch), ss_event_age,
- * sm_event_tags, is_event_canceled.
+ * The original `/api/search/index.php` now answers HTTP 200 with
+ * `{"error": "no connection"}` (its Solr backend is gone); the SPA moved to
+ * v2.php with the same query string. Requires a browser-ish User-Agent AND
+ * a Referer header (without the Referer v2 also returns a 26-byte error).
+ * v2 docs carry ds_event_start_date (UTC), ss_event_location (branch),
+ * ts_event_age, tm_event_tags (array), ss_item_id, is_event_canceled; the
+ * v1 names (ss_event_age, sm_event_tags, item_id) are still accepted.
  */
 
-interface BklynDoc {
+export interface BklynDoc {
   ts_title?: string;
   ts_body?: string;
   ds_event_start_date?: string;
   ds_event_end_date?: string;
   ss_event_location?: string;
+  ts_event_age?: string;
   ss_event_age?: string;
+  tm_event_tags?: string[];
   sm_event_tags?: string | string[];
-  is_event_canceled?: string;
+  is_event_canceled?: string | number;
+  ss_item_id?: string;
   item_id?: string;
   id?: string;
 }
 
-const MAX_PAGES = 15; // 300 events — logged if the range needs more
+const PAGE_SIZE = 20;
+// ~40 kid events/day system-wide (2026-12): 30 days ≈ 55 pages. Paging
+// stops at the first short page or once past the range end; logged if hit.
+const MAX_PAGES = 80;
 const MAX_DESCRIPTION_LENGTH = 280;
-const KID_AGES = "Birth to Five Years||Kids||Adults"; // Adults kept: family events are often tagged Adults+Kids
+// Solr ORs the ages. "Adults" used to be included for family events, but an
+// event tagged Adults+Kids already matches "Kids", and an Adults-only event
+// is dropped by the age mapper anyway — so it only doubled the paging.
+const KID_AGES = "Birth to Five Years||Kids";
 
 function stripHtml(html: string): string {
   return html
@@ -48,15 +61,38 @@ function stripHtml(html: string): string {
     .trim();
 }
 
+interface BklynSearchResponse {
+  error?: unknown;
+  grouped?: { ss_grouping?: { groups?: Array<{ doclist?: { docs?: BklynDoc[] } }> } };
+}
+
+/**
+ * Parses one search page. Throws on an error-shaped or unrecognised body
+ * (e.g. HTTP 200 `{"error": "no connection"}`) so the feed cache keeps the
+ * last good copy and /analysis reports the feed unreachable — a broken API
+ * must never read as "0 events". An empty `groups` array is a real empty page.
+ */
 export function parseBklynResponse(json: string): BklynDoc[] {
-  const parsed: unknown = JSON.parse(json);
-  const groups = (
-    parsed as {
-      grouped?: { ss_grouping?: { groups?: Array<{ doclist?: { docs?: BklynDoc[] } }> } };
-    }
-  )?.grouped?.ss_grouping?.groups;
-  if (!Array.isArray(groups)) return [];
+  const parsed = JSON.parse(json) as BklynSearchResponse | null;
+  const groups = parsed?.grouped?.ss_grouping?.groups;
+  if (!Array.isArray(groups)) {
+    const reason =
+      parsed && typeof parsed === "object" && "error" in parsed
+        ? `API error: ${String(parsed.error)}`
+        : "unrecognised response shape";
+    throw new Error(`BPL search ${reason}`);
+  }
   return groups.flatMap((group) => group.doclist?.docs ?? []);
+}
+
+function tagsOf(doc: BklynDoc): string[] {
+  if (Array.isArray(doc.tm_event_tags)) return doc.tm_event_tags.map(String);
+  if (Array.isArray(doc.sm_event_tags)) return doc.sm_event_tags.map(String);
+  return String(doc.sm_event_tags ?? "")
+    .replace(/^\[|\]$/g, "")
+    .split(",")
+    .map((tag) => tag.replace(/^['" ]+|['" ]+$/g, ""))
+    .filter(Boolean);
 }
 
 export function mapBklynDoc(doc: BklynDoc, libraryId: string): StorytimeEvent | null {
@@ -66,26 +102,18 @@ export function mapBklynDoc(doc: BklynDoc, libraryId: string): StorytimeEvent | 
   if (String(doc.is_event_canceled) === "1") return null;
 
   const ageGroups = mapAudiencesToAgeGroups(
-    String(doc.ss_event_age ?? "")
+    String(doc.ts_event_age ?? doc.ss_event_age ?? "")
       .split(",")
       .map((age) => age.trim())
       .filter(Boolean),
   );
   if (ageGroups === null) return null; // teen/adult-only
 
-  const tags = Array.isArray(doc.sm_event_tags)
-    ? doc.sm_event_tags.map(String)
-    : String(doc.sm_event_tags ?? "")
-        .replace(/^\[|\]$/g, "")
-        .split(",")
-        .map((tag) => tag.replace(/^['" ]+|['" ]+$/g, ""))
-        .filter(Boolean);
-
   return {
-    id: String(doc.item_id ?? doc.id ?? `${title}:${startTime}`),
+    id: String(doc.ss_item_id ?? doc.item_id ?? doc.id ?? `${title}:${startTime}`),
     libraryId,
     title,
-    eventType: classifyEventType(tags, title),
+    eventType: classifyEventType(tagsOf(doc), title),
     ageGroups,
     // Solr stores UTC instants; emit Eastern wall-clock like every
     // other adapter (BPL is New York only)
@@ -146,15 +174,16 @@ export function createBklynProvider(deps: BklynProviderDeps): EventProvider {
             let pageDocs: BklynDoc[];
             try {
               pageDocs = await getPage(
-                `${base}/api/search/index.php?event=true&eventdate=${eventdate}` +
+                `${base}/api/search/v2.php?event=true&eventdate=${eventdate}` +
                   `&eventage=${encodeURIComponent(KID_AGES)}&pagination=${page}`,
               );
             } catch (error: unknown) {
               console.error(`BPL events page ${page} failed`, error);
               break;
             }
-            if (pageDocs.length === 0) break;
             docs.push(...pageDocs);
+            // Pages hold 20 GROUPS; a short page is the last one.
+            if (pageDocs.length < PAGE_SIZE) break;
             const lastStart = Date.parse(
               String(pageDocs[pageDocs.length - 1]?.ds_event_start_date ?? ""),
             );
