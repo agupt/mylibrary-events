@@ -19,14 +19,7 @@ export type FeedVendor =
   | "tribe"
   | "nypl";
 
-export interface FeedEntry {
-  vendor: FeedVendor;
-  /**
-   * active   — feed URL verified, events are being served
-   * detected — vendor platform identified but the feed needs manual
-   *            configuration (e.g. a LibCal calendar id)
-   */
-  status: "active" | "detected";
+interface FeedEntryBase {
   /**
    * verified   — confirmed by a human (or an engineered integration like
    *              the Brooklyn / NYPL adapters); automation must
@@ -39,6 +32,34 @@ export interface FeedEntry {
   note?: string;
   verifiedAt?: string;
 }
+
+export interface VendorFeedEntry extends FeedEntryBase {
+  vendor: FeedVendor;
+  /**
+   * active   — feed URL verified, events are being served
+   * detected — vendor platform identified but the feed needs manual
+   *            configuration (e.g. a LibCal calendar id)
+   */
+  status: "active" | "detected";
+}
+
+/**
+ * no-calendar — a human checked the library's website and it publishes no
+ * events calendar at all. Distinct from having NO registry entry (unknown,
+ * never asserted): this is a verified fact, so it is always
+ * source:"verified" with a date and a note, and has no vendor.
+ * Re-check yearly.
+ */
+export interface NoCalendarEntry extends FeedEntryBase {
+  status: "no-calendar";
+  vendor?: undefined;
+  source: "verified";
+  verifiedAt: string;
+  note: string;
+}
+
+export type FeedEntry = VendorFeedEntry | NoCalendarEntry;
+export type FeedStatus = FeedEntry["status"];
 
 let registryCache: Record<string, FeedEntry> | null = null;
 

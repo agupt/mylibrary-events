@@ -3412,6 +3412,12 @@
     "note": "washcolib.org redirects to washcolib.libcal.com; cal 10166 'WashCoLib Events' is the system-wide aggregate — 276 upcoming items, abundant storytime/family. (cid=-1 empty as expected for LibCal RSS.) [detected-sweep 2026-07-17, ~276 events]",
     "source": "discovered"
   },
+  "MN0051": {
+    "status": "no-calendar",
+    "note": "Website has no events calendar — verified manually 2026-12-02",
+    "source": "verified",
+    "verifiedAt": "2026-12-02"
+  },
   "MN0055": {
     "vendor": "tribe",
     "status": "active",

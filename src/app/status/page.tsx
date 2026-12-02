@@ -108,7 +108,7 @@ export default function StatusPage() {
 
       <section
         aria-label="Coverage totals"
-        className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+        className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7"
       >
         <StatTile
           label="Libraries"
@@ -131,6 +131,11 @@ export default function StatusPage() {
           label="No coverage"
           value={summary.libraries.none.toLocaleString()}
           detail={`${pct(summary.libraries.none, summary.libraries.total)} · ${summary.systems.none} systems`}
+        />
+        <StatTile
+          label="No public calendar"
+          value={summary.libraries["no-calendar"].toLocaleString()}
+          detail={`${summary.systems["no-calendar"]} systems · verified by hand`}
         />
         <StatTile
           label="Zips near active"
