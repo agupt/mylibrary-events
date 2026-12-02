@@ -241,6 +241,9 @@ const S5 = signalBlock({
       feedReachable: z.boolean().nullable(),
       httpStatus: z.number().int().min(100).max(599).nullable(),
       eventCount30d: count.nullable(),
+      // Added 2026-12-01 (optional: older v1 snapshots stay valid). Each
+      // outlet of the system requested alone — what its library page lists.
+      outletCounts30d: z.record(outletId, count).optional(),
       error: errorMessage.optional(),
     }),
   ),

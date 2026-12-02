@@ -7,6 +7,7 @@ import {
   collectS13,
   collectS5,
   loadPageManifest,
+  outletCountsFrom,
   parseAnalysisResponse,
   PROBE_TIMEOUT_MS,
   probeSystems,
@@ -60,6 +61,35 @@ describe("parseAnalysisResponse (recorded /analysis responses)", () => {
     });
     expect(noStatus.error).toBe("feed unreachable");
     expect(parseAnalysisResponse({ ...ids, httpStatus: 200, body: null }).error).toBe("analysis HTTP 200");
+  });
+
+  test("per-outlet counts are kept (own outlets, valid counts only) and stay schema-valid", () => {
+    const body = fixture("active-ok.json");
+    const withOutlets = {
+      ...body,
+      data: {
+        ...body.data,
+        probe: {
+          ...body.data.probe,
+          outletEventCounts: {
+            "CA0114-002": 14,
+            "CA0114-005": 0,
+            "CA0115-002": 3, // another system: dropped
+            "CA0114-006": -1, // invalid: dropped
+            "../x": 2,
+          },
+        },
+      },
+    };
+    const row = parseAnalysisResponse({ ...ids, httpStatus: 200, body: withOutlets });
+    expect(row.outletCounts30d).toEqual({ "CA0114-002": 14, "CA0114-005": 0 });
+    expect(signalSchemas.S5.safeParse({ status: "ok", probes: [row], probed: 1, activeTotal: 1 }).success).toBe(true);
+
+    // Older deployments (no outletEventCounts) → field omitted, row unchanged
+    expect(parseAnalysisResponse({ ...ids, httpStatus: 200, body }).outletCounts30d).toBeUndefined();
+    expect(outletCountsFrom("CA0114", null)).toBeNull();
+    expect(outletCountsFrom("CA0114", [1, 2])).toBeNull();
+    expect(outletCountsFrom("CA0114", {})).toBeNull();
   });
 
   test("a 403 without the app's envelope is labelled as an edge response", () => {
@@ -241,17 +271,31 @@ describe("collectS5", () => {
 
 describe("S13 manifest + collectS13", () => {
   const manifest = [
-    { path: "/library/ca/a/main", type: "library", systems: ["CA0001"] },
-    { path: "/storytimes/ca/a", type: "city", systems: ["CA0001", "CA0002"] },
+    { path: "/library/ca/a/main", type: "library", systems: ["CA0001"], outlets: ["CA0001-002"] },
+    {
+      path: "/storytimes/ca/a",
+      type: "city",
+      systems: ["CA0001", "CA0002"],
+      outlets: ["CA0001-002", "CA0002-002"],
+    },
   ];
 
   test("validateManifest rejects empty or malformed output", () => {
+    const outlets = ["CA0001-002"];
     expect(validateManifest(manifest)).toBe(manifest);
     expect(() => validateManifest([])).toThrow(/empty/);
     expect(() => validateManifest({})).toThrow(/empty/);
-    expect(() => validateManifest([{ path: "x", type: "library", systems: ["CA0001"] }])).toThrow(/malformed/);
-    expect(() => validateManifest([{ path: "/x", type: "state", systems: ["CA0001"] }])).toThrow(/malformed/);
-    expect(() => validateManifest([{ path: "/x", type: "city", systems: [] }])).toThrow(/malformed/);
+    expect(() => validateManifest([{ path: "x", type: "library", systems: ["CA0001"], outlets }])).toThrow(/malformed/);
+    expect(() => validateManifest([{ path: "/x", type: "state", systems: ["CA0001"], outlets }])).toThrow(/malformed/);
+    expect(() => validateManifest([{ path: "/x", type: "city", systems: [], outlets }])).toThrow(/malformed/);
+    // outlets are required, well-formed, and belong to the page's systems
+    expect(() => validateManifest([{ path: "/x", type: "library", systems: ["CA0001"] }])).toThrow(/malformed/);
+    expect(() =>
+      validateManifest([{ path: "/x", type: "library", systems: ["CA0001"], outlets: ["CA0002-002"] }]),
+    ).toThrow(/malformed/);
+    expect(() =>
+      validateManifest([{ path: "/x", type: "library", systems: ["CA0001"], outlets: ["../x"] }]),
+    ).toThrow(/malformed/);
   });
 
   test("loadPageManifest runs pageManifest.ts with tsx and validates stdout", async () => {
@@ -281,7 +325,12 @@ describe("S13 manifest + collectS13", () => {
   test("joins the manifest with probe history", async () => {
     const block = await collectS13({
       date: "2026-11-27",
-      snapshots: [{ date: "2026-11-27", S5: { status: "ok", probes: [{ system: "CA0001", eventCount30d: 0 }] } }],
+      snapshots: [
+        {
+          date: "2026-11-27",
+          S5: { status: "ok", probes: [{ system: "CA0001", outlet: "CA0001-002", eventCount30d: 0 }] },
+        },
+      ],
       loadManifest: async () => manifest,
     });
     expect(block).toEqual({

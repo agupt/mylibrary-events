@@ -28,7 +28,7 @@ import {
   nextBreakerState,
   selectProbes,
 } from "../lib/probeSelection.mjs";
-import { computeThinPages, latestCountsBySystem } from "../lib/thinPages.mjs";
+import { computeThinPages, latestReadingsBySystem } from "../lib/thinPages.mjs";
 
 export const DEFAULT_BASE_URL = "https://mylibrary-events.com";
 export const PROBE_CONCURRENCY = 2;
@@ -141,13 +141,33 @@ export function parseAnalysisResponse({ system, outlet, httpStatus, body }) {
       httpStatus: feedStatus,
     });
   }
+  const outletCounts30d = outletCountsFrom(system, probe.outletEventCounts);
   return {
     system,
     outlet,
     feedReachable: true,
     httpStatus: feedStatus,
     eventCount30d: probe.eventCount,
+    ...(outletCounts30d ? { outletCounts30d } : {}),
   };
+}
+
+/**
+ * Per-outlet 30-day counts from `/analysis` (each outlet requested alone,
+ * i.e. what its library page lists), kept only for this system's own
+ * outlet ids with non-negative integer counts. null when absent (an older
+ * deployment) or empty, so S13 falls back to the main-outlet reading.
+ */
+export function outletCountsFrom(system, value) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return null;
+  const entries = Object.entries(value).filter(
+    ([outlet, count]) =>
+      OUTLET_ID.test(outlet) &&
+      outlet.startsWith(`${system}-`) &&
+      Number.isInteger(count) &&
+      count >= 0,
+  );
+  return entries.length > 0 ? Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b))) : null;
 }
 
 /** Fetches and parses one probe. Never throws. */
@@ -285,7 +305,11 @@ export function validateManifest(value) {
       !["library", "city"].includes(page.type) ||
       !Array.isArray(page.systems) ||
       page.systems.length === 0 ||
-      !page.systems.every((s) => SYSTEM_ID.test(s)),
+      !page.systems.every((s) => SYSTEM_ID.test(s)) ||
+      // S13 classifies each page by its own outlets (thinPages.mjs)
+      !Array.isArray(page.outlets) ||
+      page.outlets.length === 0 ||
+      !page.outlets.every((o) => OUTLET_ID.test(o) && page.systems.includes(o.split("-")[0])),
   );
   if (bad !== undefined) throw new Error("page manifest has a malformed row");
   return value;
@@ -307,8 +331,8 @@ export async function collectS13({
 }) {
   try {
     const manifest = await loadManifest({ cwd });
-    const counts = latestCountsBySystem(snapshots, { today: date });
-    return computeThinPages(manifest, counts, { indexedPaths });
+    const readings = latestReadingsBySystem(snapshots, { today: date });
+    return computeThinPages(manifest, readings, { indexedPaths });
   } catch (error) {
     return { status: "error", error: sanitizeError(error) };
   }

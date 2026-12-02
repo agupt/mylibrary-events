@@ -192,6 +192,52 @@ describe("probeLibraryFeed", () => {
     );
   });
 
+  test("counts every outlet requested alone, from the verified cache (no extra loads)", async () => {
+    const load = vi.fn(async () => ["main-1", "branch-1", "branch-2"]);
+    const cache = createFeedCache({ load });
+    // Main outlet quiet, branch busy: the artifact S13 used to inherit.
+    const outletOf = (id: string) => (id.startsWith("main") ? "NJ0252-002" : "NJ0252-003");
+    const provider: EventProvider = {
+      async getEvents(ids) {
+        const all = await cache(URL_A);
+        return all.filter((id) => ids.includes(outletOf(id))).map(event);
+      },
+    };
+    const probe = await probeLibraryFeed({
+      provider,
+      libraryId: "NJ0252-002",
+      outletIds: ["NJ0252-002", "NJ0252-003"],
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(probe.eventCount).toBe(1);
+    expect(probe.outletEventCounts).toEqual({ "NJ0252-002": 1, "NJ0252-003": 2 });
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  test("no per-outlet counts when unreachable or no outlets given", async () => {
+    const failing = createFeedCache<string[]>({
+      load: async () => {
+        throw new Error("down");
+      },
+    });
+    const down = await probeLibraryFeed({
+      provider: providerOver(failing),
+      libraryId: "CA0017-002",
+      outletIds: ["CA0017-002", "CA0017-003"],
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(down.outletEventCounts).toBeNull();
+    const up = await probeLibraryFeed({
+      provider: providerOver(createFeedCache({ load: async () => ["a"] })),
+      libraryId: "CA0017-002",
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(up.outletEventCounts).toBeNull();
+  });
+
   test("a provider that loads nothing is not called reachable", async () => {
     const probe = await probeLibraryFeed({
       provider: { getEvents: async () => [] },

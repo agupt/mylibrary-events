@@ -17,6 +17,8 @@ export interface ManifestPage {
   path: string;
   type: "library" | "city";
   systems: string[];
+  /** The outlets whose events the page lists (its LandingEventsWidget ids). */
+  outlets: string[];
 }
 
 const systemOf = (libraryId: string): string => libraryId.split("-")[0];
@@ -26,11 +28,13 @@ export function buildManifest(): ManifestPage[] {
     path: page.path,
     type: "library",
     systems: [systemOf(page.library.id)],
+    outlets: [page.library.id],
   }));
   const cityPages: ManifestPage[] = getActiveCityPages().map((page) => ({
     path: page.path,
     type: "city",
     systems: [...new Set(page.libraries.map((l) => systemOf(l.library.id)))].sort(),
+    outlets: [...new Set(page.libraries.map((l) => l.library.id))].sort(),
   }));
   return [...libraryPages, ...cityPages];
 }

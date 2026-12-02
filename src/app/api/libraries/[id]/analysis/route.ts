@@ -67,6 +67,7 @@ export async function GET(
     const probe = await probeLibraryFeed({
       provider: getEventProvider(),
       libraryId: library.id,
+      outletIds: systemOutlets.map((outlet) => outlet.id),
       range: { start, end },
       rangeDays: PROBE_RANGE_DAYS,
       onUnreachable: (detail) =>
