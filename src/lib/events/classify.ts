@@ -99,6 +99,43 @@ export function inferAgeGroupsFromText(text: string): AgeGroup[] | null {
   return ["all-ages"];
 }
 
+const NON_KID_AUDIENCE = /\b(?:adults?|teens?|young adults?|seniors?|ya)\b|\b(?:18|19|21|55|60|65)\+/i;
+
+/**
+ * Age groups from a vendor's structured audience labels (Localist
+ * "event_target_audience", Assabet "eventtypes"/"agegroups"). Precedence:
+ * numeric-range labels ("Ages birth-2", "Ages 3-5") are the most precise and
+ * win over generic ones ("Kids" alongside a range must not add school-age);
+ * then keyword labels; labels that name only non-kid audiences drop the
+ * event (null); no age-bearing label at all → infer from `fallbackText`.
+ */
+export function ageGroupsFromAudienceLabels(
+  labels: readonly string[],
+  fallbackText: string,
+): AgeGroup[] | null {
+  // "birth" carries no digit — "Ages birth-2" must read as a 0-2 range.
+  const normalized = labels.map((label) => label.toLowerCase().replace(/\bbirth\b/g, "0"));
+  const ranged = new Set<AgeGroup>();
+  for (const label of normalized) {
+    for (const group of ageGroupsFromRange(label) ?? []) ranged.add(group);
+  }
+  if (ranged.size > 0) return [...ranged].sort();
+
+  const keyword = new Set<AgeGroup>();
+  let hasNonKidLabel = false;
+  for (const label of normalized) {
+    const mapped = mapAudiencesToAgeGroups([label]);
+    if (mapped) {
+      for (const group of mapped) keyword.add(group);
+    } else if (NON_KID_AUDIENCE.test(label)) {
+      hasNonKidLabel = true;
+    }
+  }
+  if (keyword.size > 0) return [...keyword].sort();
+  if (hasNonKidLabel) return null;
+  return inferAgeGroupsFromText(fallbackText);
+}
+
 const TYPE_RULES: Array<{ pattern: RegExp; eventType: EventType }> = [
   { pattern: /story ?time|stories|rhyme|lapsit|read.?aloud/, eventType: "storytime" },
   { pattern: /book club|book group|book discussion|read to a/, eventType: "book-club" },

@@ -15,9 +15,13 @@ export function normalizeName(name: string): string {
     .toLowerCase()
     .replace(/\b(library|branch|the)\b/g, " ")
     .replace(/[^a-z0-9 ]/g, " ")
+    // Lone compass letters are abbreviations: "W. Acton" ≡ "West Acton".
+    .replace(/\b[nsew]\b/g, (letter) => COMPASS[letter])
     .replace(/\s+/g, " ")
     .trim();
 }
+
+const COMPASS: Record<string, string> = { n: "north", s: "south", e: "east", w: "west" };
 
 /** True when either normalized name contains the other (both non-empty). */
 export function namesOverlap(a: string, b: string): boolean {
@@ -95,4 +99,59 @@ export function addressesMatch(freeText: string, address: string): boolean {
   const left = streetKey(freeText);
   const right = streetKey(address);
   return left !== null && right !== null && left === right;
+}
+
+/**
+ * Resolves a vendor venue to one system outlet: best name match first, then
+ * a zip shared by exactly one outlet (a "Main Library" label rarely matches
+ * the IMLS name, but its zip does). Returns undefined when neither pins an
+ * outlet — the caller decides the fallback (main outlet vs drop).
+ */
+export function resolveOutletByNameOrZip<T extends { name: string; zipCode: string }>(
+  venueName: string,
+  venueZip: string,
+  outlets: readonly T[],
+): T | undefined {
+  const byName = venueName ? bestNameMatch([venueName], outlets) : undefined;
+  if (byName) return byName;
+  const zip = venueZip.trim().slice(0, 5);
+  if (!/^\d{5}$/.test(zip)) return undefined;
+  const byZip = outlets.filter((outlet) => outlet.zipCode === zip);
+  return byZip.length === 1 ? byZip[0] : undefined;
+}
+
+/** Venue labels that mean "no physical branch" → main outlet, not a drop. */
+const VIRTUAL_VENUE = /^\s*(virtual|online|zoom)\b/i;
+/** The system's main building → main outlet (-002 by IMLS FSCS convention). */
+const MAIN_VENUE = /^\s*(main|central)(\s+(library|branch|building))?\s*$/i;
+
+/**
+ * Venue → outlet for system-wide feeds. A single-outlet system owns every
+ * event; otherwise best name, then a "Main/Central Library" label → main
+ * outlet, then a street address matching exactly one outlet, then unique
+ * zip. No venue, or a virtual one →
+ * main outlet; a named venue that matches no outlet (off-site, or a branch
+ * IMLS doesn't list) → null, so events are never pinned to the wrong branch.
+ */
+export function resolveVenueOutlet<T extends { name: string; zipCode: string; address?: string }>(
+  venueName: string,
+  venueZip: string,
+  outlets: readonly T[],
+  mainOutlet: T,
+  venueAddress = "",
+): T | null {
+  if (outlets.length === 1) return outlets[0];
+  const name = VIRTUAL_VENUE.test(venueName) ? "" : venueName;
+  const byName = name ? bestNameMatch([name], outlets) : undefined;
+  if (byName) return byName;
+  // "Main Library" rarely matches the IMLS name ("Thomas Crane Public
+  // Library") and often shares its zip with a branch.
+  if (MAIN_VENUE.test(name)) return mainOutlet;
+  const byAddress = venueAddress
+    ? outlets.filter((outlet) => outlet.address && addressesMatch(venueAddress, outlet.address))
+    : [];
+  if (byAddress.length === 1) return byAddress[0];
+  const resolved = resolveOutletByNameOrZip("", venueZip, outlets);
+  if (resolved) return resolved;
+  return name ? null : mainOutlet;
 }

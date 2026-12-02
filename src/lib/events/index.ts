@@ -16,6 +16,8 @@ import { createWhofiProvider } from "./custom/whofiProvider";
 import { createLaplProvider } from "./custom/laplProvider";
 import { createEventsCalendarProvider } from "./custom/eventsCalendarProvider";
 import { createTribeRestProvider } from "./custom/tribeRestProvider";
+import { createLocalistProvider } from "./custom/localistProvider";
+import { createAssabetProvider } from "./custom/assabetProvider";
 import { createIcsProvider } from "./libcal/provider";
 import { createLibcalRssProvider } from "./libcal/rssProvider";
 import { createNyplProvider } from "./custom/nyplProvider";
@@ -277,6 +279,28 @@ function createCompositeProvider(): EventProvider {
         persistDir: PERSIST_DIR,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("tribe"))),
+    },
+    {
+      // Localist JSON API (audience filters, venue name + zip)
+      provider: createLocalistProvider({
+        feeds: activeFeedsByVendor("localist"),
+        fetchText,
+        findLibraryById,
+        outletsForSystem,
+        persistDir: PERSIST_DIR,
+      }),
+      systemKeys: new Set(Object.keys(activeFeedsByVendor("localist"))),
+    },
+    {
+      // Assabet Interactive structured XML export (upcoming-events.exml)
+      provider: createAssabetProvider({
+        feeds: activeFeedsByVendor("assabet"),
+        fetchText,
+        findLibraryById,
+        outletsForSystem,
+        persistDir: PERSIST_DIR,
+      }),
+      systemKeys: new Set(Object.keys(activeFeedsByVendor("assabet"))),
     },
     {
       // New York Public Library — public GraphQL events API (scout.nypl.org)

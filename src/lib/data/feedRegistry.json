@@ -118,6 +118,14 @@
     "note": "communico attend site (103 events in next 14d at activation)",
     "source": "discovered"
   },
+  "AR0019": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://whitecountylibraries.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on whitecountylibraries.assabetinteractive.com (linked from whitecountylibraries.org); 131 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "AR0021": {
     "vendor": "ical",
     "status": "active",
@@ -904,6 +912,14 @@
     "note": "Homepage embeds public Google Calendar (sfbcarnegie@gmail.com). Public .ics verified, 7 upcoming events (mostly board meetings/branch closures - general community calendar, limited kids programming). [sweep 2026-07-16, ~7 events]",
     "source": "discovered"
   },
+  "CT0010": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://bethellibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on bethellibrary.assabetinteractive.com (linked from /events on bethellibrary.org); 116 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "CT0014": {
     "vendor": "ical",
     "status": "active",
@@ -967,6 +983,14 @@
     "note": "Directory said libcal but Hartford PL runs Communico (programs.hplct.org / hplct.libnet.info). eeventcaldata returns 941 events over 60 days. Distinct from active CT0171 West Hartford. [reverse-lookup-2 2026-07-17, ~941 events]",
     "source": "discovered"
   },
+  "CT0084": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://lymepl.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on lymepl.assabetinteractive.com (linked from lymepl.org); 33 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "CT0085": {
     "vendor": "ical",
     "status": "active",
@@ -1009,6 +1033,22 @@
     "note": "LibraryMarket iCal on northhaven.librarycalendar.com; verified 90 VEVENTs [reverse-lookup-2 2026-07-17, ~90 events]",
     "source": "discovered"
   },
+  "CT0117": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://oldlymelibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on oldlymelibrary.assabetinteractive.com (linked from /events on oldlymelibrary.org); 35 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
+  "CT0118": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://actonlibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on actonlibrary.assabetinteractive.com (linked from actonlibrary.org); 97 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "CT0119": {
     "vendor": "ical",
     "status": "active",
@@ -1043,6 +1083,14 @@
     "url": "https://fergusonlibrary.org/events/feed/ical?_wrapper_format=lc_calendar_feed&current_month={YYYY-MM}",
     "note": "LibraryMarket LibraryCalendar (Drupal library_calendar) on own domain. Verified ICS, 429 VEVENTs for 2026-07. [sweep 2026-07-16, ~429 events]",
     "source": "discovered"
+  },
+  "CT0157": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://thompsonpubliclibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on thompsonpubliclibrary.assabetinteractive.com (linked from thompsonpubliclibrary.org); 20 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "CT0164": {
     "vendor": "ical",
@@ -2359,6 +2407,14 @@
     "note": "LibraryMarket; slug delphi [reverse-lookup-2 2026-07-17, ~81 events]",
     "source": "discovered"
   },
+  "IN0109": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://cdpl.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on cdpl.assabetinteractive.com (linked from crawfordsvillelibrary.in.gov); 89 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "IN0128": {
     "vendor": "communico",
     "status": "active",
@@ -2815,6 +2871,14 @@
     "note": "Exact system name match (LA). Registry previously had it as libcal 'detected'; Communico host neworleans.libnet.info eeventcaldata returns 558 events over 60 days. Communico is the working feed. [reverse-lookup 2026-07-17, ~558 events]",
     "source": "discovered"
   },
+  "MA0002": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://actonmemoriallibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on actonmemoriallibrary.assabetinteractive.com (linked from actonmemoriallibrary.org); 102 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "MA0008": {
     "vendor": "libcal",
     "status": "detected",
@@ -2841,6 +2905,14 @@
     "url": "https://athol.librarycalendar.com/events/feed/ical",
     "note": "Athol, MA. Exact IMLS match. LibraryMarket ICS, 484 VEVENTs. [reverse-lookup-2 2026-07-17, ~484 events]",
     "source": "discovered"
+  },
+  "MA0030": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://beverlypubliclibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on beverlypubliclibrary.assabetinteractive.com (linked from beverlypubliclibrary.org); 54 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MA0035": {
     "vendor": "bibliocommons",
@@ -2869,6 +2941,22 @@
     "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-19); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Virtual. | was: Matched Cambridge Public Library, Cambridge MA (batch region US; MA is the only exact-name match on libcal). cambridgepl.libcal.com cid 7052 (body id on ?cid=-1). RSS month feed verified: 300 upcoming [reverse-lookup-2 2026-07-17, ~300 events]",
     "source": "discovered"
   },
+  "MA0056": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://chelmsfordlibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on chelmsfordlibrary.assabetinteractive.com (linked from chelmsfordlibrary.org); 122 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
+  "MA0067": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://concordlibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on concordlibrary.assabetinteractive.com (linked from concordlibrary.org); 147 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "MA0073": {
     "vendor": "communico",
     "status": "active",
@@ -2882,6 +2970,22 @@
     "url": "https://easthamlibrary.libcal.com/rss.php?m=month&cid=14729",
     "note": "Matched Eastham Public Library, Eastham MA (exact; CLAMS member). easthamlibrary.libcal.com cid 14729. RSS month feed verified: 53 items. [reverse-lookup-2 2026-07-17, ~53 events]",
     "source": "discovered"
+  },
+  "MA0093": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://everettpubliclibraries.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on everettpubliclibraries.assabetinteractive.com (iframe on /news-and-events/calendar/ on everettpubliclibraries.org); 120 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
+  "MA0100": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://framinghamlibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on framinghamlibrary.assabetinteractive.com (linked from framinghamlibrary.org); 146 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MA0169": {
     "vendor": "ical",
@@ -2904,6 +3008,14 @@
     "note": "Milton Public Library, Milton MA. LibCal slug miltonlibrary; cid=20657 confirmed as default calendar via /calendar?cid=-1 body id. RSS month feed verified 95 items (includes children's storytimes). Di [reverse-lookup-2 2026-07-17, ~95 events]",
     "source": "discovered"
   },
+  "MA0191": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://montaguepubliclibraries.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on montaguepubliclibraries.assabetinteractive.com (linked from montaguepubliclibraries.org); 46 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "MA0195": {
     "vendor": "ical",
     "status": "active",
@@ -2918,12 +3030,36 @@
     "note": "via own-domain link on libraries.state.ma.us: mblc.libcal.com cal 3880 \"Massachusetts Board of Library Commissioners MBLC Calendar: Events\" (31 events)",
     "source": "discovered"
   },
+  "MA0226": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://peabodylibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on peabodylibrary.assabetinteractive.com (linked from peabodylibrary.org); 120 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
+  "MA0240": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://thomascranelibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on thomascranelibrary.assabetinteractive.com (linked from tcplquincy.org); 133 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "MA0243": {
     "vendor": "communico",
     "status": "active",
     "url": "https://readingpl.libnet.info",
     "note": "Reading, MA; verified array [reverse-lookup-2 2026-07-17, ~89 events]",
     "source": "discovered"
+  },
+  "MA0271": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://somervillepubliclibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on somervillepubliclibrary.assabetinteractive.com (linked from somervillepubliclibrary.org); 156 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MA0278": {
     "vendor": "ical",
@@ -2987,6 +3123,14 @@
     "url": "https://www.aacpl.net/events/feed/ical?_wrapper_format=lc_calendar_feed&current_month={YYYY-MM}",
     "note": "LibraryCalendar (lc_event bundles) on own Drupal at www.aacpl.net; iCal verified (VEVENTs). Note: requires www host. [sweep 2026-07-16, ~2694 events]",
     "source": "discovered"
+  },
+  "MD0003": {
+    "vendor": "localist",
+    "status": "active",
+    "url": "https://calendar.prattlibrary.org/api/2/events",
+    "note": "Enoch Pratt Free Library — Localist JSON API on calendar.prattlibrary.org (linked from prattlibrary.org; 476 instances / 30 days at 2026-12-02); event_target_audience filters (Kids, Ages birth-2, Ages 3-5…) + location_name/geo.zip",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "MD0004": {
     "vendor": "communico",
@@ -4161,6 +4305,14 @@
     "note": "own domain feed empty (202); librarycalendar subdomain serves; 90 Horseneck Rd, Montville NJ confirmed [reverse-lookup-2 2026-07-17, ~77 events]",
     "source": "discovered"
   },
+  "NJ0243": {
+    "vendor": "ical",
+    "status": "active",
+    "url": "https://parsippany.librarycalendar.com/events/feed/ical",
+    "note": "Parsippany-Troy Hills — moved from Assabet to LibraryMarket (homepage links parsippany.librarycalendar.com); iCal 688 VEVENTs at 2026-12-02 re-probe, address-based branch attribution",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "NJ0249": {
     "vendor": "communico",
     "status": "active",
@@ -5262,6 +5414,14 @@
       "Perkasie": "PA0309-004",
       "Langhorne": "PA0309-008"
     }
+  },
+  "PA0318": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://abingtonfreelibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on abingtonfreelibrary.assabetinteractive.com (linked from abingtonfreelibrary.org); 87 upcoming items at 2026-12-02 probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "PA0336": {
     "vendor": "libcal",
