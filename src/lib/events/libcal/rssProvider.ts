@@ -1,5 +1,5 @@
 import type { Library, StorytimeEvent } from "../../types";
-import { bestNameMatch } from "../nameMatch";
+import { bestNameMatch, normalizeName } from "../nameMatch";
 import { classifyEventType, mapAudiencesToAgeGroups } from "../classify";
 import type { DateRange, EventProvider } from "../eventProvider";
 import { createFeedCache } from "../feedCache";
@@ -23,6 +23,11 @@ export interface LibcalRssProviderDeps {
    * outlets a page requested. Omitted → only the requested outlets.
    */
   outletsForSystem?: (systemKey: string) => Library[];
+  /**
+   * Registry `campusAliases` by system key: libcal:campus label → outlet
+   * id, consulted before name matching (labels compared normalized).
+   */
+  campusAliases?: Record<string, Record<string, string>>;
   cacheTtlMs?: number;
   now?: () => number;
   persistDir?: string;
@@ -46,6 +51,18 @@ function branchCandidates(event: LibcalRssEvent): string[] {
   return [event.campus, locationHead, `${event.campus} ${event.location}`];
 }
 
+/** Outlet a registry campus alias assigns this event's campus to, if any. */
+function aliasedOutlet(
+  campus: string,
+  aliases: Record<string, string> | undefined,
+  outlets: readonly Library[],
+): Library | undefined {
+  if (!aliases || campus.length === 0) return undefined;
+  const label = normalizeName(campus);
+  const entry = Object.entries(aliases).find(([alias]) => normalizeName(alias) === label);
+  return entry ? outlets.find((library) => library.id === entry[1]) : undefined;
+}
+
 /**
  * LibCal's rss.php returns at most 300 items per request, silently: NCW
  * Libraries' 30 branch calendars in one `cid=a,b,…` request came back as
@@ -60,21 +77,33 @@ const CALENDAR_BATCH_PAUSE_MS = 250;
 export const MAX_CALENDARS_PER_FEED = 40;
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+function listParam(url: URL, name: string): string[] {
+  return [
+    ...new Set(
+      (url.searchParams.get(name) ?? "")
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    ),
+  ];
+}
+
 /**
  * A registry URL may list several calendars (`cid=1,2,3` — one per branch
- * is common). Each calendar is requested on its own so no single response
- * hits the item cap; a one-calendar URL is returned unchanged.
+ * is common) or, for a system with one all-branch calendar, several
+ * campuses (`cid=N&cam=1,2,3` — rss.php's branch filter, the `cm[]` ids of
+ * the calendar page's Branch dropdown). Each calendar/campus is requested
+ * on its own so no single response hits the item cap; a campus split keeps
+ * the cid list intact in every request. A single-valued URL is unchanged.
  */
 export function calendarUrls(feedUrl: string): string[] {
   const url = new URL(feedUrl);
-  const cids = (url.searchParams.get("cid") ?? "")
-    .split(",")
-    .map((cid) => cid.trim())
-    .filter(Boolean);
-  if (cids.length <= 1) return [feedUrl];
-  return [...new Set(cids)].map((cid) => {
+  const campuses = listParam(url, "cam");
+  const [param, values] = campuses.length > 1 ? ["cam", campuses] : ["cid", listParam(url, "cid")];
+  if (values.length <= 1) return [feedUrl];
+  return values.map((value) => {
     const single = new URL(feedUrl);
-    single.searchParams.set("cid", cid);
+    single.searchParams.set(param, value);
     return single.toString();
   });
 }
@@ -194,6 +223,7 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
           const outlets = systemOutlets.length > 0 ? systemOutlets : libraries;
           const centralOutlet = outlets.find((library) => library.id.endsWith("-002"));
           const requestedIds = new Set(libraries.map((library) => library.id));
+          const aliases = deps.campusAliases?.[systemKey];
           return feedEvents
             // LibCal has no cancelled flag in RSS — staff prefix titles
             // with "CANCELLED"; internal programs with "STAFF ONLY".
@@ -204,6 +234,7 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
             })
             .map((event) => {
               const branch =
+                aliasedOutlet(event.campus, aliases, outlets) ??
                 bestNameMatch(branchCandidates(event), outlets) ??
                 (centralOutlet && /\b(central|main)\b/i.test(event.campus)
                   ? centralOutlet

@@ -65,6 +65,15 @@ describe("calendarUrls", () => {
     const single = "https://x.libcal.com/rss.php?m=month&cid=8758";
     expect(calendarUrls(single)).toEqual([single]);
   });
+
+  test("splits a one-calendar URL by campus (cam=), keeping the cid list in each request", () => {
+    expect(calendarUrls("https://x.libcal.com/rss.php?m=month&cid=7,8&cam=11, 12,11")).toEqual([
+      "https://x.libcal.com/rss.php?m=month&cid=7%2C8&cam=11",
+      "https://x.libcal.com/rss.php?m=month&cid=7%2C8&cam=12",
+    ]);
+    const oneCampus = "https://x.libcal.com/rss.php?m=month&cid=7&cam=11";
+    expect(calendarUrls(oneCampus)).toEqual([oneCampus]);
+  });
 });
 
 describe("bestNameMatch", () => {
@@ -101,6 +110,22 @@ describe("LibCal RSS provider on NCW's per-branch calendars", () => {
       RANGE,
     );
     expect(events).toEqual([]);
+  });
+
+  test("a registry campusAlias attributes a campus no outlet name matches (label compared normalized)", async () => {
+    const aliased = createLibcalRssProvider({
+      feeds: { WA0062: FEED },
+      fetchText: async () => BOOKMOBILE_ONLY,
+      findLibraryById: (id) => byId.get(id),
+      outletCountForSystem: () => 30,
+      outletsForSystem: () => OUTLETS,
+      campusAliases: { WA0062: { "  BOOKMOBILE ": "WA0062-003", Unused: "WA0062-999" } },
+    });
+    const events = await aliased.getEvents(OUTLETS.map((library) => library.id), RANGE);
+    expect(events.length).toBeGreaterThan(0); // kid-relevant Bookmobile events in range
+    expect(new Set(events.map((event) => event.libraryId))).toEqual(new Set(["WA0062-003"]));
+    // Alias wins only for its own system's outlets; a request for another outlet gets nothing.
+    expect(await aliased.getEvents(["WA0062-026"], RANGE)).toEqual([]);
   });
 
   test("campus + '<TOWN>- room' location attributes to the right branch", async () => {

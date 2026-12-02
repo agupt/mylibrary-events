@@ -686,8 +686,8 @@
   "CA0199": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://rivlib.libcal.com/rss.php?m=month&cid=15516",
-    "note": "via own-domain link on rivlib.net: rivlib.libcal.com cal 15516 \"Riverside County Library System LibCal: Events\" (300 events)",
+    "url": "https://rivlib.libcal.com/rss.php?m=month&cid=15516&cam=6892,6893,6894,6895,6885,6896,6897,6898,6899,6887,6900,6901,6902,6903,6904,6883,6905,6906,6907,6890,6889,6884,6908,6891,6909,6911,6912,6913,6886,6914,6915,6916,6888,6917",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=15516 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-10); 34 campus requests, each well under 300, gave 876 events through month-end (2026-12-02). Excluded campuses: museums, Creation Station, Library Connect vans, Literacy Dept (no IMLS outlet). Per-branch cids in the Calendar dropdown are legacy and empty. | was: via own-domain link on rivlib.net: rivlib.libcal.com cal 15516 \"Riverside County Library System LibCal: Events\" (300 events)",
     "source": "discovered"
   },
   "CA0206": {
@@ -749,8 +749,8 @@
   "CO0034": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://denverlibrary.libcal.com/rss.php?m=month&cid=20634",
-    "note": "auto-activated: denverlibrary.libcal.com cal 20634 \"Programming, Events, & Workshops\" (500 events at activation) | migrated to RSS month feed (300 upcoming items)",
+    "url": "https://denverlibrary.libcal.com/rss.php?m=month&cid=20634,20635&cam=8763,8800,8801,8802,8762,8805,8807,8808,8809,8811,9587,8812,8813,8814,8815,8804,8764,8816,8818,8820,8821,8822,8823",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=20634 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-11); 23 campus requests, each well under 300, gave 615 events through month-end (2026-12-02). Excluded campuses: Bookmobile, Offsite; cid 20636 Virtual (no campus) and 20963 Exhibits (empty) left out. Per-branch cids in the Calendar dropdown are legacy and empty. | was: auto-activated: denverlibrary.libcal.com cal 20634 \"Programming, Events, & Workshops\" (500 events at activation) | migrated to RSS month feed (300 upcoming items)",
     "source": "discovered"
   },
   "CO0037": {
@@ -883,10 +883,19 @@
   "CO0145": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://highplains.libcal.com/rss.php?m=month&cid=8181",
-    "note": "hpld main calendar (cid 8181, ~300 items/mo) — cid from own-site link on mylibrary.us",
+    "url": "https://highplains.libcal.com/rss.php?m=month&cid=8181&cam=4554,4555,4562,4556,4557,7846,7847,4564,8483,9865,4565,4558,4559,9887,4566,4567,4568,4560",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=8181 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-14); 18 campus requests, each well under 300, gave 526 events through month-end (2026-12-02). Excluded campuses: District Support/District Wide, Outreach/Mobile, Fort Lupton school side. Per-branch cids in the Calendar dropdown are legacy and empty. | was: hpld main calendar (cid 8181, ~300 items/mo) — cid from own-site link on mylibrary.us campusAliases: IMLS names are 'High Plains Ld/<X> Pl|Branch', which share no words with several LibCal campuses. LINC Library Innovation Center (501 8th Ave, Greeley), Grover, Mead, Milliken and the Archive have no IMLS outlet, so their events stay unattributed (dropped), per convention.",
     "source": "verified",
-    "verifiedAt": "2026-07"
+    "verifiedAt": "2026-07",
+    "campusAliases": {
+      "Carbon Valley Regional Library": "CO0145-003",
+      "Eaton Public Library": "CO0145-007",
+      "Farr Regional Library": "CO0145-012",
+      "Fort Lupton Public & School Library - Public Branch": "CO0145-008",
+      "Glenn A. Jones, M.D. Memorial Library in Johnstown": "CO0145-017",
+      "Hudson Public Library": "CO0145-009",
+      "Platteville Public Library": "CO0145-011"
+    }
   },
   "CO0146": {
     "vendor": "ical",
@@ -1172,8 +1181,8 @@
   "FL0046": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://manateelibrary.libcal.com/rss.php?m=month&cid=14834",
-    "note": "auto-activated: manateelibrary.libcal.com cal 14834 \"Manatee Library Manatee Library Events &#x26; Spaces: Events\" (300 events at activation)",
+    "url": "https://manateelibrary.libcal.com/rss.php?m=month&cid=14834&cam=6628,6627,6629,6633,6630,6632,6631",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-23); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Offsite; Lakewood Ranch Library (no IMLS outlet yet). | was: auto-activated: manateelibrary.libcal.com cal 14834 \"Manatee Library Manatee Library Events &#x26; Spaces: Events\" (300 events at activation)",
     "source": "discovered"
   },
   "FL0047": {
@@ -2856,8 +2865,8 @@
   "MA0049": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://cambridgepl.libcal.com/rss.php?m=month&cid=7052",
-    "note": "Matched Cambridge Public Library, Cambridge MA (batch region US; MA is the only exact-name match on libcal). cambridgepl.libcal.com cid 7052 (body id on ?cid=-1). RSS month feed verified: 300 upcoming [reverse-lookup-2 2026-07-17, ~300 events]",
+    "url": "https://cambridgepl.libcal.com/rss.php?m=month&cid=7052&cam=3785,3812,3787,3789,3788,3786,5687",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-19); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Virtual. | was: Matched Cambridge Public Library, Cambridge MA (batch region US; MA is the only exact-name match on libcal). cambridgepl.libcal.com cid 7052 (body id on ?cid=-1). RSS month feed verified: 300 upcoming [reverse-lookup-2 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "MA0073": {
@@ -3792,9 +3801,12 @@
   "NC0030": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://durhamcountylibrary.libcal.com/rss.php?m=month&cid=14288",
-    "note": "auto-activated: durhamcountylibrary.libcal.com cal 14288 \"Durham County Library DCoL Events &#x26; Room Reservations: Events\" (300 events at activation)",
-    "source": "discovered"
+    "url": "https://durhamcountylibrary.libcal.com/rss.php?m=month&cid=14288&cam=180,1751,1750,1752,1753,1754,1755",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-19); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Offsite, Virtual. campusAliases map vendor names IMLS doesn't share (verified by street address). | was: auto-activated: durhamcountylibrary.libcal.com cal 14288 \"Durham County Library DCoL Events &#x26; Room Reservations: Events\" (300 events at activation)",
+    "source": "discovered",
+    "campusAliases": {
+      "Main Library (300 N. Roxboro St)": "NC0030-001"
+    }
   },
   "NC0032": {
     "vendor": "ical",
@@ -4124,8 +4136,8 @@
   "NJ0195": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://monmouthcountylib.libcal.com/rss.php?m=month&cid=21037",
-    "note": "auto-activated: monmouthcountylib.libcal.com cal 21037 \"Monmouth County Library LibCal: Events\" (300 events at activation)",
+    "url": "https://monmouthcountylib.libcal.com/rss.php?m=month&cid=21037&cam=9058,9019,9020,9021,9022,9023,9024,9059,9025,9026,9060,9028,9029",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=21037 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-17); 13 campus requests, each well under 300, gave 428 events through month-end (2026-12-02). Excluded campuses: ONLINE. Per-branch cids in the Calendar dropdown are legacy and empty. | was: auto-activated: monmouthcountylib.libcal.com cal 21037 \"Monmouth County Library LibCal: Events\" (300 events at activation)",
     "source": "discovered"
   },
   "NJ0224": {
@@ -4273,8 +4285,8 @@
   "NV0025": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://events.washoecountylibrary.us/rss.php?m=month&cid=12809",
-    "note": "washoecountylibrary.us events -> LibCal on own-domain events.washoecountylibrary.us. Cal 12809 'Calendar of Events' is the system-wide aggregate — 300 items (capped), 2229 kids hits. [detected-sweep 2026-07-17, ~300 events]",
+    "url": "https://events.washoecountylibrary.us/rss.php?m=month&cid=12809&cam=1938,1939,1940,1941,1942,1943,1944,1945,1946,1947,1948,1949",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=12809 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-20); 12 campus requests, each well under 300, gave 463 events through month-end (2026-12-02). Excluded campuses: Online Event. Per-branch cids in the Calendar dropdown are legacy and empty. | was: washoecountylibrary.us events -> LibCal on own-domain events.washoecountylibrary.us. Cal 12809 'Calendar of Events' is the system-wide aggregate — 300 items (capped), 2229 kids hits. [detected-sweep 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "NY0004": {
@@ -4288,8 +4300,8 @@
   "NY0005": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://buffalolib.libcal.com/rss.php?m=month&cid=12898",
-    "note": "Collision resolved by provenance: buffalolib.org's own site links buffalolib.libcal.com, so NY0005 (Buffalo & Erie County) owns it, not NY0027. The system 'main' calendar cid=16285 has 0 kids events; the real events cale [detected-sweep 2026-07-17, ~300 events]",
+    "url": "https://buffalolib.libcal.com/rss.php?m=month&cid=12898&cam=5195,5202,5203,5204,5205,5216,5218,5220,5214",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-08); 9 campus requests, each under 300 (2026-12-02). Excluded campuses: the 30 member/contract libraries (Alden, Amherst, Lancaster, ...) on the shared instance are not NY0005 outlets in IMLS (separate systems), plus All Libraries, Bookmobile, Offsite. | was: Collision resolved by provenance: buffalolib.org's own site links buffalolib.libcal.com, so NY0005 (Buffalo & Erie County) owns it, not NY0027. The system 'main' calendar cid=16285 has 0 kids events; the real events cale [detected-sweep 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "NY0230": {
@@ -4772,8 +4784,8 @@
   "OH0051": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://cpl.libcal.com/rss.php?m=month&cid=8758",
-    "note": "auto-activated: cpl.libcal.com cal 8758 \"Public calendar\" (500 events at activation) | migrated to RSS month feed (300 upcoming items)",
+    "url": "https://cpl.libcal.com/rss.php?m=month&cid=8758&cam=4605,4685,4686,4687,4688,4689,4691,4692,4693,4694,4695,4697,4606,4699,4604,4700,4607,4804,5504,4701,4702,4703,4747,4704,4705,4707,4609",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=8758 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-14); 27 campus requests, each well under 300, gave 581 events through month-end (2026-12-02). Excluded campuses: Offsite, OLBPD. Per-branch cids in the Calendar dropdown are legacy and empty. | was: auto-activated: cpl.libcal.com cal 8758 \"Public calendar\" (500 events at activation) | migrated to RSS month feed (300 upcoming items)",
     "source": "discovered"
   },
   "OH0052": {
@@ -5241,9 +5253,15 @@
   "PA0309": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://calendar.buckslib.org/rss.php?m=month&cid=3891",
-    "note": "Note's 'static-assets-us.libcal.com' was just the LibCal CDN. Real instance is the custom domain calendar.buckslib.org (found via event permalinks on buckslib.org/calendar). RSS cid=3891 = 300 items, 813 kids/family/stor [detected-sweep 2026-07-17, ~300 events]",
-    "source": "discovered"
+    "url": "https://calendar.buckslib.org/rss.php?m=month&cid=3891&cam=2278,2291,2282,2283,2286,2293,2292",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-15); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Bristol, Fallsington, Feasterville, Morrisville, New Hope-Solebury, Northampton, Pipersville, Riegelsville, Southampton, Warminster, Wrightstown (not PA0309 outlets in IMLS). campusAliases map vendor names IMLS doesn't share (verified by street address). | was: Note's 'static-assets-us.libcal.com' was just the LibCal CDN. Real instance is the custom domain calendar.buckslib.org (found via event permalinks on buckslib.org/calendar). RSS cid=3891 = 300 items, 813 kids/family/stor [detected-sweep 2026-07-17, ~300 events]",
+    "source": "discovered",
+    "campusAliases": {
+      "Doylestown": "PA0309-002",
+      "Quakertown": "PA0309-003",
+      "Perkasie": "PA0309-004",
+      "Langhorne": "PA0309-008"
+    }
   },
   "PA0336": {
     "vendor": "libcal",
@@ -5569,8 +5587,8 @@
   "TX0099": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://calendar.houstonlibrary.org/rss.php?m=month&cid=15272",
-    "note": "Collision resolved: houstonlibrary.libcal.com 301-redirects to calendar.houstonlibrary.org (Houston Public Library TX custom domain), so TX0099 owns it, not GA0029 (Houston County GA). cid=-1 aggregate is empty; body/def [detected-sweep 2026-07-17, ~300 events]",
+    "url": "https://calendar.houstonlibrary.org/rss.php?m=month&cid=15272&cam=3655,3626,3616,3617,3618,3620,3619,3623,3624,3625,3627,9296,3630,3631,3633,3634,3636,3637,3638,3639,3640,3642,3644,3646,3647,3648,3649,3650,3651,3652,3653,3654,3621,3656,3657,8371,3658,3659",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=15272 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-08); 38 campus requests, each well under 300, gave 1168 events through month-end (2026-12-02). Excluded campuses: Visitor Center, Children's Museum parent library, Lakewood (no IMLS outlet, 0 events), Julia Ideson Building, TECHLink Alief/Scenic Woods/Vinson/Walker (co-located labs; keeps the feed under the 40-request cap). Per-branch cids in the Calendar dropdown are legacy and empty. | was: Collision resolved: houstonlibrary.libcal.com 301-redirects to calendar.houstonlibrary.org (Houston Public Library TX custom domain), so TX0099 owns it, not GA0029 (Houston County GA). cid=-1 aggregate is empty; body/def [detected-sweep 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "TX0101": {
@@ -5799,8 +5817,8 @@
   "VA0005": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://arlingtonva.libcal.com/rss.php?m=month&cid=12881",
-    "note": "IMLS VA0005 'Arlington Dept. Of Libraries' (Arlington, VA) — the region:'United States' Arlington entry = arlingtonva.libcal.com/calendar/apl. Aggregate calendar cid=12881 (from calendar?cid=-1 body i [reverse-lookup-2 2026-07-17, ~300 events]",
+    "url": "https://arlingtonva.libcal.com/rss.php?m=month&cid=12881&cam=407,406,413,409,410,408,412",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single feed hit LibCal's 300-item RSS cap (only through 2026-12-29); 7 campus requests, each under 300 (2026-12-02). Excluded campuses: Off-Site, Charlie Clark Center, 'zzz', and Courthouse Library (no IMLS outlet name match; possibly successor of Plaza Branch VA0005-009 but unverified). | was: IMLS VA0005 'Arlington Dept. Of Libraries' (Arlington, VA) — the region:'United States' Arlington entry = arlingtonva.libcal.com/calendar/apl. Aggregate calendar cid=12881 (from calendar?cid=-1 body i [reverse-lookup-2 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "VA0007": {
@@ -5834,8 +5852,8 @@
   "VA0026": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://librarycalendar.fairfaxcounty.gov/rss.php?m=month&cid=6524",
-    "note": "Vendor entry 'Fairfax County Government' -> Fairfax County Public Library (VA0026). Self-hosted libcal at librarycalendar.fairfaxcounty.gov; cid=-1/20545 empty, working cid is 6524 (300 items). [reverse-lookup-2 2026-07-17, ~300 events]",
+    "url": "https://librarycalendar.fairfaxcounty.gov/rss.php?m=month&cid=6524&cam=3436,3437,3438,3439,3460,3440,3442,3443,3444,3445,3446,9693,3448,3449,3450,3451,3452,3453,3454,3455,3458,3459",
+    "note": "Split per branch (cam=, the Branch filter's cm[] ids on /calendar): the single all-branch feed cid=6524 hit LibCal's 300-item RSS cap (300 items, only through 2026-12-08); 22 campus requests, each well under 300, gave 1378 events through month-end (2026-12-02). Excluded campuses: Access Services, Administration, ALL, Events at Other Locations, Virtual Event. Per-branch cids in the Calendar dropdown are legacy and empty. | was: Vendor entry 'Fairfax County Government' -> Fairfax County Public Library (VA0026). Self-hosted libcal at librarycalendar.fairfaxcounty.gov; cid=-1/20545 empty, working cid is 6524 (300 items). [reverse-lookup-2 2026-07-17, ~300 events]",
     "source": "discovered"
   },
   "VA0035": {

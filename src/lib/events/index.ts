@@ -2,7 +2,7 @@ import path from "node:path";
 import { getAllLibraries } from "../data/directory";
 import type { Library } from "../types";
 import { createBiblioCommonsProvider } from "./bibliocommons/provider";
-import { activeFeedsByVendor, getFeedEntry } from "./calendarFeeds";
+import { activeFeedsByVendor, campusAliasesByVendor, getFeedEntry } from "./calendarFeeds";
 import type { DateRange, EventProvider } from "./eventProvider";
 import { createCommunicoProvider } from "./communico/provider";
 import { createBklynProvider } from "./custom/bklynProvider";
@@ -139,6 +139,7 @@ function createCompositeProvider(): EventProvider {
         findLibraryById,
         outletCountForSystem,
         outletsForSystem,
+        campusAliases: campusAliasesByVendor("libcal"),
         persistDir: PERSIST_DIR,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("libcal"))),

@@ -36,6 +36,13 @@ interface FeedEntryBase {
 export interface VendorFeedEntry extends FeedEntryBase {
   vendor: FeedVendor;
   /**
+   * Vendor branch label → IMLS outlet id (same system), for branches whose
+   * vendor name shares no words with the IMLS name ("Farr Regional Library"
+   * vs "High Plains Ld/Farr Branch"). Hand-verified data, consulted before
+   * name matching. Currently honored by the LibCal RSS adapter.
+   */
+  campusAliases?: Record<string, string>;
+  /**
    * active   — feed URL verified, events are being served
    * detected — vendor platform identified but the feed needs manual
    *            configuration (e.g. a LibCal calendar id)
@@ -102,5 +109,19 @@ export function activeFeedsByVendor(vendor: FeedVendor): Record<string, string> 
           typeof entry[1].url === "string",
       )
       .map(([systemKey, entry]) => [systemKey, entry.url]),
+  );
+}
+
+/** campusAliases for one vendor's active entries that declare any. */
+export function campusAliasesByVendor(
+  vendor: FeedVendor,
+): Record<string, Record<string, string>> {
+  return Object.fromEntries(
+    Object.entries(getFeedRegistry())
+      .flatMap(([systemKey, entry]) =>
+        entry.vendor === vendor && entry.status === "active" && entry.campusAliases
+          ? [[systemKey, entry.campusAliases] as const]
+          : [],
+      ),
   );
 }
