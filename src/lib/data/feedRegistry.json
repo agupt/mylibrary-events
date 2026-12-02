@@ -6246,9 +6246,10 @@
   "WV0023": {
     "vendor": "libcal",
     "status": "active",
-    "url": "https://mympls.libcal.com/rss.php?m=month&cid=17544",
-    "note": "via own-domain link on mympls.org: mympls.libcal.com cal 17544 \"Morgantown Public Library LibCal: Events\" (69 events)",
-    "source": "discovered"
+    "url": "https://events.mympls.org/rss.php?m=month&cid=17544",
+    "note": "Morgantown Public Library System (WV). LibCal moved to its own custom domain: mympls.libcal.com no longer resolves in DNS; mympls.org links events.mympls.org (same instance iid 5839, same calendar cid 17544, autodiscovery <link> rss.php?iid=5839&m=month&cid=17544). Re-verified 2026-12-01: 52 items (Dec 2 - Jan 1), campuses = the system's branch names.",
+    "source": "verified",
+    "verifiedAt": "2026-12-01"
   },
   "WV0071": {
     "vendor": "libcal",
