@@ -1,0 +1,144 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test, vi } from "vitest";
+import {
+  LIBCAL_RSS_ITEM_CAP,
+  calendarUrls,
+  createLibcalRssProvider,
+} from "../events/libcal/rssProvider";
+import { bestNameMatch } from "../events/nameMatch";
+import { parseLibcalRss } from "../events/libcal/parseLibcalRss";
+import type { Library } from "../types";
+
+// NCW Libraries (WA0062): one LibCal calendar per branch, campus = town name,
+// location = "<TOWN>- <room>". Trimmed from the live feed, 2026-12-01.
+const NCW_XML = readFileSync(
+  path.join(import.meta.dirname, "fixtures/libcalNcwBranches-2026-12.xml"),
+  "utf8",
+);
+const BOOKMOBILE_ONLY = NCW_XML.replace(
+  /<item>(?:(?!<\/item>)[\s\S])*?<libcal:campus>(?!Bookmobile)[\s\S]*?<\/item>/g,
+  "",
+);
+
+const outlet = (seq: string, name: string): Library => ({
+  id: `WA0062-${seq}`,
+  name,
+  system: "North Central Regional Library",
+  address: "1 Main St",
+  city: name.replace(" Public Library", ""),
+  state: "WA",
+  zipCode: "98801",
+  coordinates: { latitude: 47.4, longitude: -120.3 },
+});
+
+const OUTLETS = [
+  outlet("003", "Bridgeport Public Library"),
+  outlet("009", "Grand Coulee Public Library"),
+  outlet("011", "Manson Public Library"),
+  outlet("012", "Moses Lake Public Library"),
+  outlet("026", "Wenatchee Public Library"),
+  outlet("028", "East Wenatchee Public Library"),
+];
+const byId = new Map(OUTLETS.map((library) => [library.id, library]));
+const RANGE = { start: new Date("2026-12-01T00:00:00"), end: new Date("2026-12-31T00:00:00") };
+const FEED = `https://ncwlibraries.libcal.com/rss.php?m=month&cid=20174,20188,20166`;
+
+function provider(fetchText: (url: string) => Promise<string>) {
+  return createLibcalRssProvider({
+    feeds: { WA0062: FEED },
+    fetchText,
+    findLibraryById: (id) => byId.get(id),
+    outletCountForSystem: () => 30,
+    outletsForSystem: () => OUTLETS,
+  });
+}
+
+describe("calendarUrls", () => {
+  test("splits a multi-calendar URL into one request per cid (dedupe, order kept)", () => {
+    expect(calendarUrls("https://x.libcal.com/rss.php?m=month&cid=1,2,2, 3")).toEqual([
+      "https://x.libcal.com/rss.php?m=month&cid=1",
+      "https://x.libcal.com/rss.php?m=month&cid=2",
+      "https://x.libcal.com/rss.php?m=month&cid=3",
+    ]);
+    const single = "https://x.libcal.com/rss.php?m=month&cid=8758";
+    expect(calendarUrls(single)).toEqual([single]);
+  });
+});
+
+describe("bestNameMatch", () => {
+  test("prefers the exact or closest-length name over a longer containing name", () => {
+    expect(bestNameMatch(["Wenatchee"], OUTLETS)?.id).toBe("WA0062-026");
+    expect(bestNameMatch(["East Wenatchee"], OUTLETS)?.id).toBe("WA0062-028");
+    expect(bestNameMatch(["Bookmobile"], OUTLETS)).toBeUndefined();
+    expect(bestNameMatch(["", "  "], OUTLETS)).toBeUndefined();
+  });
+});
+
+describe("LibCal RSS provider on NCW's per-branch calendars", () => {
+  test("Bookmobile-only calendar (the old registry cid) attributes nothing — root cause", async () => {
+    const campuses = parseLibcalRss(BOOKMOBILE_ONLY).map((event) => event.campus);
+    expect(campuses.length).toBe(3);
+    expect(new Set(campuses)).toEqual(new Set(["Bookmobile"]));
+    const events = await provider(async () => BOOKMOBILE_ONLY).getEvents(
+      OUTLETS.map((library) => library.id),
+      RANGE,
+    );
+    expect(events).toEqual([]);
+  });
+
+  test("campus + '<TOWN>- room' location attributes to the right branch", async () => {
+    const fetchText = vi.fn(async () => NCW_XML);
+    const events = await provider(fetchText).getEvents(
+      OUTLETS.map((library) => library.id),
+      RANGE,
+    );
+    const ids = new Set(events.map((event) => event.libraryId));
+    expect(ids).toEqual(
+      new Set(["WA0062-009", "WA0062-011", "WA0062-012", "WA0062-026", "WA0062-028"]),
+    );
+    // Empty campus, location "GRAND COULEE- Main Area" → Grand Coulee
+    expect(events.some((event) => event.libraryId === "WA0062-009")).toBe(true);
+    // 3 calendars requested separately, merged and deduped by event id
+    expect(fetchText).toHaveBeenCalledTimes(3);
+    expect(new Set(events.map((event) => event.id)).size).toBe(events.length);
+  });
+
+  test("a branch page alone gets only its own events (no 'Wenatchee' leak into East Wenatchee)", async () => {
+    const together = await provider(async () => NCW_XML).getEvents(
+      OUTLETS.map((library) => library.id),
+      RANGE,
+    );
+    for (const library of OUTLETS) {
+      const alone = await provider(async () => NCW_XML).getEvents([library.id], RANGE);
+      const expected = together.filter((event) => event.libraryId === library.id);
+      expect(alone.map((event) => event.id).sort()).toEqual(expected.map((event) => event.id).sort());
+    }
+  });
+
+  test("one failed calendar fails the load (no partial listing)", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const fetchText = vi.fn(async (url: string) => {
+      if (url.endsWith("cid=20188")) throw new Error("Feed request failed: HTTP 503");
+      return NCW_XML;
+    });
+    const events = await provider(fetchText).getEvents(["WA0062-012"], RANGE);
+    expect(events).toEqual([]);
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  test("warns when a single calendar response hits LibCal's 300-item cap", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const item = (n: number) =>
+      `<item><title>Storytime ${n}</title><libcal:eventid>${n}</libcal:eventid><libcal:date>2026-12-02</libcal:date><libcal:start>10:00:00</libcal:start><libcal:campus>Wenatchee</libcal:campus></item>`;
+    const capped = `<rss><channel>${Array.from({ length: LIBCAL_RSS_ITEM_CAP }, (_, n) => item(n)).join("")}</channel></rss>`;
+    await createLibcalRssProvider({
+      feeds: { WA0062: "https://ncwlibraries.libcal.com/rss.php?m=month&cid=20188" },
+      fetchText: async () => capped,
+      findLibraryById: (id) => byId.get(id),
+    }).getEvents(["WA0062-026"], RANGE);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("per-request cap"));
+    warn.mockRestore();
+  });
+});

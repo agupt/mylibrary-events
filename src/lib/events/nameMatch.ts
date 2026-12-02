@@ -31,6 +31,37 @@ export function namesOverlap(a: string, b: string): boolean {
 }
 
 /**
+ * The library whose name best matches any of `texts`: an exact normalized
+ * match wins, then the containment match closest in length. Plain
+ * `namesOverlap` + first-match lets "Wenatchee" claim "East Wenatchee
+ * Public Library" (or "Flatbush" claim "East Flatbush") whenever the
+ * better match isn't listed first; ranking over ALL of a system's outlets
+ * gives the same answer whichever outlets a page requested.
+ */
+export function bestNameMatch<T extends { name: string }>(
+  texts: string[],
+  libraries: T[],
+): T | undefined {
+  let best: T | undefined;
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (const text of texts) {
+    const candidate = normalizeName(text);
+    if (candidate.length === 0) continue;
+    for (const library of libraries) {
+      const name = normalizeName(library.name);
+      if (name.length === 0) continue;
+      if (candidate !== name && !candidate.includes(name) && !name.includes(candidate)) continue;
+      const score = candidate === name ? Number.MAX_SAFE_INTEGER : -Math.abs(name.length - candidate.length);
+      if (score > bestScore) {
+        best = library;
+        bestScore = score;
+      }
+    }
+  }
+  return best;
+}
+
+/**
  * Street-address matching for feeds whose LOCATION is an address rather
  * than a branch name (Dallas: "1515 Young Street, Dallas, TX" vs IMLS
  * "1515 Young St"). Compares street number + first street-name token —

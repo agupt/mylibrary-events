@@ -138,6 +138,7 @@ function createCompositeProvider(): EventProvider {
         fetchText,
         findLibraryById,
         outletCountForSystem,
+        outletsForSystem,
         persistDir: PERSIST_DIR,
       }),
       systemKeys: new Set(Object.keys(activeFeedsByVendor("libcal"))),

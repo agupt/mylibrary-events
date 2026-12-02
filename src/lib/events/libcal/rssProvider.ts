@@ -1,5 +1,5 @@
 import type { Library, StorytimeEvent } from "../../types";
-import { namesOverlap } from "../nameMatch";
+import { bestNameMatch } from "../nameMatch";
 import { classifyEventType, mapAudiencesToAgeGroups } from "../classify";
 import type { DateRange, EventProvider } from "../eventProvider";
 import { createFeedCache } from "../feedCache";
@@ -17,6 +17,12 @@ export interface LibcalRssProviderDeps {
    * the one outlet. Omitted → treated as multi-outlet (drop on mismatch).
    */
   outletCountForSystem?: (systemKey: string) => number;
+  /**
+   * Every IMLS outlet of a system. Campus labels are matched against ALL
+   * outlets (best match), so an event lands on the same outlet whichever
+   * outlets a page requested. Omitted → only the requested outlets.
+   */
+  outletsForSystem?: (systemKey: string) => Library[];
   cacheTtlMs?: number;
   now?: () => number;
   persistDir?: string;
@@ -26,9 +32,68 @@ function systemKeyOf(libraryId: string): string {
   return libraryId.split("-")[0];
 }
 
-/** libcal:campus carries the branch name (e.g. "Rice", "Rockridge Branch"). */
-function campusMatches(event: LibcalRssEvent, library: Library): boolean {
-  return namesOverlap(`${event.campus} ${event.location}`, library.name);
+/**
+ * Branch-name candidates for one event. LibCal puts the branch in
+ * libcal:campus ("Wenatchee") and often prefixes the room in
+ * libcal:location ("Wenatchee- Lupine Meeting Room"); the two were once
+ * matched only as one concatenated string, which a whole-name containment
+ * test can never match ("wenatchee wenatchee lupine meeting room").
+ */
+function branchCandidates(event: LibcalRssEvent): string[] {
+  const locationHead = event.location.split(/\s*[-–—:]\s/)[0] ?? "";
+  return [event.campus, locationHead, `${event.campus} ${event.location}`];
+}
+
+/**
+ * LibCal's rss.php returns at most 300 items per request, silently: NCW
+ * Libraries' 30 branch calendars in one `cid=a,b,…` request came back as
+ * exactly 300 of 332 events (2026-12-01).
+ */
+export const LIBCAL_RSS_ITEM_CAP = 300;
+const CALENDAR_FETCH_CONCURRENCY = 5;
+
+/**
+ * A registry URL may list several calendars (`cid=1,2,3` — one per branch
+ * is common). Each calendar is requested on its own so no single response
+ * hits the item cap; a one-calendar URL is returned unchanged.
+ */
+export function calendarUrls(feedUrl: string): string[] {
+  const url = new URL(feedUrl);
+  const cids = (url.searchParams.get("cid") ?? "")
+    .split(",")
+    .map((cid) => cid.trim())
+    .filter(Boolean);
+  if (cids.length <= 1) return [feedUrl];
+  return [...new Set(cids)].map((cid) => {
+    const single = new URL(feedUrl);
+    single.searchParams.set("cid", cid);
+    return single.toString();
+  });
+}
+
+/**
+ * Loads every calendar of a feed URL and merges them (deduped by event id).
+ * One failed calendar fails the whole load: a partial listing would read as
+ * a quiet branch, so the cache keeps the last complete copy instead.
+ */
+async function loadCalendars(
+  feedUrl: string,
+  fetchText: (url: string) => Promise<string>,
+): Promise<LibcalRssEvent[]> {
+  const urls = calendarUrls(feedUrl);
+  const loaded: LibcalRssEvent[][] = [];
+  for (let i = 0; i < urls.length; i += CALENDAR_FETCH_CONCURRENCY) {
+    const batch = urls.slice(i, i + CALENDAR_FETCH_CONCURRENCY);
+    loaded.push(...(await Promise.all(batch.map((url) => fetchText(url).then(parseLibcalRss)))));
+  }
+  loaded.forEach((events, index) => {
+    if (events.length >= LIBCAL_RSS_ITEM_CAP) {
+      console.warn(
+        `LibCal RSS ${urls[index]} returned ${events.length} items (the per-request cap); events are likely missing`,
+      );
+    }
+  });
+  return [...new Map(loaded.flat().map((event) => [event.id, event])).values()];
 }
 
 function toStorytimeEvent(
@@ -69,7 +134,7 @@ function toStorytimeEvent(
  */
 export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvider {
   const getFeedEvents = createFeedCache({
-    load: (url) => deps.fetchText(url).then(parseLibcalRss),
+    load: (url) => loadCalendars(url, deps.fetchText),
     ttlMs: deps.cacheTtlMs,
     now: deps.now,
     persistDir: deps.persistDir,
@@ -109,9 +174,10 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
           // outlet. LibCal often names it just "Central Library" or
           // "Main Library", which shares no words with the IMLS name
           // (e.g. "Denver Public Library").
-          const centralOutlet = libraries.find((library) =>
-            library.id.endsWith("-002"),
-          );
+          const systemOutlets = deps.outletsForSystem?.(systemKey) ?? libraries;
+          const outlets = systemOutlets.length > 0 ? systemOutlets : libraries;
+          const centralOutlet = outlets.find((library) => library.id.endsWith("-002"));
+          const requestedIds = new Set(libraries.map((library) => library.id));
           return feedEvents
             // LibCal has no cancelled flag in RSS — staff prefix titles
             // with "CANCELLED"; internal programs with "STAFF ONLY".
@@ -122,15 +188,21 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
             })
             .map((event) => {
               const branch =
-                libraries.find((library) => campusMatches(event, library)) ??
+                bestNameMatch(branchCandidates(event), outlets) ??
                 (centralOutlet && /\b(central|main)\b/i.test(event.campus)
                   ? centralOutlet
                   : undefined);
-              const hasCampusData = event.campus.length > 0;
-              if (hasCampusData && !branch && !isSingleOutlet) {
-                return null; // belongs to a branch the user didn't select
+              if (branch) {
+                // Attributed to a known outlet: keep only if it was requested
+                return requestedIds.has(branch.id)
+                  ? toStorytimeEvent(event, branch.id)
+                  : null;
               }
-              return toStorytimeEvent(event, (branch ?? mainOutlet).id);
+              const hasCampusData = event.campus.length > 0;
+              if (hasCampusData && !isSingleOutlet) {
+                return null; // a campus that is no requested outlet (e.g. "Bookmobile")
+              }
+              return toStorytimeEvent(event, mainOutlet.id);
             })
             .filter((event): event is StorytimeEvent => event !== null);
         }),
