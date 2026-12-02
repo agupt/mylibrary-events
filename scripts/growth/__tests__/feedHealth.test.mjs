@@ -92,6 +92,16 @@ describe("parseAnalysisResponse (recorded /analysis responses)", () => {
     expect(outletCountsFrom("CA0114", {})).toBeNull();
   });
 
+  test("feedReachable null (no load attempted) is unknown: not unreachable, not blocked", () => {
+    const body = {
+      success: true,
+      data: { coverage: { status: "active" }, probe: { feedReachable: null, feedHttpStatus: null, eventCount: null } },
+    };
+    const row = parseAnalysisResponse({ ...ids, httpStatus: 200, body });
+    expect(row).toMatchObject({ feedReachable: null, httpStatus: null, eventCount30d: null });
+    expect(row.error).toBe("feed load not attempted");
+  });
+
   test("a 403 without the app's envelope is labelled as an edge response", () => {
     const edge = parseAnalysisResponse({ ...ids, httpStatus: 403, body: null });
     expect(edge.error).toBe("analysis HTTP 403 (not from the app: edge response)");

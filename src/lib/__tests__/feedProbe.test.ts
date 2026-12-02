@@ -192,7 +192,7 @@ describe("probeLibraryFeed", () => {
     );
   });
 
-  test("counts every outlet requested alone, from the verified cache (no extra loads)", async () => {
+  test("counts every outlet as its own page shows it, from the verified cache (no extra loads)", async () => {
     const load = vi.fn(async () => ["main-1", "branch-1", "branch-2"]);
     const cache = createFeedCache({ load });
     // Main outlet quiet, branch busy: the artifact S13 used to inherit.
@@ -200,7 +200,9 @@ describe("probeLibraryFeed", () => {
     const provider: EventProvider = {
       async getEvents(ids) {
         const all = await cache(URL_A);
-        return all.filter((id) => ids.includes(outletOf(id))).map(event);
+        return all
+          .filter((id) => ids.includes(outletOf(id)))
+          .map((id) => ({ ...event(id), libraryId: outletOf(id) }));
       },
     };
     const probe = await probeLibraryFeed({
@@ -212,7 +214,42 @@ describe("probeLibraryFeed", () => {
     });
     expect(probe.eventCount).toBe(1);
     expect(probe.outletEventCounts).toEqual({ "NJ0252-002": 1, "NJ0252-003": 2 });
+    expect(probe.feedLoads).toBe(1); // one URL, however many reads
     expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  test("a load failing during per-outlet counting discards the counts (never a known 0)", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let calls = 0;
+    const provider: EventProvider = {
+      async getEvents(ids) {
+        calls += 1;
+        // The probed outlet loads fine; a second feed used by the
+        // multi-outlet view fails.
+        const cache = calls === 1 ? good : bad;
+        try {
+          return (await cache(URL_A)).map((id) => ({ ...event(id), libraryId: ids[0] }));
+        } catch {
+          return [];
+        }
+      },
+    };
+    const good = createFeedCache({ load: async () => ["a"] });
+    const bad = createFeedCache<string[]>({
+      load: async () => {
+        throw new Error("HTTP 503");
+      },
+    });
+    const probe = await probeLibraryFeed({
+      provider,
+      libraryId: "CA0017-002",
+      outletIds: ["CA0017-002", "CA0017-003"],
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(probe.feedReachable).toBe(false);
+    expect(probe.outletEventCounts).toBeNull();
+    expect(probe.eventCount).toBeNull();
   });
 
   test("no per-outlet counts when unreachable or no outlets given", async () => {
@@ -238,14 +275,17 @@ describe("probeLibraryFeed", () => {
     expect(up.outletEventCounts).toBeNull();
   });
 
-  test("a provider that loads nothing is not called reachable", async () => {
+  test("a provider that loads nothing is unknown (null), not unreachable", async () => {
+    const onUnreachable = vi.fn();
     const probe = await probeLibraryFeed({
       provider: { getEvents: async () => [] },
       libraryId: "CA0017-002",
       range: RANGE,
       rangeDays: 30,
+      onUnreachable,
     });
-    expect(probe.feedReachable).toBe(false);
+    expect(probe.feedReachable).toBeNull();
     expect(probe.eventCount).toBeNull();
+    expect(onUnreachable).not.toHaveBeenCalled();
   });
 });

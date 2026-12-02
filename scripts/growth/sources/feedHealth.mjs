@@ -127,6 +127,12 @@ export function parseAnalysisResponse({ system, outlet, httpStatus, body }) {
   }
   const { probe } = data;
   const feedStatus = validStatus(probe.feedHttpStatus);
+  if (probe.feedReachable === null) {
+    // The provider attempted no load: unknown, not unreachable. Recorded
+    // with feedReachable null (re-queued, never counted towards the
+    // "unreachable twice" trigger, and no blocked status for the breaker).
+    return failedProbe(system, outlet, "feed load not attempted");
+  }
   if (probe.feedReachable !== true) {
     return failedProbe(
       system,

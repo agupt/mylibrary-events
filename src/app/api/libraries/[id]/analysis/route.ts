@@ -8,6 +8,7 @@ import { probeLibraryFeed } from "@/lib/feedProbe";
 
 const PROBE_RANGE_DAYS = 30;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const ANALYSIS_EDGE_CACHE_SECONDS = 300;
 
 const idSchema = z
   .string()
@@ -72,8 +73,13 @@ export async function GET(
       rangeDays: PROBE_RANGE_DAYS,
       onUnreachable: (detail) =>
         console.error(`Analysis: feed for ${library.id} unreachable`, detail),
+      onCountsUnavailable: (reason) =>
+        console.warn(`Analysis: no per-outlet counts for ${coverage.systemKey}: ${reason}`),
     });
-    return apiSuccess({ ...base, probe });
+    // Live probes are expensive (up to ~60 s of vendor load + attribution):
+    // let the edge serve repeats. The observer's per-day ?observer= param
+    // keeps its own reading fresh.
+    return apiSuccess({ ...base, probe }, ANALYSIS_EDGE_CACHE_SECONDS);
   } catch (error: unknown) {
     console.error(`Analysis probe failed for ${library.id}`, error);
     return apiSuccess({

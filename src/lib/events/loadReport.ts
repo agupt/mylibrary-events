@@ -79,14 +79,18 @@ export function failureOutcome(url: string, error: unknown): FeedLoadOutcome {
  * adapter means the listing is incomplete, so it is reported, not hidden.
  */
 export function summarizeReachability(report: LoadReport): Reachability {
-  const failed = report.outcomes.filter((outcome) => !outcome.ok);
   if (report.outcomes.length === 0) {
     return { feedReachable: null, feedHttpStatus: null, feedLoads: 0, failedLoads: 0 };
   }
+  // One probe may read the same URL several times (one call per outlet
+  // view); count each URL once, failed if any read of it failed.
+  const urls = new Set(report.outcomes.map((outcome) => outcome.url));
+  const failed = report.outcomes.filter((outcome) => !outcome.ok);
+  const failedUrls = new Set(failed.map((outcome) => outcome.url));
   return {
-    feedReachable: failed.length === 0,
+    feedReachable: failedUrls.size === 0,
     feedHttpStatus: failed.find((outcome) => outcome.httpStatus !== null)?.httpStatus ?? null,
-    feedLoads: report.outcomes.length,
-    failedLoads: failed.length,
+    feedLoads: urls.size,
+    failedLoads: failedUrls.size,
   };
 }
