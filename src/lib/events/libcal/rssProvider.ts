@@ -1,5 +1,5 @@
 import type { Library, StorytimeEvent } from "../../types";
-import { bestNameMatch } from "../nameMatch";
+import { bestNameMatch, normalizeName } from "../nameMatch";
 import { classifyEventType, mapAudiencesToAgeGroups } from "../classify";
 import type { DateRange, EventProvider } from "../eventProvider";
 import { createFeedCache } from "../feedCache";
@@ -23,6 +23,11 @@ export interface LibcalRssProviderDeps {
    * outlets a page requested. Omitted → only the requested outlets.
    */
   outletsForSystem?: (systemKey: string) => Library[];
+  /**
+   * Registry `campusAliases` by system key: libcal:campus label → outlet
+   * id, consulted before name matching (labels compared normalized).
+   */
+  campusAliases?: Record<string, Record<string, string>>;
   cacheTtlMs?: number;
   now?: () => number;
   persistDir?: string;
@@ -44,6 +49,18 @@ function systemKeyOf(libraryId: string): string {
 function branchCandidates(event: LibcalRssEvent): string[] {
   const locationHead = event.location.split(/\s*[-–—:]\s/)[0] ?? "";
   return [event.campus, locationHead, `${event.campus} ${event.location}`];
+}
+
+/** Outlet a registry campus alias assigns this event's campus to, if any. */
+function aliasedOutlet(
+  campus: string,
+  aliases: Record<string, string> | undefined,
+  outlets: readonly Library[],
+): Library | undefined {
+  if (!aliases || campus.length === 0) return undefined;
+  const label = normalizeName(campus);
+  const entry = Object.entries(aliases).find(([alias]) => normalizeName(alias) === label);
+  return entry ? outlets.find((library) => library.id === entry[1]) : undefined;
 }
 
 /**
@@ -206,6 +223,7 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
           const outlets = systemOutlets.length > 0 ? systemOutlets : libraries;
           const centralOutlet = outlets.find((library) => library.id.endsWith("-002"));
           const requestedIds = new Set(libraries.map((library) => library.id));
+          const aliases = deps.campusAliases?.[systemKey];
           return feedEvents
             // LibCal has no cancelled flag in RSS — staff prefix titles
             // with "CANCELLED"; internal programs with "STAFF ONLY".
@@ -216,6 +234,7 @@ export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvi
             })
             .map((event) => {
               const branch =
+                aliasedOutlet(event.campus, aliases, outlets) ??
                 bestNameMatch(branchCandidates(event), outlets) ??
                 (centralOutlet && /\b(central|main)\b/i.test(event.campus)
                   ? centralOutlet

@@ -112,6 +112,22 @@ describe("LibCal RSS provider on NCW's per-branch calendars", () => {
     expect(events).toEqual([]);
   });
 
+  test("a registry campusAlias attributes a campus no outlet name matches (label compared normalized)", async () => {
+    const aliased = createLibcalRssProvider({
+      feeds: { WA0062: FEED },
+      fetchText: async () => BOOKMOBILE_ONLY,
+      findLibraryById: (id) => byId.get(id),
+      outletCountForSystem: () => 30,
+      outletsForSystem: () => OUTLETS,
+      campusAliases: { WA0062: { "  BOOKMOBILE ": "WA0062-003", Unused: "WA0062-999" } },
+    });
+    const events = await aliased.getEvents(OUTLETS.map((library) => library.id), RANGE);
+    expect(events.length).toBeGreaterThan(0); // kid-relevant Bookmobile events in range
+    expect(new Set(events.map((event) => event.libraryId))).toEqual(new Set(["WA0062-003"]));
+    // Alias wins only for its own system's outlets; a request for another outlet gets nothing.
+    expect(await aliased.getEvents(["WA0062-026"], RANGE)).toEqual([]);
+  });
+
   test("campus + '<TOWN>- room' location attributes to the right branch", async () => {
     const fetchText = vi.fn(async () => NCW_XML);
     const events = await provider(fetchText).getEvents(
