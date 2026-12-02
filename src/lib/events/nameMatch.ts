@@ -40,25 +40,44 @@ export function namesOverlap(a: string, b: string): boolean {
  */
 export function bestNameMatch<T extends { name: string }>(
   texts: string[],
-  libraries: T[],
+  libraries: readonly T[],
 ): T | undefined {
+  const names = normalizedNames(libraries);
   let best: T | undefined;
   let bestScore = Number.NEGATIVE_INFINITY;
   for (const text of texts) {
     const candidate = normalizeName(text);
     if (candidate.length === 0) continue;
-    for (const library of libraries) {
-      const name = normalizeName(library.name);
+    const paddedCandidate = ` ${candidate} `;
+    for (let i = 0; i < libraries.length; i += 1) {
+      const name = names[i];
       if (name.length === 0) continue;
-      if (candidate !== name && !candidate.includes(name) && !name.includes(candidate)) continue;
+      // Whole-word containment: "Lee" must not match "Leesburg".
+      const paddedName = ` ${name} `;
+      if (candidate !== name && !paddedCandidate.includes(paddedName) && !paddedName.includes(paddedCandidate)) {
+        continue;
+      }
       const score = candidate === name ? Number.MAX_SAFE_INTEGER : -Math.abs(name.length - candidate.length);
       if (score > bestScore) {
-        best = library;
+        best = libraries[i];
         bestScore = score;
       }
     }
   }
   return best;
+}
+
+// Outlet lists are long-lived (index.ts caches one array per system), and a
+// provider matches thousands of events against the same list, so each list's
+// names are normalized once, not once per event × candidate.
+const normalizedByList = new WeakMap<readonly { name: string }[], string[]>();
+
+function normalizedNames(libraries: readonly { name: string }[]): string[] {
+  const cached = normalizedByList.get(libraries);
+  if (cached && cached.length === libraries.length) return cached;
+  const names = libraries.map((library) => normalizeName(library.name));
+  normalizedByList.set(libraries, names);
+  return names;
 }
 
 /**

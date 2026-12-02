@@ -73,6 +73,21 @@ describe("bestNameMatch", () => {
     expect(bestNameMatch(["Bookmobile"], OUTLETS)).toBeUndefined();
     expect(bestNameMatch(["", "  "], OUTLETS)).toBeUndefined();
   });
+
+  test("matches whole words only: 'Lee' is not 'Leesburg'", () => {
+    const libs = [{ name: "Leesburg Library" }, { name: "Lee County Library" }];
+    expect(bestNameMatch(["Lee"], libs)?.name).toBe("Lee County Library");
+    expect(bestNameMatch(["Lee"], [{ name: "Leesburg Library" }])).toBeUndefined();
+    expect(bestNameMatch(["Clay Battelle Public Library"], [{ name: "Clay-Battelle" }])).toBeDefined();
+  });
+
+  test("names are normalized once per outlet list, not per event", () => {
+    const libs = Array.from({ length: 90 }, (_, i) => ({ name: `Branch ${i} Library` }));
+    const started = performance.now();
+    for (let i = 0; i < 9000; i += 1) bestNameMatch([`Branch ${i % 90}`, `Branch ${i % 90}- Room`], libs);
+    expect(performance.now() - started).toBeLessThan(1000);
+    expect(bestNameMatch(["Branch 7"], libs)?.name).toBe("Branch 7 Library");
+  });
 });
 
 describe("LibCal RSS provider on NCW's per-branch calendars", () => {
