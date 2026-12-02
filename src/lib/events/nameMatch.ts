@@ -15,9 +15,13 @@ export function normalizeName(name: string): string {
     .toLowerCase()
     .replace(/\b(library|branch|the)\b/g, " ")
     .replace(/[^a-z0-9 ]/g, " ")
+    // Lone compass letters are abbreviations: "W. Acton" ≡ "West Acton".
+    .replace(/\b[nsew]\b/g, (letter) => COMPASS[letter])
     .replace(/\s+/g, " ")
     .trim();
 }
+
+const COMPASS: Record<string, string> = { n: "north", s: "south", e: "east", w: "west" };
 
 /** True when either normalized name contains the other (both non-empty). */
 export function namesOverlap(a: string, b: string): boolean {
@@ -124,15 +128,17 @@ const MAIN_VENUE = /^\s*(main|central)(\s+(library|branch|building))?\s*$/i;
 /**
  * Venue → outlet for system-wide feeds. A single-outlet system owns every
  * event; otherwise best name, then a "Main/Central Library" label → main
- * outlet, then unique zip. No venue, or a virtual one →
+ * outlet, then a street address matching exactly one outlet, then unique
+ * zip. No venue, or a virtual one →
  * main outlet; a named venue that matches no outlet (off-site, or a branch
  * IMLS doesn't list) → null, so events are never pinned to the wrong branch.
  */
-export function resolveVenueOutlet<T extends { name: string; zipCode: string }>(
+export function resolveVenueOutlet<T extends { name: string; zipCode: string; address?: string }>(
   venueName: string,
   venueZip: string,
   outlets: readonly T[],
   mainOutlet: T,
+  venueAddress = "",
 ): T | null {
   if (outlets.length === 1) return outlets[0];
   const name = VIRTUAL_VENUE.test(venueName) ? "" : venueName;
@@ -141,6 +147,10 @@ export function resolveVenueOutlet<T extends { name: string; zipCode: string }>(
   // "Main Library" rarely matches the IMLS name ("Thomas Crane Public
   // Library") and often shares its zip with a branch.
   if (MAIN_VENUE.test(name)) return mainOutlet;
+  const byAddress = venueAddress
+    ? outlets.filter((outlet) => outlet.address && addressesMatch(venueAddress, outlet.address))
+    : [];
+  if (byAddress.length === 1) return byAddress[0];
   const resolved = resolveOutletByNameOrZip("", venueZip, outlets);
   if (resolved) return resolved;
   return name ? null : mainOutlet;

@@ -17,7 +17,7 @@ import { createFeedCache } from "../feedCache";
  * "Ages 3-5", "Teens", "Adults", "Seniors") is the authoritative age source;
  * any filter key containing "audience" is read so other instances'
  * vocabularies work too. `filters.event_types` + `tags` drive the event
- * type. `location_name` + `geo.zip` resolve the branch. Instance `start`
+ * type. `location_name` + `geo.street`/`geo.zip` resolve the branch. Instance `start`
  * carries the library's own offset ("2026-12-02T10:30:00-05:00"), so its
  * wall-clock digits are already local — no tz projection.
  *
@@ -44,6 +44,7 @@ export interface LocalistRawEvent {
   types: string[];
   locationName: string;
   zip: string;
+  street: string;
   isAllDay: boolean;
 }
 
@@ -62,7 +63,7 @@ interface LocalistApiEvent {
   description_text?: string;
   location_name?: string;
   tags?: unknown;
-  geo?: { zip?: string } | null;
+  geo?: { zip?: string; street?: string } | null;
   filters?: Record<string, LocalistTerm[] | undefined>;
   event_instances?: LocalistInstance[];
 }
@@ -109,6 +110,7 @@ function parseEvent(raw: LocalistApiEvent): LocalistRawEvent | null {
     types: [...termNames(filters.event_types), ...tags],
     locationName: clean(raw.location_name),
     zip: clean(raw.geo?.zip),
+    street: clean(raw.geo?.street),
     isAllDay: instance?.all_day === true,
   };
 }
@@ -235,7 +237,13 @@ export function createLocalistProvider(deps: LocalistProviderDeps): EventProvide
               return t >= range.start.getTime() && t < range.end.getTime();
             })
             .map((raw) => {
-              const outlet = resolveVenueOutlet(raw.locationName, raw.zip, outlets, mainOutlet);
+              const outlet = resolveVenueOutlet(
+                raw.locationName,
+                raw.zip,
+                outlets,
+                mainOutlet,
+                raw.street,
+              );
               if (!outlet || !requestedIds.has(outlet.id)) return null;
               return toStorytimeEvent(raw, outlet.id);
             })

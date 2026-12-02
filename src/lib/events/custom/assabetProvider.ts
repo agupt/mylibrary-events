@@ -33,6 +33,7 @@ export interface AssabetRawEvent {
   labels: string[];
   venueName: string;
   venueZip: string;
+  venueStreet: string;
   isAllDay: boolean;
 }
 
@@ -80,11 +81,14 @@ export function assabetDateTime(date: string, time: string): string | null {
   return `${d[1]}-${d[2]}-${d[3]}T${String(hour).padStart(2, "0")}:${t[2]}:00`;
 }
 
-/** "East Branch, 115 Broadway, Somerville, MA, 02145" → name + zip. */
-function splitLibraryField(value: string): { name: string; zip: string } {
+/** "East Branch, 115 Broadway, Somerville, MA, 02145" → name + street + zip. */
+function splitLibraryField(value: string): { name: string; street: string; zip: string } {
   const parts = value.split(",").map((part) => part.trim());
   const last = parts[parts.length - 1] ?? "";
-  return { name: parts[0] ?? "", zip: /^\d{5}/.test(last) ? last.slice(0, 5) : "" };
+  const zip = /^\d{5}/.test(last) ? last.slice(0, 5) : "";
+  // Street only when the field is complete ("name, street, city, ST, zip").
+  const street = zip && parts.length >= 5 ? parts[1] : "";
+  return { name: parts[0] ?? "", street, zip };
 }
 
 function splitLabels(value: string): string[] {
@@ -114,6 +118,7 @@ function parseItem(item: Record<string, unknown>): AssabetRawEvent | null {
     ],
     venueName: library.name,
     venueZip: library.zip,
+    venueStreet: library.street,
     isAllDay: time.trim() === "",
   };
 }
@@ -198,7 +203,13 @@ export function createAssabetProvider(deps: AssabetProviderDeps): EventProvider 
               return t >= range.start.getTime() && t < range.end.getTime();
             })
             .map((raw) => {
-              const outlet = resolveVenueOutlet(raw.venueName, raw.venueZip, outlets, mainOutlet);
+              const outlet = resolveVenueOutlet(
+                raw.venueName,
+                raw.venueZip,
+                outlets,
+                mainOutlet,
+                raw.venueStreet,
+              );
               if (!outlet || !requestedIds.has(outlet.id)) return null;
               return toStorytimeEvent(raw, outlet.id);
             })

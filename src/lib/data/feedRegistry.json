@@ -903,6 +903,14 @@
     "note": "Homepage embeds public Google Calendar (sfbcarnegie@gmail.com). Public .ics verified, 7 upcoming events (mostly board meetings/branch closures - general community calendar, limited kids programming). [sweep 2026-07-16, ~7 events]",
     "source": "discovered"
   },
+  "CT0010": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://bethellibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on bethellibrary.assabetinteractive.com (linked from /events on bethellibrary.org); 116 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "CT0014": {
     "vendor": "ical",
     "status": "active",
@@ -1015,6 +1023,14 @@
     "url": "https://northhaven.librarycalendar.com/events/feed/ical",
     "note": "LibraryMarket iCal on northhaven.librarycalendar.com; verified 90 VEVENTs [reverse-lookup-2 2026-07-17, ~90 events]",
     "source": "discovered"
+  },
+  "CT0117": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://oldlymelibrary.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on oldlymelibrary.assabetinteractive.com (linked from /events on oldlymelibrary.org); 35 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "CT0118": {
     "vendor": "assabet",
@@ -2946,6 +2962,14 @@
     "note": "Matched Eastham Public Library, Eastham MA (exact; CLAMS member). easthamlibrary.libcal.com cid 14729. RSS month feed verified: 53 items. [reverse-lookup-2 2026-07-17, ~53 events]",
     "source": "discovered"
   },
+  "MA0093": {
+    "vendor": "assabet",
+    "status": "active",
+    "url": "https://everettpubliclibraries.assabetinteractive.com/calendar/upcoming-events.exml",
+    "note": "Assabet Interactive EXML export on everettpubliclibraries.assabetinteractive.com (iframe on /news-and-events/calendar/ on everettpubliclibraries.org); 120 upcoming items at 2026-12-02 re-probe",
+    "source": "verified",
+    "verifiedAt": "2026-12"
+  },
   "MA0100": {
     "vendor": "assabet",
     "status": "active",
@@ -4262,6 +4286,14 @@
     "url": "https://montville.librarycalendar.com/events/feed/ical",
     "note": "own domain feed empty (202); librarycalendar subdomain serves; 90 Horseneck Rd, Montville NJ confirmed [reverse-lookup-2 2026-07-17, ~77 events]",
     "source": "discovered"
+  },
+  "NJ0243": {
+    "vendor": "ical",
+    "status": "active",
+    "url": "https://parsippany.librarycalendar.com/events/feed/ical",
+    "note": "Parsippany-Troy Hills — moved from Assabet to LibraryMarket (homepage links parsippany.librarycalendar.com); iCal 688 VEVENTs at 2026-12-02 re-probe, address-based branch attribution",
+    "source": "verified",
+    "verifiedAt": "2026-12"
   },
   "NJ0249": {
     "vendor": "communico",
