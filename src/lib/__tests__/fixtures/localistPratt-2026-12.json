@@ -1,0 +1,392 @@
+{
+ "events": [
+  {
+   "event": {
+    "id": 31812230851162,
+    "title": "Baby & Toddler Storytime",
+    "status": "live",
+    "location_name": "Light Street",
+    "experience": "inperson",
+    "tags": [
+     "baby bops"
+    ],
+    "description_text": "Stories, movement, play, and songs for babies in arms and toddlers together. Playtime follows. \n\nFor little ones under two with a favorite adult. All abilities ",
+    "geo": {
+     "latitude": "39.274948",
+     "longitude": "-76.611816",
+     "street": "1251 Light Street",
+     "city": "Baltimore",
+     "state": "MD",
+     "country": "US",
+     "zip": "21230"
+    },
+    "filters": {
+     "event_compass_category": [
+      {
+       "name": "Programs For Children",
+       "id": 24649
+      }
+     ],
+     "event_digital_signage": [
+      {
+       "name": "Highlight",
+       "id": 104117
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Kids",
+       "id": 24583
+      },
+      {
+       "name": "Ages birth-2",
+       "id": 24584
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Storytime",
+       "id": 27877
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53726622509377,
+       "event_id": 31812230851162,
+       "start": "2026-12-02T10:30:00-05:00",
+       "end": null,
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/baby_toddler_storytime_1051"
+   }
+  },
+  {
+   "event": {
+    "id": 54054189184703,
+    "title": "Maker Mornings!",
+    "status": "live",
+    "location_name": "Central Library",
+    "experience": "inperson",
+    "tags": [],
+    "description_text": "Fun projects to spark creativity and positivity for the rest of your day!",
+    "geo": {
+     "latitude": "39.294601",
+     "longitude": "-76.617302",
+     "street": "400 Cathedral Street",
+     "city": "Baltimore",
+     "state": "MD",
+     "country": "US",
+     "zip": "21201"
+    },
+    "filters": {
+     "event_compass_sections": [
+      {
+       "name": "Other",
+       "id": 46435611093931
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Kids",
+       "id": 24583
+      },
+      {
+       "name": "Ages 3-5",
+       "id": 24585
+      },
+      {
+       "name": "Ages 6-8",
+       "id": 27912
+      },
+      {
+       "name": "Ages 9-11",
+       "id": 27914
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Arts & Crafts",
+       "id": 42159
+      },
+      {
+       "name": "STEAM",
+       "id": 45971
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 54054189184704,
+       "event_id": 54054189184703,
+       "start": "2026-12-02T10:30:00-05:00",
+       "end": "2026-12-02T11:30:00-05:00",
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/maker-mornings-4355"
+   }
+  },
+  {
+   "event": {
+    "id": 53977510591849,
+    "title": "Computer Basics & Microsoft Word 365 & 2024",
+    "status": "live",
+    "location_name": "Orleans Street",
+    "experience": "inperson",
+    "tags": [],
+    "description_text": "In this 5-session series, participants will learn computer and Microsoft Word basics.\n\n \n\nABC's of the PC: Explore the five primary operations of a computer, th",
+    "geo": {
+     "latitude": "39.294399",
+     "longitude": "-76.599297",
+     "street": "1303 Orleans Street",
+     "city": "Baltimore",
+     "state": "MD",
+     "country": "US",
+     "zip": "21231"
+    },
+    "filters": {
+     "event_compass_sections": [
+      {
+       "name": "Other",
+       "id": 46435611093931
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Adults",
+       "id": 24589
+      },
+      {
+       "name": "Seniors",
+       "id": 27246
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Computer Classes",
+       "id": 24058
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53977510591850,
+       "event_id": 53977510591849,
+       "start": "2026-12-02T10:30:00-05:00",
+       "end": "2026-12-02T12:30:00-05:00",
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/computer-basics-microsoft-word-orl-dec-2026"
+   }
+  },
+  {
+   "event": {
+    "id": 53321631953906,
+    "title": "6th Grade Home School Fall 2026",
+    "status": "live",
+    "location_name": "",
+    "experience": "virtual",
+    "tags": [],
+    "description_text": "Classes for home schooled students (6th  Grade). Students will learn:\n\n \n\nThe basic components of the computerDevelop writing skills using Microsoft Word. To us",
+    "geo": {
+     "latitude": null,
+     "longitude": null,
+     "street": null,
+     "city": null,
+     "state": null,
+     "country": null,
+     "zip": null
+    },
+    "filters": {
+     "event_compass_sections": [
+      {
+       "name": "Other",
+       "id": 46435611093931
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Teens",
+       "id": 24588
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Computer Classes",
+       "id": 24058
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53321631971327,
+       "event_id": 53321631953906,
+       "start": "2026-12-02T13:30:00-05:00",
+       "end": "2026-12-02T14:30:00-05:00",
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/6th-grade-home-school-fall-2026"
+   }
+  },
+  {
+   "event": {
+    "id": 53321143787022,
+    "title": "4th Grade Home School Fall 2026",
+    "status": "live",
+    "location_name": "",
+    "experience": "virtual",
+    "tags": [],
+    "description_text": "Classes for home schooled students (4th  Grade). Students will learn:\n\n \n\nThe basic components of the computerDevelop writing skills using Microsoft Word. To us",
+    "geo": {
+     "latitude": null,
+     "longitude": null,
+     "street": null,
+     "city": null,
+     "state": null,
+     "country": null,
+     "zip": null
+    },
+    "filters": {
+     "event_compass_sections": [
+      {
+       "name": "Other",
+       "id": 46435611093931
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Kids",
+       "id": 24583
+      },
+      {
+       "name": "Ages 9-11",
+       "id": 27914
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Computer Classes",
+       "id": 24058
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53321143802395,
+       "event_id": 53321143787022,
+       "start": "2026-12-02T10:00:00-05:00",
+       "end": "2026-12-02T12:00:00-05:00",
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/4th-grade-home-school-fall-2026"
+   }
+  },
+  {
+   "event": {
+    "id": 51276425004624,
+    "title": "Baby & Toddler Storytime",
+    "status": "live",
+    "location_name": "Johnston Square",
+    "experience": "inperson",
+    "tags": [
+     "storytime"
+    ],
+    "description_text": "Stories, movement, play, and songs for babies in arms and toddlers together. Playtime follows. \n\nFor little ones under two with a favorite adult. All abilities ",
+    "geo": {
+     "latitude": "39.30359",
+     "longitude": "-76.60806",
+     "street": "1132 Greenmount Avenue",
+     "city": "Baltimore",
+     "state": "MD",
+     "country": "US",
+     "zip": "21202"
+    },
+    "filters": {
+     "event_compass_category": [
+      {
+       "name": "Programs For Children",
+       "id": 24649
+      }
+     ],
+     "event_compass_sections": [
+      {
+       "name": "Other",
+       "id": 46435611093931
+      }
+     ],
+     "event_target_audience": [
+      {
+       "name": "Kids",
+       "id": 24583
+      },
+      {
+       "name": "Ages birth-2",
+       "id": 24584
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Storytime",
+       "id": 27877
+      },
+      {
+       "name": "Early Learning",
+       "id": 35156240585624
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53726614319252,
+       "event_id": 51276425004624,
+       "start": "2026-12-02T11:00:00-05:00",
+       "end": null,
+       "ranking": 0.08,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://calendar.prattlibrary.org/event/baby-toddler-storytime-jhn"
+   }
+  }
+ ],
+ "page": {
+  "current": 1,
+  "size": 6,
+  "total": 5,
+  "total_items": 476,
+  "next_page": 2,
+  "previous_page": null
+ },
+ "date": {
+  "first": "2026-12-02",
+  "last": "2027-01-01"
+ }
+}

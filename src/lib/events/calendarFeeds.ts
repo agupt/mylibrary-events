@@ -17,6 +17,8 @@ export type FeedVendor =
   | "lapl"
   | "eventscalendar"
   | "tribe"
+  | "localist"
+  | "assabet"
   | "nypl";
 
 export interface FeedEntry {

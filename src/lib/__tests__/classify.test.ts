@@ -1,9 +1,39 @@
 import { describe, expect, test } from "vitest";
 import {
+  ageGroupsFromAudienceLabels,
   classifyEventType,
   inferAgeGroupsFromText,
   mapAudiencesToAgeGroups,
 } from "../events/classify";
+
+describe("ageGroupsFromAudienceLabels", () => {
+  test("numeric ranges win over generic labels, with 'birth' read as 0", () => {
+    expect(ageGroupsFromAudienceLabels(["Kids", "Ages birth-2"], "")).toEqual(["baby", "toddler"]);
+    expect(ageGroupsFromAudienceLabels(["Kids", "Ages 3-5", "Ages 6-8"], "")).toEqual([
+      "preschool",
+      "school-age",
+    ]);
+  });
+
+  test("keyword labels map when no range is present; topical labels are ignored", () => {
+    expect(ageGroupsFromAudienceLabels(["Children", "Storytimes"], "")).toEqual(["school-age"]);
+    expect(ageGroupsFromAudienceLabels(["Adult", "All Ages", "Children"], "")).toEqual([
+      "all-ages",
+      "school-age",
+    ]);
+  });
+
+  test("non-kid-only labels drop the event", () => {
+    expect(ageGroupsFromAudienceLabels(["Adult", "Social Work"], "Storytime")).toBeNull();
+    expect(ageGroupsFromAudienceLabels(["Teens"], "")).toBeNull();
+    expect(ageGroupsFromAudienceLabels(["Adults", "Seniors"], "")).toBeNull();
+  });
+
+  test("no age-bearing labels falls back to text inference", () => {
+    expect(ageGroupsFromAudienceLabels([], "Toddler Time")).toEqual(["toddler"]);
+    expect(ageGroupsFromAudienceLabels(["Hands-On"], "Lego Club for ages 6-10")).toEqual(["school-age"]);
+  });
+});
 
 describe("mapAudiencesToAgeGroups", () => {
   test("maps standard BiblioCommons audiences", () => {
