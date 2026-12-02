@@ -32,7 +32,13 @@ import { computeThinPages, latestCountsBySystem } from "../lib/thinPages.mjs";
 
 export const DEFAULT_BASE_URL = "https://mylibrary-events.com";
 export const PROBE_CONCURRENCY = 2;
-export const PROBE_TIMEOUT_MS = 45_000;
+// `/analysis` now runs the real provider, which awaits a live load (60 s
+// fetch timeout) when the cache is not fresh; LibraryCalendar iCal feeds
+// legitimately take ~45 s. 90 s covers that plus parsing and stays under
+// Cloudflare's ~100 s origin timeout (a CF 524 would hide the real answer).
+// This is S5's own timeout; collectBlock's REQUEST_TIMEOUT_MS (30 s) is for
+// the third-party API collectors and is not used here.
+export const PROBE_TIMEOUT_MS = 90_000;
 const PAUSE_BASE_MS = 750;
 const PAUSE_JITTER_MS = 750;
 const USER_AGENT = "library-storytime-growth-observer/1.0";
@@ -105,7 +111,15 @@ const validStatus = (status) =>
  */
 export function parseAnalysisResponse({ system, outlet, httpStatus, body }) {
   if (httpStatus !== 200 || body?.success !== true) {
-    return failedProbe(system, outlet, `analysis HTTP ${httpStatus}`);
+    // The app always answers with the { success, data, error } envelope, and
+    // /analysis has no 403 path. A response without the envelope came from
+    // in front of the app (Cloudflare / Fly edge), so say so in the error.
+    const isEdgeResponse = httpStatus !== 200 && typeof body?.success !== "boolean";
+    return failedProbe(
+      system,
+      outlet,
+      `analysis HTTP ${httpStatus}${isEdgeResponse ? " (not from the app: edge response)" : ""}`,
+    );
   }
   const data = body.data ?? {};
   if (data.coverage?.status !== "active" || !data.probe) {

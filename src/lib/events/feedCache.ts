@@ -8,6 +8,12 @@ import {
   evictFeedCacheDir,
 } from "./feedCacheEviction";
 import { serialize, sharedFeedCacheBudget, type MemoryBudget } from "./feedCacheMemory";
+import {
+  currentLoadReport,
+  failureOutcome,
+  successOutcome,
+  type LoadReport,
+} from "./loadReport";
 
 export const DEFAULT_FEED_CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -120,6 +126,9 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
   // ones already warned about so the log stays once per URL.
   const evictedUrls = new Set<string>();
   const warnedMissing = new Set<string>();
+  // URLs whose most recent live load failed: whatever the cache serves for
+  // them is a stale fallback, which a load report must not call reachable.
+  const lastRefreshFailed = new Set<string>();
 
   const diskPath = (url: string) =>
     path.join(
@@ -199,6 +208,16 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
       // Inside .then so a synchronous throw from load becomes a rejection
       // and the inflight entry is still cleared.
       .then(() => options.load(url))
+      .then(
+        (loaded) => {
+          lastRefreshFailed.delete(url);
+          return loaded;
+        },
+        (error: unknown) => {
+          lastRefreshFailed.add(url);
+          throw error;
+        },
+      )
       .then((loaded) => {
         const json = serialize(loaded);
         const persisted = json !== null && writeDisk(url, json);
@@ -263,7 +282,48 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
     return value;
   }
 
+  /** A value from a live load that succeeded within the TTL, if any. */
+  function freshFromGoodLoad(url: string): Promise<T> | null {
+    if (inflight.has(url) || lastRefreshFailed.has(url)) return null;
+    const cached = cache.get(url);
+    if (cached?.settled && now() - cached.fetchedAt < ttlMs) return cached.value;
+    if (cached) return null; // stale (or a SWR placeholder): verify live
+    const fromDisk = readDisk(url, ttlMs);
+    if (fromDisk === null) return null;
+    const value = Promise.resolve(fromDisk.value);
+    remember(url, now(), value, fromDisk.sizeBytes, true);
+    return value;
+  }
+
+  /**
+   * Probe mode (inside withLoadReport): never answer "reachable" from a
+   * stale copy. Await the live load instead, report its outcome, and still
+   * fall back to the last good copy so the caller sees what users see.
+   */
+  async function probe(url: string, report: LoadReport): Promise<T> {
+    const fresh = freshFromGoodLoad(url);
+    if (fresh !== null) {
+      report.outcomes.push(successOutcome(url));
+      return fresh;
+    }
+    const cached = cache.get(url);
+    try {
+      const value = await startRefresh(url);
+      report.outcomes.push(successOutcome(url));
+      return value;
+    } catch (error: unknown) {
+      report.outcomes.push(failureOutcome(url, error));
+      if (cached?.settled) return cached.value;
+      const stale = readDisk(url, null);
+      if (stale !== null) return stale.value;
+      throw error;
+    }
+  }
+
   return (url: string) => {
+    const report = currentLoadReport();
+    if (report) return probe(url, report);
+
     const cached = cache.get(url);
     if (cached && now() - cached.fetchedAt < ttlMs) {
       if (cached.settled && cached.persisted) touch(url, cached.sizeBytes);

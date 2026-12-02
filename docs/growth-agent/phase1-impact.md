@@ -370,12 +370,18 @@ snapshot history that the orchestrator loads.
 6. **`/api/libraries/<id>/analysis` isn't served from Cloudflare's cache**
    (to verify). If it is, S5 reads stale probes. Mitigation: a per-day
    cache-buster query param (the route ignores query params).
-7. **The S5 reachability check uses a bot UA** (`library-storytime/1.0`), but
-   providers fetch with their own headers. Some WAFs soft-block bot UAs with
-   200 + empty (memory: feed-fetch-browser-ua-waf). If that bites,
-   `feedReachable=true` + `eventCount=0` looks like a quiet library. That's
-   why S5's count rule uses each system's own trailing median, not absolute
-   zero.
+7. ~~The S5 reachability check uses a bot UA~~ **Resolved 2026-12-01.** The
+   old pre-check (8 s timeout, bot UA `library-storytime/1.0`) gave false
+   "unreachable" for slow-but-working LibraryCalendar iCal feeds (7 in one
+   run: CA0017, CT0085, IA0027, MO0035, NY0374, NY0761, OK0062). `/analysis`
+   now derives `feedReachable` from the real provider's own loads
+   (`src/lib/feedProbe.ts` + `withLoadReport` in
+   `src/lib/events/loadReport.ts`): same 60 s timeout and browser UA as user
+   traffic; a stale copy is never reported reachable; an unreachable feed has
+   `eventCount: null`. A probe can now take up to ~60 s, so S5's own
+   `PROBE_TIMEOUT_MS` is 90 s (under Cloudflare's ~100 s origin timeout).
+   A soft-blocking WAF (200 + empty) still reads as a quiet library, which is
+   why S5's count rule uses each system's own trailing median.
 8. **Cookieless PostHog has a per-day visitor hash and a per-page-load
    `$session_id`** (to verify). If there's no session id, S12's
    landing→finder rate can't be computed and reads `not-configured`.

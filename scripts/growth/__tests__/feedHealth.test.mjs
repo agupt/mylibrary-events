@@ -8,6 +8,7 @@ import {
   collectS5,
   loadPageManifest,
   parseAnalysisResponse,
+  PROBE_TIMEOUT_MS,
   probeSystems,
   validateManifest,
 } from "../sources/feedHealth.mjs";
@@ -59,6 +60,14 @@ describe("parseAnalysisResponse (recorded /analysis responses)", () => {
     });
     expect(noStatus.error).toBe("feed unreachable");
     expect(parseAnalysisResponse({ ...ids, httpStatus: 200, body: null }).error).toBe("analysis HTTP 200");
+  });
+
+  test("a 403 without the app's envelope is labelled as an edge response", () => {
+    const edge = parseAnalysisResponse({ ...ids, httpStatus: 403, body: null });
+    expect(edge.error).toBe("analysis HTTP 403 (not from the app: edge response)");
+    const app = parseAnalysisResponse({ ...ids, httpStatus: 400, body: { success: false, error: "bad id" } });
+    expect(app.error).toBe("analysis HTTP 400");
+    expect(signalSchemas.S5.safeParse({ status: "ok", probes: [edge], probed: 1, activeTotal: 1 }).success).toBe(true);
   });
 });
 
@@ -179,7 +188,19 @@ describe("probeSystems", () => {
       ...fast,
     });
     expect(probes[0].error).toBe("The operation was aborted due to timeout");
-    expect(probes[1].error).toBe("analysis HTTP 502");
+    expect(probes[1].error).toBe("analysis HTTP 502 (not from the app: edge response)");
+  });
+
+  test("probes use a timeout long enough for a ~45 s vendor load, under Cloudflare's 100 s", async () => {
+    let signal;
+    const fetch = vi.fn(async (_url, init) => {
+      signal = init.signal;
+      return response(200, fixture("active-ok.json"));
+    });
+    await probeSystems(targets.slice(0, 1), { date: "2026-11-27", fetch, ...fast });
+    expect(PROBE_TIMEOUT_MS).toBeGreaterThan(60_000);
+    expect(PROBE_TIMEOUT_MS).toBeLessThan(100_000);
+    expect(signal).toBeInstanceOf(AbortSignal);
   });
 });
 

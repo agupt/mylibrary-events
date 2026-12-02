@@ -1,0 +1,205 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { createFeedCache } from "../events/feedCache";
+import {
+  httpStatusFromError,
+  summarizeReachability,
+  withLoadReport,
+} from "../events/loadReport";
+import type { EventProvider } from "../events/eventProvider";
+import { probeLibraryFeed } from "../feedProbe";
+import type { StorytimeEvent } from "../types";
+
+const URL_A = "https://example.org/feed";
+const dirs: string[] = [];
+const makeDir = () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "feedprobe-"));
+  dirs.push(dir);
+  return dir;
+};
+afterEach(() => {
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+  vi.restoreAllMocks();
+});
+
+const RANGE = { start: new Date("2026-12-01T00:00:00Z"), end: new Date("2026-12-31T00:00:00Z") };
+
+const event = (id: string): StorytimeEvent => ({
+  id,
+  libraryId: "CA0017-002",
+  title: "Toddler Storytime",
+  eventType: "storytime",
+  ageGroups: ["toddler"],
+  startTime: "2026-12-02T10:00:00",
+  endTime: "2026-12-02T10:30:00",
+  description: "",
+});
+
+/** A provider shaped like the real ones: cache in front, errors swallowed. */
+function providerOver(cache: (url: string) => Promise<string[]>): EventProvider {
+  return {
+    async getEvents() {
+      try {
+        return (await cache(URL_A)).map(event);
+      } catch {
+        return [];
+      }
+    },
+  };
+}
+
+describe("loadReport helpers", () => {
+  test("pulls the upstream status out of fetch error messages", () => {
+    expect(httpStatusFromError(new Error("Feed request failed: HTTP 403 for x"))).toBe(403);
+    expect(httpStatusFromError(new Error("The operation was aborted due to timeout"))).toBeNull();
+    expect(httpStatusFromError("HTTP 500")).toBe(500);
+  });
+
+  test("reachable only when every load succeeded; nothing loaded → unknown", () => {
+    expect(summarizeReachability({ outcomes: [] }).feedReachable).toBeNull();
+    const mixed = summarizeReachability({
+      outcomes: [
+        { url: "a", ok: true, httpStatus: null, error: null },
+        { url: "b", ok: false, httpStatus: 503, error: "HTTP 503" },
+      ],
+    });
+    expect(mixed).toEqual({ feedReachable: false, feedHttpStatus: 503, feedLoads: 2, failedLoads: 1 });
+  });
+});
+
+describe("feed cache in probe mode (withLoadReport)", () => {
+  test("a slow-but-working load is reachable (no separate short pre-fetch)", async () => {
+    const load = vi.fn(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return ["e1", "e2"];
+    });
+    const cache = createFeedCache({ load });
+    const { result, report } = await withLoadReport(() => cache(URL_A));
+    expect(result).toEqual(["e1", "e2"]);
+    expect(summarizeReachability(report)).toMatchObject({ feedReachable: true, feedLoads: 1 });
+  });
+
+  test("a fresh copy from a good load is reachable without refetching", async () => {
+    const load = vi.fn(async () => ["e1"]);
+    const cache = createFeedCache({ load });
+    await cache(URL_A);
+    const { report } = await withLoadReport(() => cache(URL_A));
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(report.outcomes).toEqual([{ url: URL_A, ok: true, httpStatus: null, error: null }]);
+  });
+
+  test("stale copy + failing refresh → unreachable, but the stale value is still returned", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let fail = false;
+    const load = vi.fn(async () => {
+      if (fail) throw new Error("Feed request failed: HTTP 403 for x");
+      return ["good"];
+    });
+    const cache = createFeedCache({ load, ttlMs: 0, persistDir: makeDir() });
+    await cache(URL_A);
+    fail = true;
+
+    // Outside a report, SWR serves the stale copy as before.
+    expect(await cache(URL_A)).toEqual(["good"]);
+
+    const { result, report } = await withLoadReport(() => cache(URL_A));
+    expect(result).toEqual(["good"]);
+    expect(summarizeReachability(report)).toMatchObject({ feedReachable: false, feedHttpStatus: 403 });
+  });
+
+  test("a stale copy re-marked fresh after a failed refresh is not called reachable", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const persistDir = makeDir();
+    const seed = createFeedCache({ load: async () => ["old"], persistDir });
+    await seed(URL_A);
+
+    let calls = 0;
+    const later = () => Date.now() + 10 * 60_000; // disk copy is now expired
+    const cache = createFeedCache({
+      load: async () => {
+        calls += 1;
+        throw new Error("vendor down");
+      },
+      persistDir,
+      ttlMs: 60_000,
+      now: later,
+    });
+    // SWR: serves the expired disk copy and refreshes in the background
+    // (which fails). The memory entry now looks fresh for a minute.
+    expect(await cache(URL_A)).toEqual(["old"]);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+
+    const { result, report } = await withLoadReport(() => cache(URL_A));
+    expect(result).toEqual(["old"]);
+    expect(calls).toBe(2); // the probe tried live instead of trusting the copy
+    expect(summarizeReachability(report).feedReachable).toBe(false);
+  });
+
+  test("no copy at all + failing load → the cache still throws", async () => {
+    const cache = createFeedCache<string[]>({
+      load: async () => {
+        throw new Error("down");
+      },
+    });
+    await expect(withLoadReport(() => cache(URL_A))).rejects.toThrow("down");
+  });
+});
+
+describe("probeLibraryFeed", () => {
+  test("reachable feed → counts and distributions", async () => {
+    const cache = createFeedCache({ load: async () => ["a", "b", "c"] });
+    const probe = await probeLibraryFeed({
+      provider: providerOver(cache),
+      libraryId: "CA0017-002",
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(probe).toMatchObject({
+      feedReachable: true,
+      feedHttpStatus: null,
+      eventCount: 3,
+      byEventType: { storytime: 3 },
+      byAgeGroup: { toddler: 3 },
+    });
+    expect(probe.nextEvent?.id).toBe("a");
+  });
+
+  test("blocked feed → unreachable with eventCount null, never 0", async () => {
+    const cache = createFeedCache<string[]>({
+      load: async () => {
+        throw new Error("Feed request failed: HTTP 403 for https://example.org/feed");
+      },
+    });
+    const onUnreachable = vi.fn();
+    const probe = await probeLibraryFeed({
+      provider: providerOver(cache),
+      libraryId: "CA0017-002",
+      range: RANGE,
+      rangeDays: 30,
+      onUnreachable,
+    });
+    expect(probe).toMatchObject({
+      feedReachable: false,
+      feedHttpStatus: 403,
+      eventCount: null,
+      byEventType: {},
+      nextEvent: null,
+    });
+    expect(onUnreachable).toHaveBeenCalledWith(
+      expect.objectContaining({ failedLoads: 1, feedLoads: 1 }),
+    );
+  });
+
+  test("a provider that loads nothing is not called reachable", async () => {
+    const probe = await probeLibraryFeed({
+      provider: { getEvents: async () => [] },
+      libraryId: "CA0017-002",
+      range: RANGE,
+      rangeDays: 30,
+    });
+    expect(probe.feedReachable).toBe(false);
+    expect(probe.eventCount).toBeNull();
+  });
+});
