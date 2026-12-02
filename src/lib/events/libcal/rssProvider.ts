@@ -26,6 +26,8 @@ export interface LibcalRssProviderDeps {
   cacheTtlMs?: number;
   now?: () => number;
   persistDir?: string;
+  /** Pause between calendar batches (injectable for tests). */
+  sleep?: (ms: number) => Promise<void>;
 }
 
 function systemKeyOf(libraryId: string): string {
@@ -50,7 +52,13 @@ function branchCandidates(event: LibcalRssEvent): string[] {
  * exactly 300 of 332 events (2026-12-01).
  */
 export const LIBCAL_RSS_ITEM_CAP = 300;
-const CALENDAR_FETCH_CONCURRENCY = 5;
+// Gentle on one vendor host: 3 calendars at a time with a pause between
+// batches (NCW's 30 branch calendars: 10 batches, ~2-3 s), and a hard cap
+// on calendars per feed so a bad registry URL can't fan out unbounded.
+const CALENDAR_FETCH_CONCURRENCY = 3;
+const CALENDAR_BATCH_PAUSE_MS = 250;
+export const MAX_CALENDARS_PER_FEED = 40;
+const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * A registry URL may list several calendars (`cid=1,2,3` — one per branch
@@ -79,10 +87,18 @@ export function calendarUrls(feedUrl: string): string[] {
 async function loadCalendars(
   feedUrl: string,
   fetchText: (url: string) => Promise<string>,
+  sleep: (ms: number) => Promise<void>,
 ): Promise<LibcalRssEvent[]> {
-  const urls = calendarUrls(feedUrl);
+  const all = calendarUrls(feedUrl);
+  if (all.length > MAX_CALENDARS_PER_FEED) {
+    console.warn(
+      `LibCal feed ${feedUrl} lists ${all.length} calendars; loading the first ${MAX_CALENDARS_PER_FEED}`,
+    );
+  }
+  const urls = all.slice(0, MAX_CALENDARS_PER_FEED);
   const loaded: LibcalRssEvent[][] = [];
   for (let i = 0; i < urls.length; i += CALENDAR_FETCH_CONCURRENCY) {
+    if (i > 0) await sleep(CALENDAR_BATCH_PAUSE_MS);
     const batch = urls.slice(i, i + CALENDAR_FETCH_CONCURRENCY);
     loaded.push(...(await Promise.all(batch.map((url) => fetchText(url).then(parseLibcalRss)))));
   }
@@ -134,7 +150,7 @@ function toStorytimeEvent(
  */
 export function createLibcalRssProvider(deps: LibcalRssProviderDeps): EventProvider {
   const getFeedEvents = createFeedCache({
-    load: (url) => loadCalendars(url, deps.fetchText),
+    load: (url) => loadCalendars(url, deps.fetchText, deps.sleep ?? defaultSleep),
     ttlMs: deps.cacheTtlMs,
     now: deps.now,
     persistDir: deps.persistDir,

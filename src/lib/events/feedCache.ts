@@ -16,6 +16,8 @@ import {
 } from "./loadReport";
 
 export const DEFAULT_FEED_CACHE_TTL_MS = 15 * 60 * 1000;
+/** How long a failed load is remembered before the URL is tried again. */
+export const DEFAULT_FAILURE_TTL_MS = 45 * 1000;
 
 /**
  * Disk entries store PARSED values, so parser changes must invalidate
@@ -68,6 +70,8 @@ function writeFileAtomic(file: string, contents: string): void {
 export interface FeedCacheOptions<T> {
   load: (url: string) => Promise<T>;
   ttlMs?: number;
+  /** Negative-cache window after a failed load (default 45 s). */
+  failureTtlMs?: number;
   now?: () => number;
   /**
    * Optional disk persistence directory. Values must be JSON-serializable.
@@ -129,6 +133,16 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
   // URLs whose most recent live load failed: whatever the cache serves for
   // them is a stale fallback, which a load report must not call reachable.
   const lastRefreshFailed = new Set<string>();
+  // Negative cache: the most recent failure per URL. Within failureTtlMs a
+  // failing feed is not refetched — not by user requests, background
+  // refreshes or /analysis probes — so a dead vendor costs one request per
+  // window, not one per page view.
+  const failureTtlMs = options.failureTtlMs ?? DEFAULT_FAILURE_TTL_MS;
+  const recentFailures = new Map<string, { at: number; error: unknown }>();
+  const recentFailure = (url: string) => {
+    const failure = recentFailures.get(url);
+    return failure && now() - failure.at < failureTtlMs ? failure : undefined;
+  };
 
   const diskPath = (url: string) =>
     path.join(
@@ -211,10 +225,12 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
       .then(
         (loaded) => {
           lastRefreshFailed.delete(url);
+          recentFailures.delete(url);
           return loaded;
         },
         (error: unknown) => {
           lastRefreshFailed.add(url);
+          recentFailures.set(url, { at: now(), error });
           throw error;
         },
       )
@@ -236,7 +252,7 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
   }
 
   function refreshInBackground(url: string): void {
-    if (inflight.has(url)) return;
+    if (inflight.has(url) || recentFailure(url)) return;
     startRefresh(url).catch((error: unknown) => {
       console.warn(`feed cache: background refresh of ${url} failed`, error);
     });
@@ -264,6 +280,8 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
   }
 
   function firstFetch(url: string): Promise<T> {
+    const failure = recentFailure(url);
+    if (failure) return Promise.reject(failure.error);
     if (evictedUrls.has(url) && !warnedMissing.has(url)) {
       warnedMissing.add(url);
       console.warn(`feed cache: ${url} was evicted from memory and has no disk copy; refetching`);
@@ -307,7 +325,9 @@ export function createFeedCache<T>(options: FeedCacheOptions<T>): (url: string) 
       return fresh;
     }
     const cached = cache.get(url);
+    const failure = recentFailure(url);
     try {
+      if (failure && !inflight.has(url)) throw failure.error;
       const value = await startRefresh(url);
       report.outcomes.push(successOutcome(url));
       return value;

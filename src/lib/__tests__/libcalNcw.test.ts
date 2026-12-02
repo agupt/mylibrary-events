@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import {
   LIBCAL_RSS_ITEM_CAP,
+  MAX_CALENDARS_PER_FEED,
   calendarUrls,
   createLibcalRssProvider,
 } from "../events/libcal/rssProvider";
@@ -129,6 +130,32 @@ describe("LibCal RSS provider on NCW's per-branch calendars", () => {
       const expected = together.filter((event) => event.libraryId === library.id);
       expect(alone.map((event) => event.id).sort()).toEqual(expected.map((event) => event.id).sort());
     }
+  });
+
+  test("paces calendars (≤3 in flight, pause between batches) and caps them per feed", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let inFlight = 0;
+    let peak = 0;
+    const fetchText = vi.fn(async () => {
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      inFlight -= 1;
+      return "<rss><channel></channel></rss>";
+    });
+    const sleep = vi.fn(async () => {});
+    const cids = Array.from({ length: MAX_CALENDARS_PER_FEED + 5 }, (_, i) => 30000 + i).join(",");
+    await createLibcalRssProvider({
+      feeds: { WA0062: `https://ncwlibraries.libcal.com/rss.php?m=month&cid=${cids}` },
+      fetchText,
+      findLibraryById: (id) => byId.get(id),
+      sleep,
+    }).getEvents(["WA0062-026"], RANGE);
+    expect(fetchText).toHaveBeenCalledTimes(MAX_CALENDARS_PER_FEED);
+    expect(peak).toBeLessThanOrEqual(3);
+    expect(sleep).toHaveBeenCalledTimes(Math.ceil(MAX_CALENDARS_PER_FEED / 3) - 1);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(`loading the first ${MAX_CALENDARS_PER_FEED}`));
+    warn.mockRestore();
   });
 
   test("one failed calendar fails the load (no partial listing)", async () => {

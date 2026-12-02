@@ -230,7 +230,8 @@ describe("createFeedCache refresh coalescing under eviction", () => {
       if (shouldThrow) throw new Error("sync boom");
       return Promise.resolve(payload(u));
     });
-    const get = createFeedCache({ load, memoryBudget: createMemoryBudget(1e6) });
+    // failureTtlMs 0: this test is about the in-flight slot, not the negative cache
+    const get = createFeedCache({ load, memoryBudget: createMemoryBudget(1e6), failureTtlMs: 0 });
 
     await expect(get(url(0))).rejects.toThrow("sync boom");
     shouldThrow = false;

@@ -133,8 +133,50 @@ describe("feed cache in probe mode (withLoadReport)", () => {
 
     const { result, report } = await withLoadReport(() => cache(URL_A));
     expect(result).toEqual(["old"]);
-    expect(calls).toBe(2); // the probe tried live instead of trusting the copy
+    // Not trusted as fresh; and within the negative-cache window the probe
+    // reports the remembered failure instead of hammering the vendor again.
+    expect(calls).toBe(1);
     expect(summarizeReachability(report).feedReachable).toBe(false);
+  });
+
+  test("negative cache: a failed load is not retried for failureTtlMs, then is", async () => {
+    let clock = Date.now();
+    let fail = true;
+    const load = vi.fn(async () => {
+      if (fail) throw new Error("Feed request failed: HTTP 503 for x");
+      return ["ok"];
+    });
+    const cache = createFeedCache({ load, failureTtlMs: 30_000, now: () => clock });
+
+    await expect(cache(URL_A)).rejects.toThrow("HTTP 503");
+    await expect(cache(URL_A)).rejects.toThrow("HTTP 503"); // user request: no refetch
+    const { report } = await withLoadReport(() => cache(URL_A).catch(() => []));
+    expect(summarizeReachability(report)).toMatchObject({ feedReachable: false, feedHttpStatus: 503 });
+    expect(load).toHaveBeenCalledTimes(1);
+
+    clock += 31_000;
+    fail = false;
+    expect(await cache(URL_A)).toEqual(["ok"]);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  test("negative cache: SWR does not start a background refresh inside the window", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let clock = Date.now();
+    let fail = false;
+    const load = vi.fn(async () => {
+      if (fail) throw new Error("down");
+      return ["v"];
+    });
+    const cache = createFeedCache({ load, ttlMs: 1000, failureTtlMs: 120_000, now: () => clock });
+    await cache(URL_A);
+    fail = true;
+    clock += 2000;
+    expect(await cache(URL_A)).toEqual(["v"]); // stale served, refresh fails in background
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    clock += 65_000; // past the SWR grace minute, still inside the 120 s failure window
+    expect(await cache(URL_A)).toEqual(["v"]);
+    expect(load).toHaveBeenCalledTimes(2);
   });
 
   test("no copy at all + failing load → the cache still throws", async () => {
