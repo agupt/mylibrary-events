@@ -169,6 +169,7 @@ function createCompositeProvider(): EventProvider {
         feeds: activeFeedsByVendor("bklyn"),
         fetchText,
         findLibraryById,
+        outletsForSystem,
         persistDir: PERSIST_DIR,
         cacheTtlMs: BKLYN_CACHE_TTL_MS,
       }),

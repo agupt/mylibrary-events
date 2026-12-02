@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import {
+  BKLYN_PAGE_CONCURRENCY,
   createBklynProvider,
   mapBklynDoc,
   parseBklynResponse,
@@ -132,7 +133,156 @@ describe("createBklynProvider", () => {
       findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
     });
     await provider.getEvents([CENTRAL.id], RANGE);
-    expect(fetchText).toHaveBeenCalledTimes(3);
+    // Batches of 4: pages 1-4 requested together; page 3 is short → stop.
+    expect(fetchText).toHaveBeenCalledTimes(BKLYN_PAGE_CONCURRENCY);
+  });
+});
+
+const fullPageOf = (prefix: string, startIso: string) =>
+  JSON.stringify({
+    grouped: {
+      ss_grouping: {
+        groups: Array.from({ length: 20 }, (_, i) => ({
+          doclist: { docs: [{ ...DOC, item_id: `${prefix}-${i}`, ds_event_start_date: startIso }] },
+        })),
+      },
+    },
+  });
+
+describe("BPL walk: batched, one cache entry, deadline (review M2/M3)", () => {
+  const provider = (fetchText: (url: string) => Promise<string>, extra = {}) =>
+    createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText,
+      findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
+      ...extra,
+    });
+  const pageOf = (url: string) => Number(new URL(url).searchParams.get("pagination"));
+
+  test("fetches pages in parallel batches of 4 and caches the assembled walk", async () => {
+    let inFlight = 0;
+    let peak = 0;
+    const fetchText = vi.fn(async (url: string) => {
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      inFlight -= 1;
+      return pageOf(url) < 10 ? fullPageOf(`p${pageOf(url)}`, "2026-07-13T15:30:00Z") : RESPONSE;
+    });
+    const bpl = provider(fetchText);
+    const events = await bpl.getEvents([CENTRAL.id], RANGE);
+    expect(peak).toBe(BKLYN_PAGE_CONCURRENCY);
+    expect(fetchText).toHaveBeenCalledTimes(12); // 3 batches; page 10 is short
+    expect(events.length).toBeGreaterThan(100);
+
+    // A shorter range from the same start date reuses the same walk.
+    await bpl.getEvents([CENTRAL.id], { start: RANGE.start, end: new Date("2026-07-14T00:00:00Z") });
+    expect(fetchText).toHaveBeenCalledTimes(12);
+  });
+
+  test("a walk past its deadline fails as a whole (no truncated list)", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    let clock = 0;
+    const fetchText = vi.fn(async (url: string) => {
+      clock += 10_000; // each page "takes" 10 s
+      return fullPageOf(`p${pageOf(url)}`, "2026-07-13T15:30:00Z");
+    });
+    const { result, report } = await withLoadReport(() =>
+      provider(fetchText, { clock: () => clock }).getEvents([CENTRAL.id], RANGE),
+    );
+    expect(result).toEqual([]);
+    expect(report.outcomes[0].error).toMatch(/deadline/);
+    expect(fetchText.mock.calls.length).toBeLessThanOrEqual(BKLYN_PAGE_CONCURRENCY);
+    vi.restoreAllMocks();
+  });
+
+  test("a mid-walk page failure keeps serving the last complete walk", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let failPage2 = false;
+    const fetchText = vi.fn(async (url: string) => {
+      const page = pageOf(url);
+      if (failPage2 && page === 2) throw new Error("Feed request failed: HTTP 502");
+      return page === 1 ? fullPageOf("p1", "2026-07-13T15:30:00Z") : RESPONSE;
+    });
+    const bpl = provider(fetchText, {
+      cacheTtlMs: 0,
+      persistDir: mkdtempSync(path.join(tmpdir(), "bklyn-walk-")),
+    });
+    const complete = await bpl.getEvents([CENTRAL.id], RANGE);
+
+    failPage2 = true;
+    const { result, report } = await withLoadReport(() => bpl.getEvents([CENTRAL.id], RANGE));
+    expect(result).toHaveLength(complete.length); // not truncated to page 1
+    expect(summarizeReachability(report).feedReachable).toBe(false);
+    vi.restoreAllMocks();
+  });
+});
+
+describe("BPL empty pages (review M4, live shapes 2026-12-01)", () => {
+  const load = (name: string) =>
+    readFileSync(path.join(import.meta.dirname, "fixtures", name), "utf8");
+
+  test("past-the-end and no-match pages are empty, not errors", () => {
+    expect(parseBklynResponse(load("bklynSearchV2-past-end.json"))).toEqual([]);
+    expect(parseBklynResponse(load("bklynSearchV2-no-matches.json"))).toEqual([]);
+    expect(parseBklynResponse('{"grouped":{"ss_grouping":{"matches":0}}}')).toEqual([]);
+    expect(parseBklynResponse('{"response":{"numFound":0}}')).toEqual([]);
+    expect(() => parseBklynResponse('{"grouped":{"ss_grouping":{"matches":5}}}')).toThrow(/unrecognised/);
+  });
+
+  test("an exact multiple of 20 ends cleanly on the empty next page", async () => {
+    const fetchText = vi.fn(async (url: string) =>
+      new URL(url).searchParams.get("pagination") === "1"
+        ? fullPageOf("p1", "2026-07-13T15:30:00Z")
+        : load("bklynSearchV2-past-end.json"),
+    );
+    const events = await createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText,
+      findLibraryById: (id) => (id === CENTRAL.id ? CENTRAL : undefined),
+    }).getEvents([CENTRAL.id], RANGE);
+    expect(events).toHaveLength(20);
+  });
+});
+
+describe("BPL attribution: best match over all outlets (review M5)", () => {
+  const branch = (seq: string, name: string): Library => ({ ...CENTRAL, id: `NY0004-${seq}`, name });
+  const EAST_FLATBUSH = branch("023", "East Flatbush");
+  const FLATBUSH = branch("025", "Flatbush");
+  const OUTLETS = [CENTRAL, EAST_FLATBUSH, FLATBUSH];
+  const byId = new Map(OUTLETS.map((library) => [library.id, library]));
+  const docAt = (id: string, location: string) => ({ ...DOC, item_id: id, ss_event_location: location });
+  const body = JSON.stringify({
+    grouped: {
+      ss_grouping: {
+        groups: [
+          { doclist: { docs: [docAt("ef", "East Flatbush Library, Meeting Room")] } },
+          { doclist: { docs: [docAt("f", "Flatbush Library")] } },
+        ],
+      },
+    },
+  });
+  const provider = () =>
+    createBklynProvider({
+      feeds: { NY0004: "https://discover.bklynlibrary.org" },
+      fetchText: async () => body,
+      findLibraryById: (id) => byId.get(id),
+      outletsForSystem: () => OUTLETS,
+    });
+  const ids = async (outlets: Library[]) =>
+    (await provider().getEvents(outlets.map((o) => o.id), RANGE)).map((e) => `${e.id}@${e.libraryId}`).sort();
+
+  test("Flatbush alone does not get East Flatbush's events", async () => {
+    expect(await ids([FLATBUSH])).toEqual(["f@NY0004-025"]);
+  });
+
+  test("East Flatbush alone does not get Flatbush's events", async () => {
+    expect(await ids([EAST_FLATBUSH])).toEqual(["ef@NY0004-023"]);
+  });
+
+  test("together, each event lands on its own branch", async () => {
+    expect(await ids([EAST_FLATBUSH, FLATBUSH])).toEqual(["ef@NY0004-023", "f@NY0004-025"]);
   });
 });
 
