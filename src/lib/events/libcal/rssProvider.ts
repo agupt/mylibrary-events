@@ -60,21 +60,33 @@ const CALENDAR_BATCH_PAUSE_MS = 250;
 export const MAX_CALENDARS_PER_FEED = 40;
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+function listParam(url: URL, name: string): string[] {
+  return [
+    ...new Set(
+      (url.searchParams.get(name) ?? "")
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    ),
+  ];
+}
+
 /**
  * A registry URL may list several calendars (`cid=1,2,3` — one per branch
- * is common). Each calendar is requested on its own so no single response
- * hits the item cap; a one-calendar URL is returned unchanged.
+ * is common) or, for a system with one all-branch calendar, several
+ * campuses (`cid=N&cam=1,2,3` — rss.php's branch filter, the `cm[]` ids of
+ * the calendar page's Branch dropdown). Each calendar/campus is requested
+ * on its own so no single response hits the item cap; a campus split keeps
+ * the cid list intact in every request. A single-valued URL is unchanged.
  */
 export function calendarUrls(feedUrl: string): string[] {
   const url = new URL(feedUrl);
-  const cids = (url.searchParams.get("cid") ?? "")
-    .split(",")
-    .map((cid) => cid.trim())
-    .filter(Boolean);
-  if (cids.length <= 1) return [feedUrl];
-  return [...new Set(cids)].map((cid) => {
+  const campuses = listParam(url, "cam");
+  const [param, values] = campuses.length > 1 ? ["cam", campuses] : ["cid", listParam(url, "cid")];
+  if (values.length <= 1) return [feedUrl];
+  return values.map((value) => {
     const single = new URL(feedUrl);
-    single.searchParams.set("cid", cid);
+    single.searchParams.set(param, value);
     return single.toString();
   });
 }

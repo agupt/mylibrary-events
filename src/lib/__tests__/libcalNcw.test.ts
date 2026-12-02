@@ -65,6 +65,15 @@ describe("calendarUrls", () => {
     const single = "https://x.libcal.com/rss.php?m=month&cid=8758";
     expect(calendarUrls(single)).toEqual([single]);
   });
+
+  test("splits a one-calendar URL by campus (cam=), keeping the cid list in each request", () => {
+    expect(calendarUrls("https://x.libcal.com/rss.php?m=month&cid=7,8&cam=11, 12,11")).toEqual([
+      "https://x.libcal.com/rss.php?m=month&cid=7%2C8&cam=11",
+      "https://x.libcal.com/rss.php?m=month&cid=7%2C8&cam=12",
+    ]);
+    const oneCampus = "https://x.libcal.com/rss.php?m=month&cid=7&cam=11";
+    expect(calendarUrls(oneCampus)).toEqual([oneCampus]);
+  });
 });
 
 describe("bestNameMatch", () => {
