@@ -1,34 +1,36 @@
 {
-  "generatedAt": "2026-11-23T19:56:22.694Z",
+  "generatedAt": "2026-12-02T18:23:58.884Z",
   "libraries": {
     "total": 16883,
-    "active": 5314,
-    "detected": 635,
-    "none": 10934
+    "active": 5516,
+    "detected": 336,
+    "no-calendar": 32,
+    "none": 10999
   },
   "systems": {
     "total": 9234,
-    "active": 927,
-    "detected": 114,
-    "none": 8193
+    "active": 874,
+    "detected": 44,
+    "no-calendar": 1,
+    "none": 8315
   },
   "pipeline": [
     {
       "stage": "never-probed",
-      "systems": 6431,
-      "libraries": 6431,
+      "systems": 6422,
+      "libraries": 6422,
       "humanAction": "Not yet examined (small system) — extend findDomains/detectPlatforms coverage"
     },
     {
       "stage": "serving",
-      "systems": 927,
-      "libraries": 5314,
+      "systems": 874,
+      "libraries": 5516,
       "humanAction": "— (events flowing)"
     },
     {
       "stage": "no-platform-found",
-      "systems": 1460,
-      "libraries": 3788,
+      "systems": 1549,
+      "libraries": 3814,
       "humanAction": "Domain read, no known vendor fingerprint — inspect site, identify platform or scope a site scraper"
     },
     {
@@ -38,12 +40,6 @@
       "humanAction": "Confirm the domain is right / site is up"
     },
     {
-      "stage": "identity-collision",
-      "systems": 38,
-      "libraries": 258,
-      "humanAction": "Adjudicate which system owns the instance (same-named systems in different states)"
-    },
-    {
       "stage": "feed-empty",
       "systems": 8,
       "libraries": 126,
@@ -51,8 +47,8 @@
     },
     {
       "stage": "calendar-id-needed",
-      "systems": 47,
-      "libraries": 77,
+      "systems": 74,
+      "libraries": 121,
       "humanAction": "Open the LibCal instance, pick the events calendar, add its id to the registry"
     },
     {
@@ -62,10 +58,10 @@
       "humanAction": "Re-verify feed (possible WAF block at probe time)"
     },
     {
-      "stage": "adapter-needed:assabet",
-      "systems": 19,
-      "libraries": 46,
-      "humanAction": "Build assabet adapter (unlocks every system on it; worst case a scraper)"
+      "stage": "no-calendar-published",
+      "systems": 1,
+      "libraries": 32,
+      "humanAction": "None — library publishes no calendar; re-check yearly"
     },
     {
       "stage": "adapter-needed:evanced",
@@ -74,10 +70,22 @@
       "humanAction": "Build evanced adapter (unlocks every system on it; worst case a scraper)"
     },
     {
+      "stage": "identity-collision",
+      "systems": 1,
+      "libraries": 7,
+      "humanAction": "Adjudicate which system owns the instance (same-named systems in different states)"
+    },
+    {
       "stage": "adapter-needed:communico",
       "systems": 1,
       "libraries": 3,
       "humanAction": "Build communico adapter (unlocks every system on it; worst case a scraper)"
+    },
+    {
+      "stage": "adapter-needed:assabet",
+      "systems": 1,
+      "libraries": 2,
+      "humanAction": "Build assabet adapter (unlocks every system on it; worst case a scraper)"
     },
     {
       "stage": "adapter-needed:localist",
@@ -95,20 +103,24 @@
   "domainsKnown": 2599,
   "byVendor": {
     "libcal": {
-      "systems": 279,
-      "libraries": 1568
+      "systems": 208,
+      "libraries": 1459
     },
     "ical": {
-      "systems": 457,
-      "libraries": 1752
+      "systems": 361,
+      "libraries": 1409
     },
     "communico": {
-      "systems": 200,
-      "libraries": 1222
+      "systems": 210,
+      "libraries": 1274
+    },
+    "assabet": {
+      "systems": 18,
+      "libraries": 43
     },
     "bibliocommons": {
-      "systems": 93,
-      "libraries": 1053
+      "systems": 75,
+      "libraries": 1039
     },
     "mylibrarydigital": {
       "systems": 1,
@@ -130,6 +142,10 @@
       "systems": 2,
       "libraries": 7
     },
+    "tribe": {
+      "systems": 33,
+      "libraries": 252
+    },
     "sfpl": {
       "systems": 1,
       "libraries": 28
@@ -138,11 +154,15 @@
       "systems": 1,
       "libraries": 17
     },
+    "localist": {
+      "systems": 1,
+      "libraries": 22
+    },
     "bklyn": {
       "systems": 1,
       "libraries": 60
     },
-    "snapshot": {
+    "nypl": {
       "systems": 1,
       "libraries": 94
     },
@@ -159,26 +179,26 @@
     {
       "state": "AK",
       "libraries": 91,
-      "active": 9,
+      "active": 8,
       "detected": 0,
       "zips": 273,
-      "zipsNearActive": 13
+      "zipsNearActive": 11
     },
     {
       "state": "AL",
       "libraries": 293,
-      "active": 46,
-      "detected": 1,
+      "active": 34,
+      "detected": 0,
       "zips": 811,
-      "zipsNearActive": 170
+      "zipsNearActive": 124
     },
     {
       "state": "AR",
       "libraries": 227,
-      "active": 50,
-      "detected": 5,
+      "active": 65,
+      "detected": 0,
       "zips": 706,
-      "zipsNearActive": 150
+      "zipsNearActive": 181
     },
     {
       "state": "AS",
@@ -191,34 +211,34 @@
     {
       "state": "AZ",
       "libraries": 223,
-      "active": 64,
-      "detected": 46,
+      "active": 96,
+      "detected": 8,
       "zips": 530,
-      "zipsNearActive": 193
+      "zipsNearActive": 270
     },
     {
       "state": "CA",
       "libraries": 1175,
-      "active": 684,
-      "detected": 100,
+      "active": 711,
+      "detected": 56,
       "zips": 2593,
-      "zipsNearActive": 1503
+      "zipsNearActive": 1568
     },
     {
       "state": "CO",
       "libraries": 269,
-      "active": 158,
-      "detected": 18,
+      "active": 162,
+      "detected": 0,
       "zips": 645,
-      "zipsNearActive": 375
+      "zipsNearActive": 376
     },
     {
       "state": "CT",
       "libraries": 234,
-      "active": 79,
-      "detected": 5,
+      "active": 56,
+      "detected": 0,
       "zips": 429,
-      "zipsNearActive": 187
+      "zipsNearActive": 154
     },
     {
       "state": "DC",
@@ -232,25 +252,25 @@
       "state": "DE",
       "libraries": 33,
       "active": 0,
-      "detected": 1,
+      "detected": 0,
       "zips": 96,
       "zipsNearActive": 1
     },
     {
       "state": "FL",
       "libraries": 539,
-      "active": 347,
-      "detected": 15,
+      "active": 380,
+      "detected": 8,
       "zips": 1473,
-      "zipsNearActive": 953
+      "zipsNearActive": 1045
     },
     {
       "state": "GA",
       "libraries": 398,
-      "active": 204,
-      "detected": 13,
+      "active": 213,
+      "detected": 3,
       "zips": 952,
-      "zipsNearActive": 417
+      "zipsNearActive": 440
     },
     {
       "state": "GU",
@@ -271,34 +291,34 @@
     {
       "state": "IA",
       "libraries": 568,
-      "active": 37,
-      "detected": 1,
+      "active": 31,
+      "detected": 0,
       "zips": 1055,
-      "zipsNearActive": 124
+      "zipsNearActive": 113
     },
     {
       "state": "ID",
       "libraries": 149,
-      "active": 21,
-      "detected": 11,
+      "active": 19,
+      "detected": 7,
       "zips": 320,
-      "zipsNearActive": 46
+      "zipsNearActive": 42
     },
     {
       "state": "IL",
       "libraries": 773,
-      "active": 202,
-      "detected": 2,
+      "active": 206,
+      "detected": 0,
       "zips": 1575,
-      "zipsNearActive": 330
+      "zipsNearActive": 344
     },
     {
       "state": "IN",
       "libraries": 428,
-      "active": 154,
-      "detected": 15,
+      "active": 157,
+      "detected": 6,
       "zips": 968,
-      "zipsNearActive": 358
+      "zipsNearActive": 371
     },
     {
       "state": "KS",
@@ -319,34 +339,34 @@
     {
       "state": "LA",
       "libraries": 337,
-      "active": 144,
+      "active": 137,
       "detected": 14,
       "zips": 719,
-      "zipsNearActive": 289
+      "zipsNearActive": 271
     },
     {
       "state": "MA",
       "libraries": 458,
-      "active": 81,
-      "detected": 8,
+      "active": 101,
+      "detected": 6,
       "zips": 685,
-      "zipsNearActive": 127
+      "zipsNearActive": 143
     },
     {
       "state": "MD",
       "libraries": 191,
-      "active": 148,
+      "active": 168,
       "detected": 0,
       "zips": 605,
-      "zipsNearActive": 475
+      "zipsNearActive": 505
     },
     {
       "state": "ME",
       "libraries": 260,
-      "active": 8,
+      "active": 6,
       "detected": 0,
       "zips": 485,
-      "zipsNearActive": 17
+      "zipsNearActive": 15
     },
     {
       "state": "MH",
@@ -359,26 +379,26 @@
     {
       "state": "MI",
       "libraries": 647,
-      "active": 118,
-      "detected": 52,
+      "active": 116,
+      "detected": 44,
       "zips": 1159,
-      "zipsNearActive": 213
+      "zipsNearActive": 211
     },
     {
       "state": "MN",
       "libraries": 357,
-      "active": 189,
+      "active": 187,
       "detected": 0,
       "zips": 992,
-      "zipsNearActive": 502
+      "zipsNearActive": 492
     },
     {
       "state": "MO",
       "libraries": 369,
-      "active": 108,
+      "active": 124,
       "detected": 44,
       "zips": 1157,
-      "zipsNearActive": 344
+      "zipsNearActive": 383
     },
     {
       "state": "MP",
@@ -391,26 +411,26 @@
     {
       "state": "MS",
       "libraries": 230,
-      "active": 35,
-      "detected": 3,
+      "active": 34,
+      "detected": 0,
       "zips": 531,
-      "zipsNearActive": 86
+      "zipsNearActive": 82
     },
     {
       "state": "MT",
       "libraries": 115,
-      "active": 24,
+      "active": 22,
       "detected": 0,
       "zips": 404,
-      "zipsNearActive": 94
+      "zipsNearActive": 84
     },
     {
       "state": "NC",
       "libraries": 391,
-      "active": 155,
-      "detected": 54,
+      "active": 158,
+      "detected": 45,
       "zips": 1081,
-      "zipsNearActive": 425
+      "zipsNearActive": 426
     },
     {
       "state": "ND",
@@ -431,26 +451,26 @@
     {
       "state": "NH",
       "libraries": 229,
-      "active": 4,
+      "active": 2,
       "detected": 0,
       "zips": 281,
-      "zipsNearActive": 6
+      "zipsNearActive": 3
     },
     {
       "state": "NJ",
       "libraries": 439,
-      "active": 164,
+      "active": 160,
       "detected": 0,
       "zips": 723,
-      "zipsNearActive": 311
+      "zipsNearActive": 305
     },
     {
       "state": "NM",
       "libraries": 125,
-      "active": 28,
+      "active": 23,
       "detected": 0,
       "zips": 427,
-      "zipsNearActive": 86
+      "zipsNearActive": 63
     },
     {
       "state": "NV",
@@ -463,42 +483,42 @@
     {
       "state": "NY",
       "libraries": 1072,
-      "active": 268,
-      "detected": 18,
+      "active": 270,
+      "detected": 0,
       "zips": 2154,
-      "zipsNearActive": 495
+      "zipsNearActive": 493
     },
     {
       "state": "OH",
       "libraries": 721,
-      "active": 342,
-      "detected": 11,
+      "active": 370,
+      "detected": 0,
       "zips": 1416,
-      "zipsNearActive": 600
+      "zipsNearActive": 661
     },
     {
       "state": "OK",
       "libraries": 218,
-      "active": 74,
-      "detected": 8,
+      "active": 83,
+      "detected": 0,
       "zips": 765,
-      "zipsNearActive": 279
+      "zipsNearActive": 314
     },
     {
       "state": "OR",
       "libraries": 215,
       "active": 52,
-      "detected": 6,
+      "detected": 0,
       "zips": 481,
       "zipsNearActive": 114
     },
     {
       "state": "PA",
       "libraries": 615,
-      "active": 147,
-      "detected": 9,
+      "active": 145,
+      "detected": 3,
       "zips": 2176,
-      "zipsNearActive": 438
+      "zipsNearActive": 411
     },
     {
       "state": "PR",
@@ -511,18 +531,18 @@
     {
       "state": "RI",
       "libraries": 71,
-      "active": 29,
+      "active": 25,
       "detected": 0,
       "zips": 90,
-      "zipsNearActive": 23
+      "zipsNearActive": 20
     },
     {
       "state": "SC",
       "libraries": 200,
-      "active": 96,
-      "detected": 26,
+      "active": 108,
+      "detected": 8,
       "zips": 534,
-      "zipsNearActive": 259
+      "zipsNearActive": 295
     },
     {
       "state": "SD",
@@ -535,34 +555,34 @@
     {
       "state": "TN",
       "libraries": 285,
-      "active": 87,
-      "detected": 3,
+      "active": 83,
+      "detected": 0,
       "zips": 785,
-      "zipsNearActive": 221
+      "zipsNearActive": 220
     },
     {
       "state": "TX",
       "libraries": 868,
-      "active": 176,
-      "detected": 55,
+      "active": 184,
+      "detected": 52,
       "zips": 2600,
-      "zipsNearActive": 553
+      "zipsNearActive": 579
     },
     {
       "state": "UT",
       "libraries": 124,
-      "active": 49,
-      "detected": 0,
+      "active": 46,
+      "detected": 3,
       "zips": 347,
-      "zipsNearActive": 126
+      "zipsNearActive": 118
     },
     {
       "state": "VA",
       "libraries": 364,
-      "active": 169,
-      "detected": 23,
+      "active": 186,
+      "detected": 11,
       "zips": 1214,
-      "zipsNearActive": 458
+      "zipsNearActive": 495
     },
     {
       "state": "VI",
@@ -575,40 +595,40 @@
     {
       "state": "VT",
       "libraries": 187,
-      "active": 4,
+      "active": 0,
       "detected": 0,
       "zips": 308,
-      "zipsNearActive": 7
+      "zipsNearActive": 0
     },
     {
       "state": "WA",
       "libraries": 348,
-      "active": 244,
-      "detected": 34,
+      "active": 262,
+      "detected": 0,
       "zips": 716,
-      "zipsNearActive": 523
+      "zipsNearActive": 569
     },
     {
       "state": "WI",
       "libraries": 458,
-      "active": 49,
-      "detected": 17,
+      "active": 47,
+      "detected": 15,
       "zips": 896,
-      "zipsNearActive": 119
+      "zipsNearActive": 108
     },
     {
       "state": "WV",
       "libraries": 169,
-      "active": 28,
-      "detected": 12,
+      "active": 40,
+      "detected": 0,
       "zips": 851,
-      "zipsNearActive": 170
+      "zipsNearActive": 232
     },
     {
       "state": "WY",
       "libraries": 74,
       "active": 7,
-      "detected": 2,
+      "detected": 0,
       "zips": 195,
       "zipsNearActive": 31
     }
@@ -624,27 +644,9 @@
       "stage": "no-platform-found"
     },
     {
-      "systemKey": "MN0051",
-      "system": "Pioneerland Library System",
-      "state": "MN",
-      "outlets": 32,
-      "status": "none",
-      "vendor": null,
-      "stage": "no-platform-found"
-    },
-    {
       "systemKey": "CA0051",
       "system": "Kern County Library",
       "state": "CA",
-      "outlets": 23,
-      "status": "none",
-      "vendor": null,
-      "stage": "no-platform-found"
-    },
-    {
-      "systemKey": "FL0259",
-      "system": "Pal Public Library Cooperative",
-      "state": "FL",
       "outlets": 23,
       "status": "none",
       "vendor": null,
@@ -655,15 +657,6 @@
       "system": "Wake County Public Libraries",
       "state": "NC",
       "outlets": 23,
-      "status": "none",
-      "vendor": null,
-      "stage": "no-platform-found"
-    },
-    {
-      "systemKey": "MD0003",
-      "system": "Enoch Pratt Free Library",
-      "state": "MD",
-      "outlets": 22,
       "status": "none",
       "vendor": null,
       "stage": "no-platform-found"
@@ -699,15 +692,6 @@
       "systemKey": "MS0006",
       "system": "Central Mississippi Regional Library",
       "state": "MS",
-      "outlets": 20,
-      "status": "none",
-      "vendor": null,
-      "stage": "no-platform-found"
-    },
-    {
-      "systemKey": "OH0215",
-      "system": "Toledo-Lucas County Public Library",
-      "state": "OH",
       "outlets": 20,
       "status": "none",
       "vendor": null,
@@ -786,10 +770,46 @@
       "stage": "no-platform-found"
     },
     {
-      "systemKey": "MO0030",
-      "system": "City Of St. Louis Municipal Library District",
-      "state": "MO",
+      "systemKey": "WA0070",
+      "system": "Yakima Valley Regional Library",
+      "state": "WA",
       "outlets": 16,
+      "status": "none",
+      "vendor": null,
+      "stage": "no-platform-found"
+    },
+    {
+      "systemKey": "AR0007",
+      "system": "White River Regional Library",
+      "state": "AR",
+      "outlets": 15,
+      "status": "none",
+      "vendor": null,
+      "stage": "no-platform-found"
+    },
+    {
+      "systemKey": "GA0013",
+      "system": "Cobb County Public Library System",
+      "state": "GA",
+      "outlets": 15,
+      "status": "none",
+      "vendor": null,
+      "stage": "no-platform-found"
+    },
+    {
+      "systemKey": "TX0030",
+      "system": "El Paso Public Library",
+      "state": "TX",
+      "outlets": 15,
+      "status": "none",
+      "vendor": null,
+      "stage": "no-platform-found"
+    },
+    {
+      "systemKey": "CA0118",
+      "system": "San Luis Obispo City-County Library",
+      "state": "CA",
+      "outlets": 14,
       "status": "none",
       "vendor": null,
       "stage": "no-platform-found"
@@ -798,14 +818,14 @@
   "zipAnalysis": {
     "total": 40979,
     "failures": 0,
-    "nearestIsActive": 13188,
-    "nearestIsDetected": 1593,
+    "nearestIsActive": 13660,
+    "nearestIsDetected": 812,
     "nearestDistanceMiles": {
       "median": 2.0860216177145445,
       "p90": 9.968131461671662,
       "p99": 25.364223263245464,
       "max": 1815.9511109284065
     },
-    "elapsedMs": 478
+    "elapsedMs": 240
   }
 }
