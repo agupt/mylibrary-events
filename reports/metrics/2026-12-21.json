@@ -1,0 +1,3535 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T20:20:04.574Z",
+  "S1": {
+    "status": "ok",
+    "pageviews": 241,
+    "visitors": 199,
+    "byPageGroup": {
+      "home": 12,
+      "library": 155,
+      "city": 64,
+      "state": 8,
+      "storytimes-index": 1,
+      "status": 1
+    }
+  },
+  "S2": {
+    "status": "ok",
+    "searches": 5,
+    "byKind": {
+      "zip": 5,
+      "city": 0
+    },
+    "byOutcome": {
+      "ok": 5,
+      "ambiguous": 0,
+      "not-found": 0,
+      "error": 0
+    }
+  },
+  "S3": {
+    "status": "ok",
+    "missesBySystem": [
+      {
+        "system": "CA0212",
+        "count": 1
+      },
+      {
+        "system": "CA0218",
+        "count": 1
+      },
+      {
+        "system": "NJ0008",
+        "count": 1
+      },
+      {
+        "system": "NJ0025",
+        "count": 1
+      },
+      {
+        "system": "NJ0033",
+        "count": 1
+      },
+      {
+        "system": "NJ0040",
+        "count": 1
+      },
+      {
+        "system": "NJ0046",
+        "count": 1
+      },
+      {
+        "system": "NJ0052",
+        "count": 1
+      },
+      {
+        "system": "NJ0063",
+        "count": 1
+      },
+      {
+        "system": "NJ0064",
+        "count": 1
+      },
+      {
+        "system": "NJ0069",
+        "count": 1
+      },
+      {
+        "system": "NJ0223",
+        "count": 1
+      },
+      {
+        "system": "NJ0232",
+        "count": 1
+      },
+      {
+        "system": "NJ0233",
+        "count": 1
+      },
+      {
+        "system": "NJ0245",
+        "count": 1
+      },
+      {
+        "system": "NJ0255",
+        "count": 1
+      },
+      {
+        "system": "NJ0257",
+        "count": 1
+      },
+      {
+        "system": "NJ0258",
+        "count": 1
+      },
+      {
+        "system": "NJ0260",
+        "count": 1
+      },
+      {
+        "system": "NJ0263",
+        "count": 1
+      },
+      {
+        "system": "NJ0264",
+        "count": 1
+      },
+      {
+        "system": "NJ0266",
+        "count": 1
+      },
+      {
+        "system": "NJ0267",
+        "count": 1
+      },
+      {
+        "system": "NJ0268",
+        "count": 1
+      },
+      {
+        "system": "NJ9006",
+        "count": 1
+      },
+      {
+        "system": "NY0010",
+        "count": 1
+      },
+      {
+        "system": "NY0011",
+        "count": 1
+      },
+      {
+        "system": "NY0015",
+        "count": 1
+      },
+      {
+        "system": "NY0019",
+        "count": 1
+      },
+      {
+        "system": "NY0020",
+        "count": 1
+      },
+      {
+        "system": "NY0021",
+        "count": 1
+      },
+      {
+        "system": "NY0024",
+        "count": 1
+      },
+      {
+        "system": "NY0027",
+        "count": 1
+      },
+      {
+        "system": "NY0028",
+        "count": 1
+      },
+      {
+        "system": "NY0591",
+        "count": 1
+      },
+      {
+        "system": "NY0594",
+        "count": 1
+      }
+    ]
+  },
+  "S4": {
+    "status": "zero-rows",
+    "zeroEventBySystem": []
+  },
+  "S5": {
+    "status": "ok",
+    "probes": [
+      {
+        "system": "AL0098",
+        "outlet": "AL0098-002",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 403 (not from the app: edge response)"
+      },
+      {
+        "system": "AR0019",
+        "outlet": "AR0019-002",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 403 (not from the app: edge response)"
+      },
+      {
+        "system": "AR0049",
+        "outlet": "AR0049-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 30,
+        "outletCounts30d": {
+          "AR0049-001": 26,
+          "AR0049-002": 30,
+          "AR0049-003": 30,
+          "AR0049-004": 2,
+          "AR0049-005": 30,
+          "AR0049-006": 30,
+          "AR0049-007": 30
+        }
+      },
+      {
+        "system": "AZ0031",
+        "outlet": "AZ0031-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 27,
+        "outletCounts30d": {
+          "AZ0031-002": 27,
+          "AZ0031-004": 17,
+          "AZ0031-005": 16,
+          "AZ0031-006": 17
+        }
+      },
+      {
+        "system": "AZ0042",
+        "outlet": "AZ0042-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 250,
+        "outletCounts30d": {
+          "AZ0042-002": 250,
+          "AZ0042-003": 250,
+          "AZ0042-004": 250,
+          "AZ0042-005": 250,
+          "AZ0042-006": 250,
+          "AZ0042-009": 250,
+          "AZ0042-010": 1,
+          "AZ0042-011": 250,
+          "AZ0042-012": 250,
+          "AZ0042-013": 250
+        }
+      },
+      {
+        "system": "AZ0169",
+        "outlet": "AZ0169-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 21,
+        "outletCounts30d": {
+          "AZ0169-002": 21,
+          "AZ0169-004": 21,
+          "AZ0169-005": 21,
+          "AZ0169-007": 21,
+          "AZ0169-009": 21
+        }
+      },
+      {
+        "system": "CA0001",
+        "outlet": "CA0001-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 35,
+        "outletCounts30d": {
+          "CA0001-003": 35,
+          "CA0001-004": 11,
+          "CA0001-006": 28,
+          "CA0001-007": 12,
+          "CA0001-008": 18,
+          "CA0001-009": 35,
+          "CA0001-010": 21,
+          "CA0001-011": 12,
+          "CA0001-013": 21,
+          "CA0001-014": 11,
+          "CA0001-018": 4
+        }
+      },
+      {
+        "system": "CA0040",
+        "outlet": "CA0040-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "CA0040-002": 0,
+          "CA0040-003": 0,
+          "CA0040-004": 0,
+          "CA0040-005": 0,
+          "CA0040-006": 0,
+          "CA0040-007": 0,
+          "CA0040-009": 0,
+          "CA0040-010": 0,
+          "CA0040-011": 0,
+          "CA0040-012": 0,
+          "CA0040-013": 0,
+          "CA0040-014": 0,
+          "CA0040-016": 0,
+          "CA0040-017": 0,
+          "CA0040-018": 0,
+          "CA0040-019": 0,
+          "CA0040-021": 0,
+          "CA0040-022": 0,
+          "CA0040-024": 0,
+          "CA0040-025": 0,
+          "CA0040-026": 0,
+          "CA0040-027": 0,
+          "CA0040-028": 0,
+          "CA0040-029": 0,
+          "CA0040-030": 0,
+          "CA0040-031": 0,
+          "CA0040-032": 0,
+          "CA0040-033": 0,
+          "CA0040-037": 0,
+          "CA0040-039": 0,
+          "CA0040-041": 0,
+          "CA0040-042": 0,
+          "CA0040-046": 0,
+          "CA0040-047": 0,
+          "CA0040-048": 0,
+          "CA0040-049": 0
+        }
+      },
+      {
+        "system": "CA0063",
+        "outlet": "CA0063-002",
+        "feedReachable": false,
+        "httpStatus": 403,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 403)"
+      },
+      {
+        "system": "CA0082",
+        "outlet": "CA0082-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 82,
+        "outletCounts30d": {
+          "CA0082-002": 82,
+          "CA0082-003": 82,
+          "CA0082-006": 82
+        }
+      },
+      {
+        "system": "CA0085",
+        "outlet": "CA0085-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 2,
+        "outletCounts30d": {
+          "CA0085-002": 2,
+          "CA0085-003": 2,
+          "CA0085-004": 5
+        }
+      },
+      {
+        "system": "CO0005",
+        "outlet": "CO0005-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 29,
+        "outletCounts30d": {
+          "CO0005-003": 29,
+          "CO0005-004": 3,
+          "CO0005-006": 7,
+          "CO0005-007": 12,
+          "CO0005-008": 10,
+          "CO0005-010": 9,
+          "CO0005-012": 8,
+          "CO0005-013": 19
+        }
+      },
+      {
+        "system": "CO0046",
+        "outlet": "CO0046-002",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 502 (not from the app: edge response)"
+      },
+      {
+        "system": "CO0060",
+        "outlet": "CO0060-002",
+        "feedReachable": null,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "analysis HTTP 502 (not from the app: edge response)"
+      },
+      {
+        "system": "CT0059",
+        "outlet": "CT0059-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 43,
+        "outletCounts30d": {
+          "CT0059-002": 43
+        }
+      },
+      {
+        "system": "CT0089",
+        "outlet": "CT0089-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 68,
+        "outletCounts30d": {
+          "CT0089-002": 68
+        }
+      },
+      {
+        "system": "CT0119",
+        "outlet": "CT0119-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 10,
+        "outletCounts30d": {
+          "CT0119-002": 10
+        }
+      },
+      {
+        "system": "CT0164",
+        "outlet": "CT0164-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 94,
+        "outletCounts30d": {
+          "CT0164-002": 94
+        }
+      },
+      {
+        "system": "CT0171",
+        "outlet": "CT0171-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 41,
+        "outletCounts30d": {
+          "CT0171-002": 41,
+          "CT0171-003": 6,
+          "CT0171-004": 6
+        }
+      },
+      {
+        "system": "CT0178",
+        "outlet": "CT0178-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 32,
+        "outletCounts30d": {
+          "CT0178-002": 32
+        }
+      },
+      {
+        "system": "GA0008",
+        "outlet": "GA0008-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 29,
+        "outletCounts30d": {
+          "GA0008-002": 29,
+          "GA0008-003": 0,
+          "GA0008-005": 0,
+          "GA0008-006": 0,
+          "GA0008-010": 0,
+          "GA0008-011": 0,
+          "GA0008-013": 0,
+          "GA0008-014": 0,
+          "GA0008-016": 0,
+          "GA0008-018": 0,
+          "GA0008-020": 0,
+          "GA0008-022": 0,
+          "GA0008-023": 0,
+          "GA0008-026": 0,
+          "GA0008-027": 0,
+          "GA0008-028": 0
+        }
+      },
+      {
+        "system": "IA0184",
+        "outlet": "IA0184-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "IA0184-002": 16
+        }
+      },
+      {
+        "system": "IA0354",
+        "outlet": "IA0354-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 50,
+        "outletCounts30d": {
+          "IA0354-002": 50
+        }
+      },
+      {
+        "system": "ID0005",
+        "outlet": "ID0005-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "ID0005-002": 0,
+          "ID0005-005": 0,
+          "ID0005-006": 0,
+          "ID0005-007": 0,
+          "ID0005-008": 0
+        }
+      },
+      {
+        "system": "ID0060",
+        "outlet": "ID0060-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 52,
+        "outletCounts30d": {
+          "ID0060-002": 52,
+          "ID0060-003": 52,
+          "ID0060-004": 52,
+          "ID0060-005": 52,
+          "ID0060-006": 52,
+          "ID0060-007": 52,
+          "ID0060-008": 52
+        }
+      },
+      {
+        "system": "IL0029",
+        "outlet": "IL0029-005",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 1,
+        "outletCounts30d": {
+          "IL0029-005": 1,
+          "IL0029-006": 1,
+          "IL0029-007": 0
+        }
+      },
+      {
+        "system": "IL0035",
+        "outlet": "IL0035-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 19,
+        "outletCounts30d": {
+          "IL0035-002": 19
+        }
+      },
+      {
+        "system": "IL0078",
+        "outlet": "IL0078-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 63,
+        "outletCounts30d": {
+          "IL0078-002": 63
+        }
+      },
+      {
+        "system": "IL0219",
+        "outlet": "IL0219-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 39,
+        "outletCounts30d": {
+          "IL0219-002": 39
+        }
+      },
+      {
+        "system": "IL0360",
+        "outlet": "IL0360-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 3,
+        "outletCounts30d": {
+          "IL0360-002": 3,
+          "IL0360-003": 1
+        }
+      },
+      {
+        "system": "IL0388",
+        "outlet": "IL0388-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 31,
+        "outletCounts30d": {
+          "IL0388-002": 31
+        }
+      },
+      {
+        "system": "IL0462",
+        "outlet": "IL0462-002",
+        "feedReachable": false,
+        "httpStatus": 403,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 403)"
+      },
+      {
+        "system": "IL0471",
+        "outlet": "IL0471-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "IL0471-002": 0
+        }
+      },
+      {
+        "system": "IL0491",
+        "outlet": "IL0491-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 26,
+        "outletCounts30d": {
+          "IL0491-003": 26
+        }
+      },
+      {
+        "system": "IL0564",
+        "outlet": "IL0564-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 11,
+        "outletCounts30d": {
+          "IL0564-002": 11,
+          "IL0564-005": 0
+        }
+      },
+      {
+        "system": "IL0578",
+        "outlet": "IL0578-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 83,
+        "outletCounts30d": {
+          "IL0578-002": 83
+        }
+      },
+      {
+        "system": "IN0052",
+        "outlet": "IN0052-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 33,
+        "outletCounts30d": {
+          "IN0052-002": 33,
+          "IN0052-003": 2
+        }
+      },
+      {
+        "system": "IN0132",
+        "outlet": "IN0132-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "IN0132-002": 16,
+          "IN0132-003": 1
+        }
+      },
+      {
+        "system": "IN0150",
+        "outlet": "IN0150-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 32,
+        "outletCounts30d": {
+          "IN0150-002": 32
+        }
+      },
+      {
+        "system": "IN0159",
+        "outlet": "IN0159-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 4,
+        "outletCounts30d": {
+          "IN0159-002": 4
+        }
+      },
+      {
+        "system": "IN0190",
+        "outlet": "IN0190-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "IN0190-002": 16
+        }
+      },
+      {
+        "system": "IN0197",
+        "outlet": "IN0197-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "IN0197-002": 0,
+          "IN0197-004": 64
+        }
+      },
+      {
+        "system": "IN0220",
+        "outlet": "IN0220-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 29,
+        "outletCounts30d": {
+          "IN0220-002": 29,
+          "IN0220-003": 13
+        }
+      },
+      {
+        "system": "KS0091",
+        "outlet": "KS0091-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 37,
+        "outletCounts30d": {
+          "KS0091-002": 37
+        }
+      },
+      {
+        "system": "KS0133",
+        "outlet": "KS0133-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 52,
+        "outletCounts30d": {
+          "KS0133-002": 52,
+          "KS0133-003": 31,
+          "KS0133-004": 53,
+          "KS0133-006": 8,
+          "KS0133-007": 16
+        }
+      },
+      {
+        "system": "KY0014",
+        "outlet": "KY0014-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "KY0014-002": 0,
+          "KY0014-003": 5,
+          "KY0014-004": 5,
+          "KY0014-005": 5,
+          "KY0014-006": 5
+        }
+      },
+      {
+        "system": "KY0095",
+        "outlet": "KY0095-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 1,
+        "outletCounts30d": {
+          "KY0095-002": 1,
+          "KY0095-003": 1,
+          "KY0095-004": 1,
+          "KY0095-007": 1,
+          "KY0095-009": 4
+        }
+      },
+      {
+        "system": "LA0020",
+        "outlet": "LA0020-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "LA0020-002": 16,
+          "LA0020-004": 2,
+          "LA0020-007": 5,
+          "LA0020-009": 5,
+          "LA0020-010": 3
+        }
+      },
+      {
+        "system": "LA0046",
+        "outlet": "LA0046-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 130,
+        "outletCounts30d": {
+          "LA0046-002": 130,
+          "LA0046-003": 31,
+          "LA0046-004": 4,
+          "LA0046-005": 26,
+          "LA0046-006": 28,
+          "LA0046-008": 16,
+          "LA0046-010": 12
+        }
+      },
+      {
+        "system": "MA0002",
+        "outlet": "MA0002-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 51,
+        "outletCounts30d": {
+          "MA0002-002": 51,
+          "MA0002-003": 8
+        }
+      },
+      {
+        "system": "MA0049",
+        "outlet": "MA0049-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 36,
+        "outletCounts30d": {
+          "MA0049-002": 36,
+          "MA0049-003": 23,
+          "MA0049-004": 11,
+          "MA0049-005": 15,
+          "MA0049-006": 9,
+          "MA0049-007": 15,
+          "MA0049-008": 21
+        }
+      },
+      {
+        "system": "MA0073",
+        "outlet": "MA0073-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 6,
+        "outletCounts30d": {
+          "MA0073-002": 6,
+          "MA0073-003": 2
+        }
+      },
+      {
+        "system": "MA0100",
+        "outlet": "MA0100-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 42,
+        "outletCounts30d": {
+          "MA0100-002": 42,
+          "MA0100-003": 30
+        }
+      },
+      {
+        "system": "MA0169",
+        "outlet": "MA0169-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 103,
+        "outletCounts30d": {
+          "MA0169-002": 103
+        }
+      },
+      {
+        "system": "MA0181",
+        "outlet": "MA0181-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 36,
+        "outletCounts30d": {
+          "MA0181-002": 36
+        }
+      },
+      {
+        "system": "MA0331",
+        "outlet": "MA0331-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "MA0338",
+        "outlet": "MA0338-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 76,
+        "outletCounts30d": {
+          "MA0338-002": 76
+        }
+      },
+      {
+        "system": "MD0001",
+        "outlet": "MD0001-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 46,
+        "outletCounts30d": {
+          "MD0001-003": 46,
+          "MD0001-004": 17,
+          "MD0001-005": 15,
+          "MD0001-006": 134,
+          "MD0001-007": 26,
+          "MD0001-009": 27
+        }
+      },
+      {
+        "system": "MD0013",
+        "outlet": "MD0013-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 17,
+        "outletCounts30d": {
+          "MD0013-003": 17,
+          "MD0013-004": 5,
+          "MD0013-005": 18,
+          "MD0013-006": 16,
+          "MD0013-007": 15,
+          "MD0013-008": 12,
+          "MD0013-010": 34,
+          "MD0013-011": 14,
+          "MD0013-012": 20,
+          "MD0013-015": 9,
+          "MD0013-016": 18
+        }
+      },
+      {
+        "system": "MI0134",
+        "outlet": "MI0134-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 17,
+        "outletCounts30d": {
+          "MI0134-002": 17,
+          "MI0134-003": 11,
+          "MI0134-004": 14
+        }
+      },
+      {
+        "system": "MI0240",
+        "outlet": "MI0240-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 3,
+        "outletCounts30d": {
+          "MI0240-003": 3,
+          "MI0240-004": 8,
+          "MI0240-006": 5,
+          "MI0240-007": 4,
+          "MI0240-008": 5,
+          "MI0240-009": 12,
+          "MI0240-010": 9,
+          "MI0240-012": 7,
+          "MI0240-017": 8,
+          "MI0240-019": 5
+        }
+      },
+      {
+        "system": "MI0258",
+        "outlet": "MI0258-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "MI0258-002": 16,
+          "MI0258-003": 16,
+          "MI0258-004": 16
+        }
+      },
+      {
+        "system": "MN0031",
+        "outlet": "MN0031-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 4,
+        "outletCounts30d": {
+          "MN0031-002": 4,
+          "MN0031-003": 11,
+          "MN0031-004": 6,
+          "MN0031-006": 3,
+          "MN0031-007": 1,
+          "MN0031-008": 0,
+          "MN0031-009": 5,
+          "MN0031-010": 2,
+          "MN0031-011": 4,
+          "MN0031-012": 2,
+          "MN0031-013": 6,
+          "MN0031-014": 0,
+          "MN0031-016": 8,
+          "MN0031-017": 3
+        }
+      },
+      {
+        "system": "MN0045",
+        "outlet": "MN0045-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 6,
+        "outletCounts30d": {
+          "MN0045-003": 6,
+          "MN0045-004": 5,
+          "MN0045-005": 6,
+          "MN0045-006": 8,
+          "MN0045-007": 6,
+          "MN0045-008": 15,
+          "MN0045-009": 5,
+          "MN0045-010": 0
+        }
+      },
+      {
+        "system": "MN0107",
+        "outlet": "MN0107-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 1,
+        "outletCounts30d": {
+          "MN0107-002": 1,
+          "MN0107-003": 0,
+          "MN0107-004": 0,
+          "MN0107-005": 0,
+          "MN0107-006": 0,
+          "MN0107-007": 0,
+          "MN0107-008": 0,
+          "MN0107-010": 0,
+          "MN0107-013": 0
+        }
+      },
+      {
+        "system": "MO0116",
+        "outlet": "MO0116-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 6,
+        "outletCounts30d": {
+          "MO0116-002": 6,
+          "MO0116-003": 6,
+          "MO0116-004": 6,
+          "MO0116-005": 6
+        }
+      },
+      {
+        "system": "MO0199",
+        "outlet": "MO0199-004",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 13,
+        "outletCounts30d": {
+          "MO0199-004": 13,
+          "MO0199-005": 10,
+          "MO0199-006": 5
+        }
+      },
+      {
+        "system": "MO0227",
+        "outlet": "MO0227-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 11,
+        "outletCounts30d": {
+          "MO0227-001": 12,
+          "MO0227-002": 11,
+          "MO0227-003": 13,
+          "MO0227-004": 2
+        }
+      },
+      {
+        "system": "MS0021",
+        "outlet": "MS0021-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 135,
+        "outletCounts30d": {
+          "MS0021-002": 135,
+          "MS0021-003": 14,
+          "MS0021-004": 22,
+          "MS0021-005": 135,
+          "MS0021-006": 8,
+          "MS0021-007": 4,
+          "MS0021-009": 8,
+          "MS0021-010": 135,
+          "MS0021-011": 135,
+          "MS0021-012": 11,
+          "MS0021-013": 11,
+          "MS0021-014": 135,
+          "MS0021-016": 23,
+          "MS0021-017": 135
+        }
+      },
+      {
+        "system": "MS0026",
+        "outlet": "MS0026-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 9,
+        "outletCounts30d": {
+          "MS0026-002": 9,
+          "MS0026-004": 13,
+          "MS0026-005": 13,
+          "MS0026-006": 13
+        }
+      },
+      {
+        "system": "MT0008",
+        "outlet": "MT0008-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "MT0008-002": 0
+        }
+      },
+      {
+        "system": "MT0034",
+        "outlet": "MT0034-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 33,
+        "outletCounts30d": {
+          "MT0034-002": 33
+        }
+      },
+      {
+        "system": "NC0030",
+        "outlet": "NC0030-001",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 64,
+        "outletCounts30d": {
+          "NC0030-001": 64,
+          "NC0030-006": 36,
+          "NC0030-009": 5,
+          "NC0030-012": 21,
+          "NC0030-014": 42,
+          "NC0030-015": 44,
+          "NC0030-016": 33
+        }
+      },
+      {
+        "system": "NC0037",
+        "outlet": "NC0037-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 37,
+        "outletCounts30d": {
+          "NC0037-001": 21,
+          "NC0037-002": 37,
+          "NC0037-004": 7,
+          "NC0037-006": 4,
+          "NC0037-007": 7,
+          "NC0037-008": 11,
+          "NC0037-009": 11
+        }
+      },
+      {
+        "system": "NC0040",
+        "outlet": "NC0040-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "NC0040-002": 0,
+          "NC0040-004": 9,
+          "NC0040-005": 0
+        }
+      },
+      {
+        "system": "NC0053",
+        "outlet": "NC0053-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 11,
+        "outletCounts30d": {
+          "NC0053-002": 11,
+          "NC0053-003": 1,
+          "NC0053-004": 1,
+          "NC0053-005": 1,
+          "NC0053-006": 19,
+          "NC0053-007": 19,
+          "NC0053-009": 1
+        }
+      },
+      {
+        "system": "NC0061",
+        "outlet": "NC0061-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 9,
+        "outletCounts30d": {
+          "NC0061-002": 9,
+          "NC0061-003": 4,
+          "NC0061-004": 1,
+          "NC0061-005": 1
+        }
+      },
+      {
+        "system": "NJ0038",
+        "outlet": "NJ0038-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 71,
+        "outletCounts30d": {
+          "NJ0038-002": 71
+        }
+      },
+      {
+        "system": "NJ0122",
+        "outlet": "NJ0122-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 20,
+        "outletCounts30d": {
+          "NJ0122-002": 20,
+          "NJ0122-003": 1,
+          "NJ0122-005": 20,
+          "NJ0122-009": 1,
+          "NJ0122-010": 20,
+          "NJ0122-011": 20,
+          "NJ0122-012": 4,
+          "NJ0122-013": 20,
+          "NJ0122-014": 15
+        }
+      },
+      {
+        "system": "NJ0151",
+        "outlet": "NJ0151-005",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "NJ0151-005": 0,
+          "NJ0151-006": 0
+        }
+      },
+      {
+        "system": "NJ0156",
+        "outlet": "NJ0156-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "NJ0156-002": 0,
+          "NJ0156-004": 2,
+          "NJ0156-007": 0
+        }
+      },
+      {
+        "system": "NJ0190",
+        "outlet": "NJ0190-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "NJ0190-002": 0
+        }
+      },
+      {
+        "system": "NJ0297",
+        "outlet": "NJ0297-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 42,
+        "outletCounts30d": {
+          "NJ0297-002": 42
+        }
+      },
+      {
+        "system": "NM0033",
+        "outlet": "NM0033-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 31,
+        "outletCounts30d": {
+          "NM0033-002": 31,
+          "NM0033-003": 26,
+          "NM0033-005": 32
+        }
+      },
+      {
+        "system": "NV0008",
+        "outlet": "NV0008-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 47,
+        "outletCounts30d": {
+          "NV0008-003": 47,
+          "NV0008-004": 1,
+          "NV0008-005": 33,
+          "NV0008-006": 34,
+          "NV0008-007": 81,
+          "NV0008-009": 6,
+          "NV0008-010": 21,
+          "NV0008-011": 11,
+          "NV0008-014": 2,
+          "NV0008-015": 0,
+          "NV0008-016": 0,
+          "NV0008-017": 42,
+          "NV0008-019": 9,
+          "NV0008-020": 4,
+          "NV0008-021": 43,
+          "NV0008-022": 15,
+          "NV0008-024": 41,
+          "NV0008-025": 17,
+          "NV0008-026": 23,
+          "NV0008-027": 16,
+          "NV0008-028": 28,
+          "NV0008-029": 5,
+          "NV0008-030": 27,
+          "NV0008-031": 23,
+          "NV0008-032": 35
+        }
+      },
+      {
+        "system": "NV0012",
+        "outlet": "NV0012-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 11,
+        "outletCounts30d": {
+          "NV0012-002": 11,
+          "NV0012-006": 19,
+          "NV0012-014": 8,
+          "NV0012-015": 0
+        }
+      },
+      {
+        "system": "NV0019",
+        "outlet": "NV0019-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 60,
+        "outletCounts30d": {
+          "NV0019-002": 60
+        }
+      },
+      {
+        "system": "NY0004",
+        "outlet": "NY0004-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 27,
+        "outletCounts30d": {
+          "NY0004-002": 27,
+          "NY0004-004": 0,
+          "NY0004-005": 13,
+          "NY0004-006": 3,
+          "NY0004-007": 0,
+          "NY0004-008": 3,
+          "NY0004-009": 39,
+          "NY0004-010": 16,
+          "NY0004-011": 0,
+          "NY0004-012": 1,
+          "NY0004-013": 0,
+          "NY0004-014": 5,
+          "NY0004-015": 4,
+          "NY0004-016": 17,
+          "NY0004-017": 11,
+          "NY0004-018": 28,
+          "NY0004-019": 12,
+          "NY0004-020": 24,
+          "NY0004-021": 19,
+          "NY0004-022": 7,
+          "NY0004-023": 8,
+          "NY0004-024": 0,
+          "NY0004-025": 3,
+          "NY0004-026": 28,
+          "NY0004-027": 18,
+          "NY0004-028": 23,
+          "NY0004-029": 17,
+          "NY0004-030": 19,
+          "NY0004-031": 12,
+          "NY0004-032": 20,
+          "NY0004-033": 16,
+          "NY0004-034": 8,
+          "NY0004-035": 7,
+          "NY0004-036": 9,
+          "NY0004-037": 29,
+          "NY0004-038": 15,
+          "NY0004-039": 0,
+          "NY0004-040": 28,
+          "NY0004-041": 17,
+          "NY0004-042": 0,
+          "NY0004-043": 9,
+          "NY0004-044": 11,
+          "NY0004-045": 23,
+          "NY0004-046": 29,
+          "NY0004-047": 11,
+          "NY0004-048": 12,
+          "NY0004-049": 7,
+          "NY0004-050": 20,
+          "NY0004-051": 9,
+          "NY0004-052": 9,
+          "NY0004-053": 22,
+          "NY0004-054": 2,
+          "NY0004-055": 25,
+          "NY0004-056": 21,
+          "NY0004-057": 6,
+          "NY0004-058": 3,
+          "NY0004-059": 5,
+          "NY0004-060": 9,
+          "NY0004-061": 9,
+          "NY0004-070": 16
+        }
+      },
+      {
+        "system": "NY0230",
+        "outlet": "NY0230-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 90,
+        "outletCounts30d": {
+          "NY0230-002": 90,
+          "NY0230-005": 51,
+          "NY0230-008": 2
+        }
+      },
+      {
+        "system": "NY0327",
+        "outlet": "NY0327-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 32,
+        "outletCounts30d": {
+          "NY0327-002": 32,
+          "NY0327-003": 23,
+          "NY0327-004": 6,
+          "NY0327-006": 5,
+          "NY0327-007": 15,
+          "NY0327-008": 119,
+          "NY0327-009": 15,
+          "NY0327-010": 6,
+          "NY0327-012": 2
+        }
+      },
+      {
+        "system": "NY0337",
+        "outlet": "NY0337-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 39,
+        "outletCounts30d": {
+          "NY0337-002": 39
+        }
+      },
+      {
+        "system": "NY0370",
+        "outlet": "NY0370-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 82,
+        "outletCounts30d": {
+          "NY0370-003": 82
+        }
+      },
+      {
+        "system": "NY0380",
+        "outlet": "NY0380-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 69,
+        "outletCounts30d": {
+          "NY0380-002": 69
+        }
+      },
+      {
+        "system": "NY0457",
+        "outlet": "NY0457-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 43,
+        "outletCounts30d": {
+          "NY0457-002": 43,
+          "NY0457-003": 43,
+          "NY0457-005": 43
+        }
+      },
+      {
+        "system": "NY0597",
+        "outlet": "NY0597-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 53,
+        "outletCounts30d": {
+          "NY0597-002": 53
+        }
+      },
+      {
+        "system": "NY0673",
+        "outlet": "NY0673-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 57,
+        "outletCounts30d": {
+          "NY0673-002": 57
+        }
+      },
+      {
+        "system": "NY0692",
+        "outlet": "NY0692-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 39,
+        "outletCounts30d": {
+          "NY0692-002": 39
+        }
+      },
+      {
+        "system": "NY0784",
+        "outlet": "NY0784-005",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 4,
+        "outletCounts30d": {
+          "NY0784-005": 4,
+          "NY0784-006": 4,
+          "NY0784-007": 11
+        }
+      },
+      {
+        "system": "NY9016",
+        "outlet": "NY9016-001",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 26,
+        "outletCounts30d": {
+          "NY9016-001": 26
+        }
+      },
+      {
+        "system": "OH0002",
+        "outlet": "OH0002-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 17,
+        "outletCounts30d": {
+          "OH0002-002": 17,
+          "OH0002-003": 7,
+          "OH0002-004": 7,
+          "OH0002-005": 10,
+          "OH0002-006": 8,
+          "OH0002-007": 1,
+          "OH0002-008": 9,
+          "OH0002-009": 7,
+          "OH0002-010": 7,
+          "OH0002-012": 2,
+          "OH0002-013": 21,
+          "OH0002-014": 16,
+          "OH0002-015": 0,
+          "OH0002-016": 5,
+          "OH0002-017": 8,
+          "OH0002-018": 2,
+          "OH0002-019": 6,
+          "OH0002-020": 14,
+          "OH0002-024": 7
+        }
+      },
+      {
+        "system": "OH0057",
+        "outlet": "OH0057-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "OH0057-003": 0,
+          "OH0057-004": 23,
+          "OH0057-005": 20,
+          "OH0057-006": 26,
+          "OH0057-007": 33,
+          "OH0057-008": 38,
+          "OH0057-010": 35,
+          "OH0057-011": 28,
+          "OH0057-012": 33,
+          "OH0057-013": 24,
+          "OH0057-014": 28,
+          "OH0057-015": 26,
+          "OH0057-016": 24,
+          "OH0057-017": 33,
+          "OH0057-018": 48,
+          "OH0057-019": 21,
+          "OH0057-020": 30,
+          "OH0057-021": 34,
+          "OH0057-022": 36,
+          "OH0057-024": 32,
+          "OH0057-026": 18,
+          "OH0057-031": 40,
+          "OH0057-033": 39
+        }
+      },
+      {
+        "system": "OH0100",
+        "outlet": "OH0100-004",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 21,
+        "outletCounts30d": {
+          "OH0100-004": 21,
+          "OH0100-006": 15,
+          "OH0100-008": 16
+        }
+      },
+      {
+        "system": "OH0141",
+        "outlet": "OH0141-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 50,
+        "outletCounts30d": {
+          "OH0141-002": 50,
+          "OH0141-003": 37,
+          "OH0141-004": 25,
+          "OH0141-005": 11,
+          "OH0141-006": 7,
+          "OH0141-008": 16
+        }
+      },
+      {
+        "system": "OH0163",
+        "outlet": "OH0163-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 45,
+        "outletCounts30d": {
+          "OH0163-002": 45,
+          "OH0163-003": 7,
+          "OH0163-004": 18,
+          "OH0163-005": 9,
+          "OH0163-006": 138,
+          "OH0163-008": 1
+        }
+      },
+      {
+        "system": "OH0184",
+        "outlet": "OH0184-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 66,
+        "outletCounts30d": {
+          "OH0184-002": 66,
+          "OH0184-003": 37
+        }
+      },
+      {
+        "system": "OH0216",
+        "outlet": "OH0216-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 10,
+        "outletCounts30d": {
+          "OH0216-002": 10,
+          "OH0216-003": 5,
+          "OH0216-005": 0
+        }
+      },
+      {
+        "system": "OH0247",
+        "outlet": "OH0247-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 39,
+        "outletCounts30d": {
+          "OH0247-003": 39,
+          "OH0247-004": 4,
+          "OH0247-005": 15,
+          "OH0247-006": 9,
+          "OH0247-007": 27,
+          "OH0247-008": 17,
+          "OH0247-010": 26
+        }
+      },
+      {
+        "system": "OR0091",
+        "outlet": "OR0091-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 13,
+        "outletCounts30d": {
+          "OR0091-003": 13,
+          "OR0091-004": 30,
+          "OR0091-005": 9,
+          "OR0091-006": 0,
+          "OR0091-007": 7,
+          "OR0091-010": 0
+        }
+      },
+      {
+        "system": "PA0040",
+        "outlet": "PA0040-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 34,
+        "outletCounts30d": {
+          "PA0040-002": 34,
+          "PA0040-003": 10
+        }
+      },
+      {
+        "system": "PA0309",
+        "outlet": "PA0309-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 52,
+        "outletCounts30d": {
+          "PA0309-002": 52,
+          "PA0309-003": 35,
+          "PA0309-004": 11,
+          "PA0309-005": 57,
+          "PA0309-006": 36,
+          "PA0309-008": 32,
+          "PA0309-009": 77
+        }
+      },
+      {
+        "system": "PA0336",
+        "outlet": "PA0336-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "PA0336-002": 0,
+          "PA0336-003": 0,
+          "PA0336-004": 15,
+          "PA0336-340": 0,
+          "PA0336-341": 0
+        }
+      },
+      {
+        "system": "PA0418",
+        "outlet": "PA0418-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 55,
+        "outletCounts30d": {
+          "PA0418-002": 55
+        }
+      },
+      {
+        "system": "SC0004",
+        "outlet": "SC0004-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 24,
+        "outletCounts30d": {
+          "SC0004-002": 24,
+          "SC0004-003": 1,
+          "SC0004-004": 1,
+          "SC0004-005": 1,
+          "SC0004-006": 1,
+          "SC0004-007": 1,
+          "SC0004-008": 1,
+          "SC0004-009": 1,
+          "SC0004-012": 1
+        }
+      },
+      {
+        "system": "SD0112",
+        "outlet": "SD0112-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 36,
+        "outletCounts30d": {
+          "SD0112-002": 36
+        }
+      },
+      {
+        "system": "TN0125",
+        "outlet": "TN0125-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 33,
+        "outletCounts30d": {
+          "TN0125-002": 33,
+          "TN0125-003": 17,
+          "TN0125-004": 20,
+          "TN0125-005": 24,
+          "TN0125-006": 3
+        }
+      },
+      {
+        "system": "TN0133",
+        "outlet": "TN0133-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 16,
+        "outletCounts30d": {
+          "TN0133-002": 16,
+          "TN0133-003": 5,
+          "TN0133-004": 2,
+          "TN0133-005": 167,
+          "TN0133-006": 19,
+          "TN0133-007": 10,
+          "TN0133-008": 14,
+          "TN0133-009": 12,
+          "TN0133-010": 167,
+          "TN0133-012": 167,
+          "TN0133-013": 5,
+          "TN0133-014": 167,
+          "TN0133-015": 13,
+          "TN0133-016": 3,
+          "TN0133-017": 4,
+          "TN0133-018": 9,
+          "TN0133-019": 18,
+          "TN0133-020": 13,
+          "TN0133-021": 8
+        }
+      },
+      {
+        "system": "TX0037",
+        "outlet": "TX0037-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 49,
+        "outletCounts30d": {
+          "TX0037-002": 49
+        }
+      },
+      {
+        "system": "TX0110",
+        "outlet": "TX0110-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 60,
+        "outletCounts30d": {
+          "TX0110-002": 60,
+          "TX0110-004": 19,
+          "TX0110-005": 60
+        }
+      },
+      {
+        "system": "TX0259",
+        "outlet": "TX0259-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 60,
+        "outletCounts30d": {
+          "TX0259-002": 60
+        }
+      },
+      {
+        "system": "VA0004",
+        "outlet": "VA0004-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 27,
+        "outletCounts30d": {
+          "VA0004-002": 27,
+          "VA0004-003": 10,
+          "VA0004-004": 7,
+          "VA0004-005": 64,
+          "VA0004-007": 2,
+          "VA0004-008": 64,
+          "VA0004-009": 64,
+          "VA0004-010": 16
+        }
+      },
+      {
+        "system": "VA0057",
+        "outlet": "VA0057-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 44,
+        "outletCounts30d": {
+          "VA0057-002": 44,
+          "VA0057-003": 35,
+          "VA0057-004": 8,
+          "VA0057-005": 46,
+          "VA0057-006": 11,
+          "VA0057-007": 7,
+          "VA0057-010": 7,
+          "VA0057-011": 7,
+          "VA0057-012": 38,
+          "VA0057-013": 64
+        }
+      },
+      {
+        "system": "VA0063",
+        "outlet": "VA0063-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 22,
+        "outletCounts30d": {
+          "VA0063-002": 22
+        }
+      },
+      {
+        "system": "VA0068",
+        "outlet": "VA0068-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 1,
+        "outletCounts30d": {
+          "VA0068-002": 1,
+          "VA0068-003": 17,
+          "VA0068-004": 1,
+          "VA0068-005": 1,
+          "VA0068-006": 1,
+          "VA0068-007": 1,
+          "VA0068-009": 1,
+          "VA0068-010": 1,
+          "VA0068-011": 1
+        }
+      },
+      {
+        "system": "VA0072",
+        "outlet": "VA0072-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 30,
+        "outletCounts30d": {
+          "VA0072-002": 30,
+          "VA0072-003": 12,
+          "VA0072-004": 7,
+          "VA0072-007": 5,
+          "VA0072-008": 10,
+          "VA0072-009": 8,
+          "VA0072-011": 7
+        }
+      },
+      {
+        "system": "WA0050",
+        "outlet": "WA0050-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 2,
+        "outletCounts30d": {
+          "WA0050-002": 2,
+          "WA0050-003": 2,
+          "WA0050-004": 2
+        }
+      },
+      {
+        "system": "WA0057",
+        "outlet": "WA0057-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 20,
+        "outletCounts30d": {
+          "WA0057-002": 20,
+          "WA0057-003": 5,
+          "WA0057-004": 5,
+          "WA0057-005": 2,
+          "WA0057-007": 1,
+          "WA0057-008": 3,
+          "WA0057-009": 7,
+          "WA0057-012": 5,
+          "WA0057-014": 4,
+          "WA0057-015": 5,
+          "WA0057-016": 5,
+          "WA0057-017": 5
+        }
+      },
+      {
+        "system": "WA0059",
+        "outlet": "WA0059-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 42,
+        "outletCounts30d": {
+          "WA0059-003": 42,
+          "WA0059-004": 8,
+          "WA0059-005": 14,
+          "WA0059-006": 27,
+          "WA0059-007": 9,
+          "WA0059-008": 4,
+          "WA0059-010": 25,
+          "WA0059-011": 10,
+          "WA0059-012": 18,
+          "WA0059-013": 11,
+          "WA0059-014": 44,
+          "WA0059-015": 25,
+          "WA0059-016": 53,
+          "WA0059-017": 3,
+          "WA0059-018": 9,
+          "WA0059-019": 13,
+          "WA0059-020": 15,
+          "WA0059-021": 17,
+          "WA0059-022": 6,
+          "WA0059-023": 12,
+          "WA0059-024": 13,
+          "WA0059-025": 2,
+          "WA0059-026": 15,
+          "WA0059-027": 5,
+          "WA0059-029": 5,
+          "WA0059-030": 4,
+          "WA0059-031": 51,
+          "WA0059-032": 26,
+          "WA0059-033": 14,
+          "WA0059-034": 11,
+          "WA0059-036": 17,
+          "WA0059-037": 12,
+          "WA0059-039": 19,
+          "WA0059-040": 70,
+          "WA0059-041": 12,
+          "WA0059-042": 5,
+          "WA0059-043": 9,
+          "WA0059-045": 23,
+          "WA0059-046": 11,
+          "WA0059-049": 51,
+          "WA0059-051": 26,
+          "WA0059-052": 43,
+          "WA0059-053": 26,
+          "WA0059-054": 6,
+          "WA0059-055": 12,
+          "WA0059-056": 31,
+          "WA0059-057": 10,
+          "WA0059-058": 42,
+          "WA0059-059": 39
+        }
+      },
+      {
+        "system": "WA0062",
+        "outlet": "WA0062-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "WA0062-003": 0,
+          "WA0062-004": 13,
+          "WA0062-005": 2,
+          "WA0062-006": 3,
+          "WA0062-007": 7,
+          "WA0062-008": 5,
+          "WA0062-009": 13,
+          "WA0062-010": 1,
+          "WA0062-011": 9,
+          "WA0062-012": 9,
+          "WA0062-013": 1,
+          "WA0062-014": 7,
+          "WA0062-015": 4,
+          "WA0062-016": 4,
+          "WA0062-017": 13,
+          "WA0062-018": 0,
+          "WA0062-019": 1,
+          "WA0062-020": 6,
+          "WA0062-021": 1,
+          "WA0062-022": 1,
+          "WA0062-023": 1,
+          "WA0062-024": 0,
+          "WA0062-025": 7,
+          "WA0062-026": 21,
+          "WA0062-027": 2,
+          "WA0062-028": 4,
+          "WA0062-029": 3,
+          "WA0062-030": 0,
+          "WA0062-032": 0,
+          "WA0062-033": 4
+        }
+      },
+      {
+        "system": "WI0090",
+        "outlet": "WI0090-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 50,
+        "outletCounts30d": {
+          "WI0090-002": 50
+        }
+      },
+      {
+        "system": "WI0121",
+        "outlet": "WI0121-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 121,
+        "outletCounts30d": {
+          "WI0121-002": 121,
+          "WI0121-004": 2,
+          "WI0121-005": 121,
+          "WI0121-007": 6,
+          "WI0121-008": 4,
+          "WI0121-009": 4,
+          "WI0121-010": 18,
+          "WI0121-013": 15,
+          "WI0121-014": 21
+        }
+      },
+      {
+        "system": "WV0007",
+        "outlet": "WV0007-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 25,
+        "outletCounts30d": {
+          "WV0007-002": 25,
+          "WV0007-003": 12,
+          "WV0007-004": 4,
+          "WV0007-005": 1,
+          "WV0007-006": 3
+        }
+      },
+      {
+        "system": "WY0004",
+        "outlet": "WY0004-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 5,
+        "outletCounts30d": {
+          "WY0004-002": 5,
+          "WY0004-003": 3,
+          "WY0004-005": 0
+        }
+      },
+      {
+        "system": "AK0094",
+        "outlet": "AK0094-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 2,
+        "outletCounts30d": {
+          "AK0094-003": 2,
+          "AK0094-004": 2,
+          "AK0094-005": 2,
+          "AK0094-006": 2,
+          "AK0094-007": 2,
+          "AK0094-008": 2,
+          "AK0094-009": 2,
+          "AK0094-010": 2
+        }
+      },
+      {
+        "system": "AL0105",
+        "outlet": "AL0105-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 15,
+        "outletCounts30d": {
+          "AL0105-002": 15
+        }
+      },
+      {
+        "system": "MO0206",
+        "outlet": "MO0206-003",
+        "feedReachable": false,
+        "httpStatus": 404,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 404)"
+      },
+      {
+        "system": "CT0148",
+        "outlet": "CT0148-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "IL0573",
+        "outlet": "IL0573-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "LA0022",
+        "outlet": "LA0022-002",
+        "feedReachable": false,
+        "httpStatus": 404,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 404)"
+      },
+      {
+        "system": "TX0317",
+        "outlet": "TX0317-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "CO0012",
+        "outlet": "CO0012-002",
+        "feedReachable": false,
+        "httpStatus": 404,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 404)"
+      },
+      {
+        "system": "NJ0249",
+        "outlet": "NJ0249-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "NJ0287",
+        "outlet": "NJ0287-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "UT0019",
+        "outlet": "UT0019-002",
+        "feedReachable": false,
+        "httpStatus": null,
+        "eventCount30d": null,
+        "error": "feed unreachable"
+      },
+      {
+        "system": "UT0048",
+        "outlet": "UT0048-002",
+        "feedReachable": false,
+        "httpStatus": 404,
+        "eventCount30d": null,
+        "error": "feed unreachable (HTTP 404)"
+      },
+      {
+        "system": "SC0027",
+        "outlet": "SC0027-002",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 0,
+        "outletCounts30d": {
+          "SC0027-002": 0,
+          "SC0027-003": 0,
+          "SC0027-004": 11,
+          "SC0027-005": 0,
+          "SC0027-006": 0,
+          "SC0027-007": 0,
+          "SC0027-008": 0,
+          "SC0027-009": 0,
+          "SC0027-010": 0,
+          "SC0027-012": 0
+        }
+      },
+      {
+        "system": "MN0035",
+        "outlet": "MN0035-003",
+        "feedReachable": true,
+        "httpStatus": null,
+        "eventCount30d": 1,
+        "outletCounts30d": {
+          "MN0035-003": 1,
+          "MN0035-004": 3,
+          "MN0035-005": 3,
+          "MN0035-006": 2,
+          "MN0035-007": 4,
+          "MN0035-011": 2,
+          "MN0035-014": 7,
+          "MN0035-015": 2
+        }
+      }
+    ],
+    "probed": 146,
+    "activeTotal": 874
+  },
+  "S6": {
+    "status": "ok",
+    "phone": {
+      "status": "ok",
+      "lcpP75": 886,
+      "inpP75": null,
+      "clsP75": 0
+    },
+    "desktop": {
+      "status": "ok",
+      "lcpP75": 819,
+      "inpP75": null,
+      "clsP75": 0.08
+    },
+    "collectionPeriod": {
+      "firstDate": "2026-11-22",
+      "lastDate": "2026-12-19"
+    }
+  },
+  "S7": {
+    "status": "ok",
+    "runs": [
+      {
+        "url": "https://mylibrary-events.com/",
+        "strategy": "mobile",
+        "performance": 100,
+        "seo": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcpMs": 905.76788,
+        "tbtMs": 32,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/",
+        "strategy": "desktop",
+        "performance": 95,
+        "seo": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcpMs": 243.91494,
+        "tbtMs": 24.5,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/storytimes/ca",
+        "strategy": "mobile",
+        "performance": 100,
+        "seo": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcpMs": 1051,
+        "tbtMs": 3.5,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/storytimes/ca",
+        "strategy": "desktop",
+        "performance": 100,
+        "seo": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcpMs": 288,
+        "tbtMs": 36,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/storytimes/ca/san-francisco",
+        "strategy": "mobile",
+        "performance": 96,
+        "seo": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 902,
+        "tbtMs": 76,
+        "cls": 0.1243968903726598
+      },
+      {
+        "url": "https://mylibrary-events.com/storytimes/ca/san-francisco",
+        "strategy": "desktop",
+        "performance": 94,
+        "seo": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 242,
+        "tbtMs": 0,
+        "cls": 0.1550402422503785
+      },
+      {
+        "url": "https://mylibrary-events.com/library/ca/san-francisco/san-francisco-main-library",
+        "strategy": "mobile",
+        "performance": 100,
+        "seo": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 905.2100399999999,
+        "tbtMs": 79,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/library/ca/san-francisco/san-francisco-main-library",
+        "strategy": "desktop",
+        "performance": 92,
+        "seo": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 243.12581,
+        "tbtMs": 67,
+        "cls": 0.1699577655590087
+      },
+      {
+        "url": "https://mylibrary-events.com/status",
+        "strategy": "mobile",
+        "performance": 91,
+        "seo": 58,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 2701,
+        "tbtMs": 120,
+        "cls": 0
+      },
+      {
+        "url": "https://mylibrary-events.com/status",
+        "strategy": "desktop",
+        "performance": 99,
+        "seo": 58,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "lcpMs": 572,
+        "tbtMs": 15.5,
+        "cls": 0
+      }
+    ]
+  },
+  "S8": {
+    "status": "ok",
+    "requests": 47427,
+    "rate5xx": 0,
+    "p95Seconds": 0.034898255813953526
+  },
+  "S9": {
+    "status": "ok",
+    "outboundClicks": 14,
+    "filterChanges": {
+      "eventType": 3,
+      "radius": 4,
+      "ageGroup": 1,
+      "libraryId": 7
+    }
+  },
+  "S10": {
+    "status": "ok",
+    "coverageGeneratedAt": "2026-12-02T18:23:58.884Z",
+    "zipReachPct": 33.33,
+    "systemsActive": 874,
+    "pipeline": {
+      "never-probed": 6422,
+      "serving": 874,
+      "no-platform-found": 1549,
+      "site-unreachable": 274,
+      "feed-empty": 8,
+      "calendar-id-needed": 74,
+      "feed-unverified": 24,
+      "no-calendar-published": 1,
+      "adapter-needed:evanced": 3,
+      "identity-collision": 1,
+      "adapter-needed:communico": 1,
+      "adapter-needed:assabet": 1,
+      "adapter-needed:localist": 1,
+      "adapter-needed:eventkeeper": 1
+    }
+  },
+  "S11": {
+    "status": "not-applicable"
+  },
+  "S12": {
+    "status": "ok",
+    "visitsByEntry": {
+      "direct": {
+        "library": 80,
+        "city": 30,
+        "other": 7,
+        "home": 7
+      },
+      "search": {
+        "library": 63,
+        "city": 23,
+        "home": 2
+      },
+      "referral": {
+        "status": 1
+      },
+      "social": {
+        "home": 1
+      }
+    },
+    "actionsByPageType": {
+      "home": {
+        "filter_changed": 15,
+        "search_performed": 5
+      },
+      "library": {
+        "widget_loaded": 93,
+        "outbound_click": 14,
+        "nav_click": 7
+      },
+      "city": {
+        "widget_loaded": 39,
+        "nav_click": 1
+      },
+      "state": {
+        "nav_click": 4
+      }
+    },
+    "engagedRateByPageType": {
+      "library": 0.1399,
+      "city": 0.0755,
+      "other": 0,
+      "status": 0,
+      "home": 0.7
+    },
+    "funnel": [
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "none",
+        "visits": 76
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "none",
+        "visits": 47
+      },
+      {
+        "source": "direct",
+        "pageType": "city",
+        "action": "none",
+        "visits": 30
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "none",
+        "visits": 19
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "outbound_click",
+        "visits": 11
+      },
+      {
+        "source": "direct",
+        "pageType": "other",
+        "action": "none",
+        "visits": 7
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "nav_click",
+        "visits": 4
+      },
+      {
+        "source": "direct",
+        "pageType": "home",
+        "action": "browse",
+        "visits": 3
+      },
+      {
+        "source": "direct",
+        "pageType": "home",
+        "action": "none",
+        "visits": 3
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "browse",
+        "visits": 3
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "outbound_click",
+        "visits": 2
+      },
+      {
+        "source": "search",
+        "pageType": "home",
+        "action": "search_performed",
+        "visits": 2
+      },
+      {
+        "source": "direct",
+        "pageType": "home",
+        "action": "search_performed",
+        "visits": 1
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "browse",
+        "visits": 1
+      },
+      {
+        "source": "direct",
+        "pageType": "library",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "referral",
+        "pageType": "status",
+        "action": "none",
+        "visits": 1
+      },
+      {
+        "source": "search",
+        "pageType": "city",
+        "action": "nav_click",
+        "visits": 1
+      },
+      {
+        "source": "search",
+        "pageType": "library",
+        "action": "browse",
+        "visits": 1
+      },
+      {
+        "source": "social",
+        "pageType": "home",
+        "action": "search_performed",
+        "visits": 1
+      }
+    ]
+  },
+  "S13": {
+    "status": "ok",
+    "pages": 8814,
+    "zeroEventPages": 1321,
+    "zeroEventShare": 0.1528758245573429,
+    "indexedZeroEventShare": null,
+    "unprobedPages": 173
+  },
+  "F1": {
+    "status": "ok",
+    "dataDate": "2026-12-18",
+    "clicks": 82,
+    "impressions": 4290,
+    "ctr": 0.0191,
+    "position": 8.79,
+    "byPageGroup": {
+      "library": {
+        "clicks": 53,
+        "impressions": 3191,
+        "pagesWithImpressions": 995
+      },
+      "city": {
+        "clicks": 29,
+        "impressions": 1407,
+        "pagesWithImpressions": 488
+      },
+      "state": {
+        "clicks": 1,
+        "impressions": 17,
+        "pagesWithImpressions": 10
+      },
+      "home": {
+        "clicks": 0,
+        "impressions": 2,
+        "pagesWithImpressions": 1
+      }
+    }
+  },
+  "F2": {
+    "status": "ok",
+    "strikingQueryCount": 202,
+    "strikingImpressions": 5424,
+    "topPages": [
+      {
+        "page": "https://mylibrary-events.com/library/ca/fresno/woodward-park-regional-library",
+        "strikingImpressions": 285,
+        "queryCount": 3
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nv/henderson/paseo-verde-library",
+        "strikingImpressions": 200,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ar/little-rock",
+        "strikingImpressions": 133,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ut/west-jordan/bingham-creek-library",
+        "strikingImpressions": 118,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/castro-valley/castro-valley-library",
+        "strikingImpressions": 111,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/granada-hills/granada-hills-branch",
+        "strikingImpressions": 104,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/charlotte/south-park-regional-library",
+        "strikingImpressions": 95,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/san-diego/4s-ranch",
+        "strikingImpressions": 94,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/mn/mahtomedi/wildwood-library",
+        "strikingImpressions": 86,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/elk-grove/franklin-library",
+        "strikingImpressions": 84,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/co/arvada/jcpl-standley-lake-library",
+        "strikingImpressions": 82,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ne/omaha/bess-johnson-elkhorn-branch-library",
+        "strikingImpressions": 80,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/anaheim/canyon-hills-branch",
+        "strikingImpressions": 75,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/oh/aurora/aurora-memorial-branch",
+        "strikingImpressions": 74,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/mn/anoka/anoka-rum-river",
+        "strikingImpressions": 67,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/matthews/matthews-branch-library",
+        "strikingImpressions": 64,
+        "queryCount": 4
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/berkeley/claremont-branch-library",
+        "strikingImpressions": 62,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/il/peoria/north-branch-library",
+        "strikingImpressions": 62,
+        "queryCount": 3
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/davidson/davidson-branch-library",
+        "strikingImpressions": 59,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nj/medford/pinelands-branch-library",
+        "strikingImpressions": 58,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/pleasant-hill/pleasant-hill-library",
+        "strikingImpressions": 55,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/co/denver/dpl-virginia-village-branch",
+        "strikingImpressions": 55,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/fl/fort-lauderdale/imperial-point-branch",
+        "strikingImpressions": 53,
+        "queryCount": 1
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wi/green-bay/weyers-hilliard-branch",
+        "strikingImpressions": 52,
+        "queryCount": 2
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wa/lake-forest-park/lake-forest-park-library",
+        "strikingImpressions": 51,
+        "queryCount": 2
+      }
+    ]
+  },
+  "F3": {
+    "status": "ok",
+    "anomalies": [
+      {
+        "page": "https://mylibrary-events.com/library/nc/charlotte/mountain-island-branch-library",
+        "position": 3.93,
+        "ctr": 0.0437,
+        "expectedCtr": 0.0705,
+        "impressions": 183
+      },
+      {
+        "page": "https://mylibrary-events.com/library/tn/murfreesboro/technology-engagement-center",
+        "position": 7.25,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 117
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/fresno/woodward-park-regional-library",
+        "position": 8.46,
+        "ctr": 0.01,
+        "expectedCtr": 0.0178,
+        "impressions": 401
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/salinas",
+        "position": 3.49,
+        "ctr": 0.0286,
+        "expectedCtr": 0.1168,
+        "impressions": 35
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nv/henderson/paseo-verde-library",
+        "position": 8.89,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 264
+      },
+      {
+        "page": "https://mylibrary-events.com/library/md/ellicott-city/miller-branch",
+        "position": 7.88,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 145
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/milpitas/milpitas-library",
+        "position": 7.37,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 70
+      },
+      {
+        "page": "https://mylibrary-events.com/library/co/arvada/jcpl-standley-lake-library",
+        "position": 8.42,
+        "ctr": 0.0057,
+        "expectedCtr": 0.0178,
+        "impressions": 175
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/campbell/campbell-library",
+        "position": 8.46,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 111
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ia/des-moines",
+        "position": 7.59,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 103
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/mn/saint-paul",
+        "position": 6.76,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 55
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/hayward",
+        "position": 7.33,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/aliso-viejo",
+        "position": 6.13,
+        "ctr": 0.0167,
+        "expectedCtr": 0.0431,
+        "impressions": 60
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/elk-grove",
+        "position": 7.48,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 46
+      },
+      {
+        "page": "https://mylibrary-events.com/library/mn/mahtomedi/wildwood-library",
+        "position": 8.66,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 134
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/costa-mesa",
+        "position": 7.27,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 45
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ut/west-jordan/bingham-creek-library",
+        "position": 9.49,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 130
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/castro-valley/castro-valley-library",
+        "position": 9.7,
+        "ctr": 0,
+        "expectedCtr": 0.0085,
+        "impressions": 167
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/anaheim",
+        "position": 7.8,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 79
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/berkeley",
+        "position": 7.51,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 78
+      },
+      {
+        "page": "https://mylibrary-events.com/library/mn/brooklyn-park/brooklyn-park-library",
+        "position": 6.03,
+        "ctr": 0,
+        "expectedCtr": 0.0431,
+        "impressions": 32
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/oh/akron",
+        "position": 7.03,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 40
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/burbank/buena-vista-branch",
+        "position": 9.11,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 115
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/va/henrico",
+        "position": 8.04,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 71
+      },
+      {
+        "page": "https://mylibrary-events.com/library/md/columbia/central-branch",
+        "position": 8.25,
+        "ctr": 0.0082,
+        "expectedCtr": 0.0178,
+        "impressions": 122
+      },
+      {
+        "page": "https://mylibrary-events.com/library/oh/brookville/brookville-branch-library",
+        "position": 7.39,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 36
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/montrose",
+        "position": 6.22,
+        "ctr": 0,
+        "expectedCtr": 0.0431,
+        "impressions": 27
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/wa/federal-way",
+        "position": 6.04,
+        "ctr": 0,
+        "expectedCtr": 0.0431,
+        "impressions": 27
+      },
+      {
+        "page": "https://mylibrary-events.com/library/md/elkridge/elkridge-branch",
+        "position": 7.31,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 35
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/tustin",
+        "position": 7.95,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 63
+      },
+      {
+        "page": "https://mylibrary-events.com/library/il/chicago/sulzer-regional-library",
+        "position": 6.02,
+        "ctr": 0.0204,
+        "expectedCtr": 0.0431,
+        "impressions": 49
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ma/quincy",
+        "position": 7.38,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 34
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/va/chesterfield",
+        "position": 6.88,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 34
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/sc/lexington",
+        "position": 6.75,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 32
+      },
+      {
+        "page": "https://mylibrary-events.com/library/hi/honolulu/salt-lake-moanalua-public-library",
+        "position": 8.3,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 56
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/wa/woodinville",
+        "position": 4.76,
+        "ctr": 0,
+        "expectedCtr": 0.047,
+        "impressions": 21
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wa/renton/fairwood-library",
+        "position": 7.13,
+        "ctr": 0.0167,
+        "expectedCtr": 0.0325,
+        "impressions": 60
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/co/arvada",
+        "position": 7.1,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 29
+      },
+      {
+        "page": "https://mylibrary-events.com/library/az/glendale/heroes-regional-park-library",
+        "position": 8.31,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/va/woodbridge",
+        "position": 7.69,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/library/md/towson/towson-branch",
+        "position": 7.07,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 28
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ok/edmond/edmond-library",
+        "position": 7.14,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 28
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ky/independence",
+        "position": 6.93,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 28
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/whittier",
+        "position": 6.05,
+        "ctr": 0,
+        "expectedCtr": 0.0431,
+        "impressions": 21
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wi/green-bay/weyers-hilliard-branch",
+        "position": 8.69,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 81
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/oh/mentor",
+        "position": 7.02,
+        "ctr": 0.0175,
+        "expectedCtr": 0.0325,
+        "impressions": 57
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nj/medford/pinelands-branch-library",
+        "position": 9.58,
+        "ctr": 0,
+        "expectedCtr": 0.0085,
+        "impressions": 100
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/alameda/bay-farm-island-branch",
+        "position": 7.27,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 26
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/il/batavia",
+        "position": 6.85,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 26
+      },
+      {
+        "page": "https://mylibrary-events.com/library/fl/sunrise/sunrise-dan-pearl-branch",
+        "position": 9.47,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 75
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/hesperia/hesperia-branch-library",
+        "position": 8.33,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 46
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/va/reston",
+        "position": 7.04,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 25
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/pa/abington",
+        "position": 7.59,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 44
+      },
+      {
+        "page": "https://mylibrary-events.com/library/co/boulder/bpl-george-reynolds-branch",
+        "position": 7.6,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 43
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ut/layton/davis-county-library-layton-branch",
+        "position": 7.67,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 43
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/dublin/dublin-library",
+        "position": 8.07,
+        "ctr": 0.0101,
+        "expectedCtr": 0.0178,
+        "impressions": 99
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wa/federal-way/federal-way-library",
+        "position": 7.86,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 42
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ct/essex",
+        "position": 7.04,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 23
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/san-diego/4s-ranch",
+        "position": 9.34,
+        "ctr": 0.0064,
+        "expectedCtr": 0.0111,
+        "impressions": 157
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/west-covina/west-covina-library",
+        "position": 9.37,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 65
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ut/murray/murray-public-library",
+        "position": 7.14,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 22
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/mo/springfield",
+        "position": 6.77,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 22
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/nj/clark",
+        "position": 6.59,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 22
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/durham/durham-county-main-library",
+        "position": 8.35,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 40
+      },
+      {
+        "page": "https://mylibrary-events.com/library/tx/round-rock/round-rock-public-library-system",
+        "position": 8.15,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 40
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ok/oklahoma-city",
+        "position": 9.27,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 64
+      },
+      {
+        "page": "https://mylibrary-events.com/library/me/portland/portland-public-library",
+        "position": 8.21,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 39
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/md/urbana",
+        "position": 7.38,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 21
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/playa-vista/playa-vista-branch",
+        "position": 7.97,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 37
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/mo/st-charles",
+        "position": 7.68,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 37
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/glendale",
+        "position": 7.2,
+        "ctr": 0.0196,
+        "expectedCtr": 0.0325,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/library/id/meridian/meridian-district-silverstone-branch",
+        "position": 7.25,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nj/pennington/hopewell-branch-library",
+        "position": 7.4,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/library/va/mclean/dolley-madison-community-library",
+        "position": 7.45,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/fairfax",
+        "position": 6.75,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/or/ashland",
+        "position": 7.35,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/tx/sugar-land",
+        "position": 6.9,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/va/prince-william",
+        "position": 6.9,
+        "ctr": 0,
+        "expectedCtr": 0.0325,
+        "impressions": 20
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/indian-trail/union-west-regional-library",
+        "position": 9.74,
+        "ctr": 0,
+        "expectedCtr": 0.0085,
+        "impressions": 76
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/santa-clarita/newhall-library",
+        "position": 8.39,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 36
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ut/st-george",
+        "position": 8.14,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 36
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nc/winston-salem/forsyth-county-public-library",
+        "position": 8.2,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 35
+      },
+      {
+        "page": "https://mylibrary-events.com/library/tn/nashville/bellevue-branch-library",
+        "position": 8.09,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 35
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/il/barrington",
+        "position": 8.06,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 35
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ga/chatsworth/chatsworth-murray-county-library",
+        "position": 9.38,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 56
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/santa-rosa/northwest-santa-rosa-library",
+        "position": 9.58,
+        "ctr": 0,
+        "expectedCtr": 0.0085,
+        "impressions": 73
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/walnut-creek",
+        "position": 7.11,
+        "ctr": 0.025,
+        "expectedCtr": 0.0325,
+        "impressions": 80
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/nv/reno",
+        "position": 8.53,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 53
+      },
+      {
+        "page": "https://mylibrary-events.com/library/fl/jacksonville/pablo-creek-regional-branch",
+        "position": 9.17,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 52
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ca/gilroy/gilroy-library",
+        "position": 8.06,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 32
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/ventura",
+        "position": 8.47,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 32
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ma/chelmsford",
+        "position": 7.56,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 32
+      },
+      {
+        "page": "https://mylibrary-events.com/library/ga/acworth/crossroads-public-library",
+        "position": 9.2,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/library/hi/keaau/keaau-public-and-school-library",
+        "position": 8.86,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/library/la/metairie/lakeshore-branch",
+        "position": 8.98,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/sc/spartanburg",
+        "position": 8.98,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 51
+      },
+      {
+        "page": "https://mylibrary-events.com/library/wa/seattle/greenwood-branch-library",
+        "position": 7.71,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 31
+      },
+      {
+        "page": "https://mylibrary-events.com/library/nj/hoboken/grand-street-branch",
+        "position": 9.27,
+        "ctr": 0,
+        "expectedCtr": 0.0111,
+        "impressions": 49
+      },
+      {
+        "page": "https://mylibrary-events.com/library/fl/coral-springs/northwest-regional-library",
+        "position": 8.33,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 30
+      },
+      {
+        "page": "https://mylibrary-events.com/storytimes/ca/lafayette",
+        "position": 7.83,
+        "ctr": 0,
+        "expectedCtr": 0.0178,
+        "impressions": 30
+      }
+    ]
+  },
+  "F4": {
+    "status": "ok",
+    "sampled": 99,
+    "indexedByType": {
+      "state": 1,
+      "city": 24,
+      "library": 46
+    },
+    "coverageStates": {
+      "Submitted and indexed": 71,
+      "Crawled - currently not indexed": 28
+    },
+    "indexedShareEstimate": {
+      "value": 0.8226,
+      "ci95": {
+        "low": 0.7925,
+        "high": 0.8491
+      }
+    }
+  },
+  "F5": {
+    "status": "ok",
+    "weekOf": "2026-12-19",
+    "clicks": 1,
+    "impressions": 56
+  },
+  "F6": {
+    "status": "ok",
+    "hitsByBot": {
+      "Amazonbot": 353,
+      "YouBot": 22,
+      "OAI-SearchBot": 15,
+      "PerplexityBot": 3,
+      "Claude-User": 3,
+      "GPTBot": 1,
+      "DuckAssistBot": 1,
+      "meta-externalagent": 1
+    },
+    "llmsTxtHits": 0
+  },
+  "F7": {
+    "status": "ok",
+    "visitsByEngine": {}
+  },
+  "F8": {
+    "status": "ok",
+    "topReferrers": [
+      {
+        "domain": "$direct",
+        "pageviews": 125
+      },
+      {
+        "domain": "www.google.com",
+        "pageviews": 110
+      },
+      {
+        "domain": "l.meta.ai",
+        "pageviews": 1
+      },
+      {
+        "domain": "search.yahoo.com",
+        "pageviews": 1
+      },
+      {
+        "domain": "www.bing.com",
+        "pageviews": 1
+      },
+      {
+        "domain": "www.reddit.com",
+        "pageviews": 1
+      }
+    ]
+  },
+  "F10": {
+    "status": "zero-rows",
+    "submissions": 0,
+    "byContext": {}
+  }
+}
